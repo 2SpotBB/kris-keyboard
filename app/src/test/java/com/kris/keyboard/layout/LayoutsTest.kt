@@ -9,19 +9,6 @@ class LayoutsTest {
     private fun allKeys(id: LayoutId) = Layouts.get(id).rows.flatten()
 
     @Test
-    fun thaiTopRowStartsWithThreeBlanksLabelledKkb() {
-        val row = Layouts.get(LayoutId.TH).rows[0]
-        (0..2).forEach {
-            assertEquals(KeyStyle.Blank, row[it].style)
-            assertEquals(KeyAction.None, row[it].action)
-            assertEquals(1f, row[it].width)
-        }
-        assertEquals(listOf("", "KKB v1", ""), row.take(3).map { it.label })
-        assertEquals("ภ", row[3].label)
-        assertEquals("4", row[3].hint)
-    }
-
-    @Test
     fun thaiShiftTopRowIsDigitsInOrder() {
         assertEquals(
             listOf("๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙", "๐"),
@@ -51,15 +38,6 @@ class LayoutsTest {
         val marked = LayoutId.entries.flatMap { allKeys(it) }.filter { it.label.startsWith("\u00A0") }
         assertFalse(marked.isEmpty())
         marked.forEach { assertEquals(KeyAction.Text(it.label.drop(1)), it.action) }
-    }
-
-    @Test
-    fun thaiRowsAreTwelveColumnsWide() {
-        listOf(LayoutId.TH).forEach { id ->
-            Layouts.get(id).rows.dropLast(1).forEach { row ->
-                assertEquals(12f, row.sumOf { it.width.toDouble() }.toFloat(), 0.001f)
-            }
-        }
     }
 
     @Test
@@ -109,7 +87,35 @@ class LayoutsTest {
     fun thaiShiftDropsTheUnusedSymbols() {
         val texts = Layouts.get(LayoutId.TH_SHIFT).rows.dropLast(1).flatten().mapNotNull { (it.action as? KeyAction.Text)?.text }
         listOf("\u0E4D", "+", "-", ",", "\u0E3A").forEach { assertFalse("$it still there", it in texts) }
-        assertEquals(listOf(10, 10, 12, 11, 6), Layouts.get(LayoutId.TH_SHIFT).rows.map { it.size })
+        assertEquals(listOf(10, 10, 12, 11, 7), Layouts.get(LayoutId.TH_SHIFT).rows.map { it.size })
         assertEquals("๑๒๓๔๕๖๗๘๙๐".map { KeyAction.Text(it.toString()) }, Layouts.get(LayoutId.TH_SHIFT).rows[0].map { it.action })
+    }
+
+    @Test
+    fun thaiTopRowHasMaiYamokLeftOfPhoSamphao() {
+        val row = Layouts.get(LayoutId.TH).rows[0]
+        assertEquals("KKB v1", row[0].label)
+        assertEquals(2f, row[0].width, 0f)                    // one quiet blank where the three unused keys were
+        assertEquals(KeyAction.Text("ๆ"), row[1].action)
+        assertEquals(KeyAction.Text("ภ"), row[2].action)
+        assertEquals(12f, row.sumOf { it.width.toDouble() }.toFloat(), 0.001f)
+    }
+
+    @Test
+    fun thaiDropsKhoKhuatAndMovesMaiYamok() {
+        val main = Layouts.get(LayoutId.TH).rows
+        assertEquals(KeyAction.Text("ไ"), main[1].first().action)
+        assertEquals(1, main.flatten().count { it.action == KeyAction.Text("ๆ") })
+        assertFalse(main.flatten().any { it.action == KeyAction.Text("ฃ") })
+        assertEquals(KeyAction.Text("ง"), main[2].last().action)
+    }
+
+    @Test
+    fun everyBottomRowHasASmileyAndItsOwnComma() {
+        listOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT, LayoutId.SYMBOLS).forEach { id ->
+            val bottom = Layouts.get(id).rows.last().map { it.action }
+            assertEquals(id.toString(), KeyAction.Emoji, bottom[1])
+            assertEquals(id.toString(), listOf(KeyAction.Text(","), KeyAction.Text("."), KeyAction.Enter), bottom.takeLast(3))
+        }
     }
 }

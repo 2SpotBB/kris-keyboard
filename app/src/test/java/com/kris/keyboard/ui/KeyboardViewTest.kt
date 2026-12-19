@@ -149,17 +149,10 @@ class KeyboardViewTest {
         assertTrue("strip key is ${b.bottom - b.top} tall", b.bottom - b.top <= 48.dp)
     }
 
-    @Test fun holdingTheCommaKeyOpensEmojiAndTypesNoComma() {
+    @Test fun tappingTheThaiSmileyOpensEmoji() {
         show(layout = LayoutId.TH)
-        rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performTouchInput { longClick() }
-        rule.waitForIdle()
+        rule.onNodeWithTag("key:" + Layouts.EMOJI).performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
-    }
-
-    @Test fun tappingTheCommaKeyStillTypesAComma() {
-        show(layout = LayoutId.TH)
-        rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performClick(); rule.waitForIdle()
-        assertEquals(listOf<KeyAction>(KeyAction.Text(",")), actions)
     }
 
     @Test fun neighbouringKeysLeaveNoDeadGapBetweenThem() {

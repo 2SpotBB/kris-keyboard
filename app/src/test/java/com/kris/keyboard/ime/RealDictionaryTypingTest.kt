@@ -75,12 +75,9 @@ class RealDictionaryTypingTest {
         assertEquals("วันนี้ประชาขนมาเยอะ", out.toString())
     }
 
-    @Test fun ambiguousShortWordIsOfferedNotChanged() {
-        // น่ง is one slip from ส่ง, นั่ง, นาง and นิ่ง: too close to call alone, so it is offered, not forced.
-        c.onStartInput(FieldKind.TEXT, false); type("ฉันน่ง")
-        assertEquals("นั่ง", assist.suggest(out.textBeforeCursor(64), Lang.TH).correction)
-        c.onKey(Space)
-        assertEquals("ฉันน่ง ", out.toString())
+    @Test fun shortWordIsFixedWhenTheWordBeforeSettlesIt() {
+        // น่ง is one slip from ส่ง, นั่ง and นิ่ง; after ฉัน the corpus pairs make นั่ง the clear choice.
+        assertEquals("ฉันนั่ง ", thai("ฉันน่ง"))
     }
 
     @Test fun krisSentenceIsFixedByContext() {

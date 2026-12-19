@@ -49,4 +49,11 @@ class ThaiFixesTest {
         assertTrue("ณ" in Neighbours.of("ร"))
         assertTrue("ฎ" in Neighbours.of("ำ"))
     }
+
+    @Test fun neighboursFollowWhereKeysAreOnScreen() {
+        assertTrue("ภ" in Neighbours.of("ๆ"))     // ๆ now sits just left of ภ
+        assertTrue("ถ" in Neighbours.of("ภ"))
+        assertTrue("ส" in Neighbours.of("ห").let { Neighbours.of("ว") })    // same row, two apart via ว
+        assertTrue(Neighbours.of("ฃ").isEmpty())   // no longer on the keyboard
+    }
 }
