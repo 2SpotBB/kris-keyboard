@@ -1,0 +1,1923 @@
+0	😀		grinning face|cheerful|cheery|face|grin|grinning|happy|laugh|nice|smile|smiling|teeth	หน้ายิ้มยิงฟัน|55|ยิ้ม|ยิ้มกว้าง|ยิ้มยิงฟัน|หน้า|หัวเราะ|ฮ่าฮ่า|ฮ่าๆ|ใบหน้า
+0	😃		grinning face with big eyes|awesome|big|eyes|face|grin|grinning|happy|mouth|open|smile|smiling|teeth|yay	หน้ายิ้มอ้าปาก|55|ตลก|ยิ้ม|ยิ้มยิงฟันปากอ้า|หน้า|หัวเราะ|ฮ่าฮ่า|ฮ่าๆ
+0	😄		grinning face with smiling eyes|eye|eyes|face|grin|grinning|happy|laugh|lol|mouth|open|smile|smiling	หน้ายิ้มตายิ้ม และอ้าปาก|55|ตลก|ยิ้ม|หน้า|หัวเราะ|ฮ่าฮ่า|ฮ่าๆ
+0	😁		beaming face with smiling eyes|beaming|eye|eyes|face|grin|grinning|happy|nice|smile|smiling|teeth	ยิ้มยิงฟันตายิ้ม|ยิงฟัน|ยิ้ม|หน้า|ฮี่ฮี่|ฮี่ๆ
+0	😆		grinning squinting face|closed|eyes|face|grinning|haha|hahaha|happy|laugh|lol|mouth|open|rofl|smile|smiling|squinting	ยิ้มตาหยี|555|ขำ|ตลก|ตาหยี|มีความสุข|ยิ้ม|หน้า|หัวเราะ|ฮา
+0	😅		grinning face with sweat|cold|dejected|excited|face|grinning|mouth|nervous|open|smile|smiling|stress|stressed|sweat	ยิ้มเหงื่อตก|ยิ้ม|หน้า|เหงื่อออก
+0	🤣		rolling on the floor laughing|crying|face|floor|funny|haha|happy|hehe|hilarious|joy|laugh|lmao|lol|rofl|roflmao|rolling|tear	ขำกลิ้ง|555|กลิ้ง|ขำ|ตลก|มีความสุข|หัวเราะ|ฮา|แว้ก
+0	😂		face with tears of joy|crying|face|feels|funny|haha|happy|hehe|hilarious|joy|laugh|lmao|lol|rofl|roflmao|tear	ร้องไห้ดีใจ|555|ขำ|ดีใจ|ตลก|น้ำตา|ปลื้ม|ร้องไห้|หน้า|หัวเราะ|ฮา
+0	🙂		slightly smiling face|face|happy|slightly|smile|smiling	หน้ายิ้มบางๆ|ยิ้ม|หน้า
+0	🙃		upside-down face|face|hehe|smile|upside-down	หน้ากลับหัว|กลับหัว|ยิ้ม|หน้า
+0	🫠		melting face|disappear|dissolve|embarrassed|face|haha|heat|hot|liquid|lol|melt|melting|sarcasm|sarcastic	ใบหน้าละลาย|ของเหลว|ร้อน|ละลาย|สูญสลาย|หน้า|หายไป|อาย|เขิน
+0	🫫		cracking face|breaking|crumbling|masking|resilience|reveal|tension|transformation	หน้าแตก|หน้า|แตก|แตกสลาย
+0	😉		winking face|face|flirt|heartbreaker|sexy|slide|tease|wink|winking|winks	ขยิบตา|จีบ|ยิ้ม|หน้า|อิอิ
+0	😊		smiling face with smiling eyes|blush|eye|eyes|face|glad|satisfied|smile|smiling	หน้ายิ้มตายิ้ม|555|ตา|หน้า|หน้าแดง|อมยิ้ม|อิอิ
+0	😇		smiling face with halo|angel|angelic|angels|blessed|face|fairy|fairytale|fantasy|halo|happy|innocent|peaceful|smile|smiling|spirit|tale	ยิ้มเทวดา|นางฟ้า|บริสุทธิ์|ยิ้ม|หน้า|เทวดา
+0	🥰		smiling face with hearts|3|adore|crush|face|heart|hearts|ily|love|romance|smile|smiling|you	หน้ายิ้มพร้อมกับหัวใจหลายดวง|ความรัก|ชอบ|ชื่นชอบ|ตกหลุมรัก|หลงรัก|หลงใหล|หัวใจ|แอบชอบ|ใบหน้า
+0	😍		smiling face with heart-eyes|143|bae|eye|face|feels|heart-eyes|hearts|ily|kisses|love|romance|romantic|smile|xoxo	ตาหัวใจ|ความรัก|ตา|ยิ้ม|หน้า|หัวใจ
+0	🤩		star-struck|excited|eyes|face|grinning|smile|star|starry-eyed|wow	หน้าตาเป็นประกาย|ดวงตา|ดาว|ตาแวววาว|ตื่นเต้น|รอยยิ้ม|ว้าว|ใบหน้า|ใบหน้ายิ้ม
+0	😘		face blowing a kiss|adorbs|bae|blowing|face|flirt|heart|ily|kiss|love|lover|miss|muah|romantic|smooch|xoxo|you	หน้าส่งจุ๊บ|จุ๊บ|ส่งจูบ|หน้า|หัวใจ
+0	😗		kissing face|143|date|dating|face|flirt|ily|kiss|love|smooch|smooches|xoxo|you	หน้าจุ๊บ|จุ๊บ|ส่งจูบ|หน้า
+0	☺️		smiling face|face|happy|outlined|relaxed|smile|smiling	หน้ายิ้ม|ยิ้ม|หน้า|หุหุ
+0	😚		kissing face with closed eyes|143|bae|blush|closed|date|dating|eye|eyes|face|flirt|ily|kisses|kissing|smooches|xoxo	หยีตาส่งจุ๊บ|จุ๊บ|ส่งจูบ|หน้า
+0	😙		kissing face with smiling eyes|143|closed|date|dating|eye|eyes|face|flirt|ily|kiss|kisses|kissing|love|night|smile|smiling	หน้ายิ้มส่งจุ๊บ|จุ๊บ|ส่งจูบ|หน้า
+0	🥲		smiling face with tear|face|glad|grateful|happy|joy|pain|proud|relieved|smile|smiley|smiling|tear|touched	ใบหน้ายิ้มทั้งน้ำตา|ซึ้ง|ดีใจ|น้ำตา|ภูมิใจ|มีความสุข|ยิ้ม|สุขใจ|หน้ายิ้มทั้งน้ำตา|เจ็บปวด|โล่งใจ
+0	😋		face savoring food|delicious|eat|face|food|full|hungry|savor|smile|smiling|tasty|um|yum|yummy	แลบลิ้นมุมปาก|น้ำลายไหล|หน้า|อร่อย
+0	😛		face with tongue|awesome|cool|face|nice|party|stuck-out|sweet|tongue	แลบลิ้น|หน้า
+0	😜		winking face with tongue|crazy|epic|eye|face|funny|joke|loopy|nutty|party|stuck-out|tongue|wacky|weirdo|wink|winking|yolo	แลบลิ้นหน้าทะเล้น|ขยิบตา|หน้า|แลบลิ้น
+0	🤪		zany face|crazy|eye|eyes|face|goofy|large|small|zany	หน้าเพี้ยน|กวน|ตลก|บ้า|หน้า|เพี้ยน
+0	😝		squinting face with tongue|closed|eye|eyes|face|gross|horrible|omg|squinting|stuck-out|taste|tongue|whatever|yolo	แลบลิ้นตาหยี|หน้า|แลบลิ้น
+0	🤑		money-mouth face|face|money|money-mouth|mouth|paid	หน้าเห็นแก่เงิน|หน้า|เงิน|เห็นแก่เงิน
+0	🤗		smiling face with open hands|face|hands|hug|hugging|open|smiling	ยิ้มกอด|กอด|ยิ้ม|หน้า|อบอุ่น
+0	🤭		face with hand over mouth|face|giggle|giggling|hand|mouth|oops|realization|secret|shock|sudden|surprise|whoops	เอามือปิดปาก|ขำขำ|ความลับ|ปิดปาก|หัวเราะ|อิอิ|อุ๊บส์|แปลกใจ
+0	🫢		face with open eyes and hand over mouth|amazement|awe|disbelief|embarrass|eyes|face|gasp|hand|mouth|omg|open|over|quiet|scared|shock|surprise	หน้าเบิกตากว้างและเอามือปิดปาก|ตกใจ|ประหลาดใจ|ปิดปาก|หวั่นใจ|หวาดกลัว|อับอาย|เขิน|เซอร์ไพรส์|ไม่พูด|ไม่เชื่อ
+0	🫣		face with peeking eye|captivated|embarrass|eye|face|hide|hiding|peek|peeking|peep|scared|shy|stare	หน้าแอบมอง|กลัว|จับใจ|จ้อง|หน้า|อาย|เขิน|แอบดู|แอบมอง
+0	🤫		shushing face|face|quiet|shh|shush|shushing	หน้าบอกให้เงียบ|จุ๊|จุ๊จุ๊|บอกให้เงียบ|หน้า|เงียบ
+0	🤔		thinking face|chin|consider|face|hmm|ponder|pondering|thinking|wondering	หน้าครุ่นคิด|ครุ่นคิด|คิด|หน้า
+0	🫡		saluting face|OK|face|good|luck|ma’am|respect|salute|saluting|sir|troops|yes	หน้าทำท่าวันทยาหัตถ์|ครับผม|ดี|ตะเบ๊ะ|ทำท่าวันทยาหัตถ์|รับทราบ|หน้า|เคารพ|โชคดี|โอเค|ได้เลย
+0	🤐		zipper-mouth face|face|keep|mouth|quiet|secret|shut|zip|zipper|zipper-mouth	รูดซิปปาก|รูดซิป|หน้า
+0	🤨		face with raised eyebrow|disapproval|disbelief|distrust|emoji|eyebrow|face|hmm|mild|raised|skeptic|skeptical|skepticism|surprise|what	หน้าประหลาดใจกับยักคิ้ว|คลางแคลงใจ|ประหลาดใจ|พิจารณา|ยกคิ้ว|สงสัย|หวาดระแวง|อืม|แปลกใจ
+0	😐		neutral face|awkward|blank|deadpan|expressionless|face|fine|jealous|meh|neutral|oh|shade|straight|unamused|unhappy|unimpressed|whatever	หน้าเฉยๆ|หน้า|เฉยๆ
+0	😑		expressionless face|awkward|dead|expressionless|face|fine|inexpressive|jealous|meh|not|oh|omg|straight|uh|unhappy|unimpressed|whatever	หน้าเย็นชา|หน้า|เฉยๆ
+0	😶		face without mouth|awkward|blank|expressionless|face|mouth|mouthless|mute|quiet|secret|silence|silent|speechless	หน้าไม่มีปาก|หน้า|ไม่มีปาก
+0	🫥		dotted line face|depressed|disappear|dotted|face|hidden|hide|introvert|invisible|line|meh|whatever|wtv	หน้าเป็นเส้นประ|ซ่อน|ล่องหน|หดหู่|หน้าเส้นประ|หาย|เก็บตัว|เซ็ง|เบื่อ|เศร้า|เสียใจ
+0	😶‍🌫️		face in clouds|absentminded|clouds|face|fog|head	หน้าในหมู่เมฆ|หมอก|เมฆ|เหม่อลอย|แอบมอง|ใบหน้า​
+0	😏		smirking face|boss|dapper|face|flirt|homie|kidding|leer|shade|slick|sly|smirk|smug|snicker|suave|suspicious|swag	แสยะยิ้ม|หน้า|เจ้าเล่ห์
+0	😒		unamused face|...|bored|face|fine|jealous|jel|jelly|pissed|smh|ugh|uhh|unamused|unhappy|weird|whatever	หน้าหน่าย|หน้า|เบื่อหน่าย|ไม่มีความสุข
+0	🙄		face with rolling eyes|eyeroll|eyes|face|rolling|shade|ugh|whatever	กลอกตา|มองบน|หน้า|เบื่อ|เบื่อหน่าย|เหลือทน
+0	😬		grimacing face|awk|awkward|dentist|face|grimace|grimacing|grinning|smile|smiling	เบะปาก|ยิงฟัน|หน้า
+0	😮‍💨		face exhaling|blow|blowing|exhale|exhaling|exhausted|face|gasp|groan|relief|sigh|smiley|smoke|whisper|whistle	หน้าหายใจออก|ถอนหายใจ|พ่นลมหายใจ|หอบ|เป่าควัน|เป่าลม|เหนื่อยล้า|เฮ้อ|โล่งอก|โล่งใจ
+0	🤥		lying face|face|liar|lie|lying|pinocchio	ขี้โกหก|ขี้จุ๊|จมูกยาว|พิน็อคคิโอ|หน้า|โกหก
+0	🫨		shaking face|crazy|daze|earthquake|face|omg|panic|shaking|shock|surprise|vibrate|whoa|wow	ใบหน้าสั่น|ช็อค|ตกใจ|บ้า|ประหลาดใจ|มึนงง|ว้าว|แปลกใจ|แผ่นดินไหว|โอ้โห
+0	🙂‍↔️		head shaking horizontally|head|horizontally|no|shake|shaking	ส่ายหน้า|สั่น|ส่ายหัว|ไม่
+0	🙂‍↕️		head shaking vertically|head|nod|shaking|vertically|yes	พยักหน้า|ผงกหัว|เห็นด้วย|ใช่
+0	😌		relieved face|calm|face|peace|relief|relieved|zen	โล่งใจ|สงบ|หน้า
+0	😔		pensive face|awful|bored|dejected|died|disappointed|face|losing|lost|pensive|sad|sucks	คิดไม่ตก|คิดมาก|ผิดหวัง|หน้า
+0	😪		sleepy face|crying|face|good|night|sad|sleep|sleeping|sleepy|tired	ง่วง|หน้า|หลับ
+0	🤤		drooling face|drooling|face	น้ำลายไหล|น้ำลาย|หิว
+0	😴		sleeping face|bed|bedtime|face|good|goodnight|nap|night|sleep|sleeping|tired|whatever|yawn|zzz	หลับ|กรน|กู๊ดไนท์|งีบ|ง่วง|นอน|ราตรีสวัสดิ์|หน้า|เหนื่อย|ไปนอน
+0	🫩		face with bags under eyes|bags|bored|exhausted|eyes|face|fatigued|late|sleepy|tired|weary	ถุงใต้ตาบวม|กังวล|ง่วง|ดึก|หน้า|หมดแรง|เบื่อ|เหนื่อย
+0	😷		face with medical mask|cold|dentist|dermatologist|doctor|dr|face|germs|mask|medical|medicine|sick	ผ้าคาดปาก|ป่วย|หน้า|เป็นหวัด
+0	🤒		face with thermometer|face|ill|sick|thermometer	อมปรอท|ปรอทวัดไข้|ป่วย|หน้า
+0	🤕		face with head-bandage|bandage|face|head-bandage|hurt|injury|ouch	หัวแตก|ผ้าก็อต|หน้า|เจ็บ|แผล
+0	🤢		nauseated face|face|gross|nasty|nauseated|sick|vomit	หน้าเขียว|คลื่นไส้|ซีด|ป่วย|พะอืดพะอม|อ้วก|เขียว|ไม่สบาย
+0	🤮		face vomiting|barf|ew|face|gross|puke|sick|spew|throw|up|vomit|vomiting	หน้าอาเจียน|ป่วย|อาเจียน|อ้วก|แหวะ|ไม่สบาย
+0	🤧		sneezing face|face|fever|flu|gesundheit|sick|sneeze|sneezing	จาม|ป่วย|หวัด|ฮัดเช้ย|ใครบ่นถึง
+0	🥵		hot face|dying|face|feverish|heat|hot|panting|red-faced|stroke|sweating|tongue	ร้อนมาก|ร้อน|ร้อนตับแลบ|ลมแดด|หน้าแดง|หอบ|เป็นไข้|เหงื่อออก|เหงื่อแตกพลั่ก|ไข้ขึ้น
+0	🥶		cold face|blue|blue-faced|cold|face|freezing|frostbite|icicles|subzero|teeth	หนาวสั่น|หนาว|หนาวจัด|หวัด|เย็นจัด|เย็นยะเยือก|ไข้หวัด
+0	🥴		woozy face|dizzy|drunk|eyes|face|intoxicated|mouth|tipsy|uneven|wavy|woozy	หน้างงงวย|คลื่นไส้|งง|งงงวย|มึน|มึนเมา|วิงเวียน|สับสน|หน้ามืด|เมาเหล้า
+0	😵		face with crossed-out eyes|crossed-out|dead|dizzy|eyes|face|feels|knocked|out|sick|tired	หน้ามึน|มึน|หน้า
+0	😵‍💫		face with spiral eyes|confused|dizzy|eyes|face|hypnotized|omg|smiley|spiral|trouble|whoa|woah|woozy	หน้าตาลาย|ตาลาย|พระเจ้าช่วย|มึน|ยิ้ม|วิงเวียน|สะกดจิต|สับสน|หน้ามืด|เป็นลม|โว๊ะ
+0	🤯		exploding head|blown|explode|exploding|head|mind|mindblown|no|shocked|way	ช็อค|ตกใจ|ตะลึง|ระเบิด|หัวระเบิด
+0	🤠		cowboy hat face|cowboy|cowgirl|face|hat	คาวบอยสวมหมวก|คน|คาวบอย|หน้า|หมวก
+0	🥳		partying face|bday|birthday|celebrate|celebration|excited|face|happy|hat|hooray|horn|party|partying	ไปปาร์ตี้|งานเลี้ยง|ฉลอง|ตื่นเต้น|ปาร์ตี้|วันเกิด|สุขสันต์วันเกิด|หน้า|เฉลิมฉลอง|แฮปปี้เบิร์ดเดย์|ไชโย
+0	🥸		disguised face|disguise|eyebrow|face|glasses|incognito|moustache|mustache|nose|person|spy|tache|tash	ปลอมตัว|คน|คิ้ว|จมูก|สปาย|สายลับ|หนวด|หน้า|แว่นตา|ไม่เปิดเผยตัว
+0	😎		smiling face with sunglasses|awesome|beach|bright|bro|chilling|cool|face|rad|relaxed|shades|slay|smile|style|sunglasses|swag|win	หน้ายิ้มใส่แว่น|ยิ้ม|หน้า|แว่นกันแดด
+0	🤓		nerd face|brainy|clever|expert|face|geek|gifted|glasses|intelligent|nerd|smart	เด็กเนิร์ด|จริงจัง|ฉลาด|พรสวรรค์|หน้า|หัวดี|เชี่ยวชาญ|เด็กเรียน|เนิร์ด|เปิ่น|แว่น
+0	🧐		face with monocle|classy|face|fancy|monocle|rich|stuffy|wealthy	หน้ากับแว่นเลนส์เดียว|ร่ำรวย|หน้า|เลนส์เดียว|แฟนซี|แว่นตา
+0	😕		confused face|befuddled|confused|confusing|dunno|face|frown|hm|meh|not|sad|sorry|sure	หน้าสับสน|สับสน|หน้า
+0	🫤		face with diagonal mouth|confused|confusion|diagonal|disappointed|doubt|doubtful|face|frustrated|frustration|meh|mouth|skeptical|unsure|whatever|wtv	หน้าสงสัย|ขุ่นเคือง|ผิดหวัง|สงสัย|สับสน|หงุดหงิด|เซ็ง|เบื่อ|เอาเถอะ|ไม่แน่ใจ
+0	😟		worried face|anxious|butterflies|face|nerves|nervous|sad|stress|stressed|surprised|worried|worry	หน้ากังวล|กังวล|หน้า
+0	🙁		slightly frowning face|face|frown|frowning|sad|slightly	หน้าบึ้งเล็กน้อย|บึ้ง|หน้า
+0	☹️		frowning face|face|frown|frowning|sad	หน้าบึ้ง|บึ้ง|หน้า
+0	😮		face with open mouth|believe|face|forgot|mouth|omg|open|shocked|surprised|sympathy|unbelievable|unreal|whoa|wow|you	อ้าปาก|ตกใจ|หน้า
+0	😯		hushed face|epic|face|hushed|omg|stunned|surprised|whoa|woah	หน้าจุ๊ๆ|หน้า|ห่อปาก|โอว
+0	😲		astonished face|astonished|cost|face|no|omg|shocked|totally|way	หน้าประหลาดใจ|ประหลาดใจ|หน้า
+0	😳		flushed face|amazed|awkward|crazy|dazed|dead|disbelief|embarrassed|face|flushed|geez|heat|hot|impressed|jeez|what|wow	อายหน้าแดง|ตาโต|หน้า|อาย
+0	🫪		distorted face|anxiety|bloated|panic|shocked|surprised|vulnerable	หน้าบิดเบี้ยว|ตกใจ|ตื่นตระหนก|ประหลาดใจ|วิตกกังวล|อึดอัด|เปราะบาง
+0	🥺		pleading face|begging|big|eyes|face|mercy|not|pleading|please|pretty|puppy|sad|why	หน้าอ้อนวอน|ขอความเห็นใจ|ขอร้อง|อ้อนวอน|เสียใจ
+0	🥹		face holding back tears|admiration|aww|back|cry|embarrassed|face|feelings|grateful|gratitude|holding|joy|please|proud|resist|sad|tears	หน้ากลั้นน้ำตา|กลั้นน้ำตา|ขอร้อง|ซึ้งใจ|ปลาบปลื้ม|ภูมิใจ|อดกลั้น|อาย|ฮือ|เศร้า|โกรธ
+0	😦		frowning face with open mouth|caught|face|frown|frowning|guard|mouth|open|scared|scary|surprise|what|wow	หน้าบึ้งอ้าปาก|ตะลึง|บึ้ง|หน้า|อ้าปากค้าง
+0	😧		anguished face|anguished|face|forgot|scared|scary|stressed|surprise|unhappy|what|wow	หน้าเจ็บปวด|ทุกข์ใจ|หน้า|หวาดกลัว|เครียด|เจ็บปวด|แปลกใจ
+0	😨		fearful face|afraid|anxious|blame|face|fear|fearful|scared|worried	หวาดกลัว|กลัว|หน้า
+0	😰		anxious face with sweat|anxious|blue|cold|eek|face|mouth|nervous|open|rushed|scared|sweat|yikes	กังวลเหงื่อตก|กลัว|กังวล|ประสาท|ประหม่า|หน้า|เร่งรีบ|เหงื่อตก
+0	😥		sad but relieved face|anxious|call|close|complicated|disappointed|face|not|relieved|sad|sweat|time|whew	โล่งอก|ผิดหวัง|หน้า|เหงื่อตก
+0	😢		crying face|awful|cry|crying|face|feels|miss|sad|tear|triste|unhappy	ร้องไห้|น้ำตา|หน้า
+0	😭		loudly crying face|bawling|cry|crying|face|loudly|sad|sob|tear|tears|unhappy	ร้องไห้โฮ|น้ำตา|หน้า|เสียงดัง|เสียใจ
+0	😱		face screaming in fear|epic|face|fear|fearful|munch|scared|scream|screamer|screaming|shocked|surprised|woah	กลัวกรีดร้อง|กรีดร้อง|กลัว|ช็อค|ว้าว|หน้า|หวีด
+0	😖		confounded face|annoyed|confounded|confused|cringe|distraught|face|feels|frustrated|mad|sad	หน้ารำคาญ|คุ้มคลั่ง|ผิดหวัง|รำคาญ|สับสน|หงุดหงิด|หน้า|เศร้า
+0	😣		persevering face|concentrate|concentration|face|focus|headache|persevere|persevering	อดทน|หน้า
+0	😞		disappointed face|awful|blame|dejected|disappointed|face|fail|losing|sad|unhappy	หน้าผิดหวัง|ผิดหวัง|หน้า
+0	😓		downcast face with sweat|close|cold|downcast|face|feels|headache|nervous|sad|scared|sweat|yikes	เหงื่อตก|หน้า|เหงื่อ
+0	😩		weary face|crying|face|fail|feels|hungry|mad|nooo|sad|sleepy|tired|unhappy|weary	หน้าอิดโรย|ง่วง|ผิดพลาด|ร้องไห้|หน้า|หิว|อิดโรย|เศร้า|เหนื่อย
+0	😫		tired face|cost|face|feels|nap|sad|sneeze|tired	เหนื่อย|หน้า
+0	🥱		yawning face|bedtime|bored|face|goodnight|nap|night|sleep|sleepy|tired|whatever|yawn|yawning|zzz	หน้ากำลังหาว|คร่อก|งีบ|ง่วง|ง่วงเหงาหาวนอน|ฝันดี|หนาว|เบื่อ|เวลานอน|เหนื่อย
+0	😤		face with steam from nose|anger|angry|face|feels|fume|fuming|furious|fury|mad|nose|steam|triumph|unhappy|won	หน้าข่มอารมณ์|ข่มอารมณ์|จมูก|ชนะแล้ว|พ่นไอ|หน้า|เก็บกด|โกรธ|โมโห
+0	😡		enraged face|anger|angry|enraged|face|feels|mad|maddening|pouting|rage|red|shade|unhappy|upset	โกรธมาก|หน้า|โกรธ
+0	😠		angry face|anger|angry|blame|face|feels|frustrated|mad|maddening|rage|shade|unhappy|upset	หน้าโกรธ|หน้า|โมโห
+0	🤬		face with symbols on mouth|censor|cursing|cussing|face|mad|mouth|pissed|swearing|symbols	หน้ากำลังด่า|คำสาบาน|บ้า|สบถ|สาปแช่ง|เซ็นเซอร์|โกรธ
+0	😈		smiling face with horns|demon|devil|evil|face|fairy|fairytale|fantasy|horns|purple|shade|smile|smiling|tale	ยิ้มมีเขา|นิยาย|ปิศาจ|ภูต|ม่วง|ยิ้ม|หน้าปีศาจ|เขา|แฟนตาซี
+0	👿		angry face with horns|angry|demon|devil|evil|face|fairy|fairytale|fantasy|horns|imp|mischievous|purple|shade|tale	หน้าบึ้งมีเขา|ปิศาจ|ภูต|หน้า
+0	💀		skull|body|dead|death|face|fairy|fairytale|i’m|lmao|monster|tale|yolo	หัวกระโหลก|กะโหลก
+0	☠️		skull and crossbones|bone|crossbones|dead|death|face|monster|skull	กะโหลกไขว้|กระดูก|กะโหลก|ความตาย|ปิศาจ|อันตราย
+0	💩		pile of poo|bs|comic|doo|dung|face|fml|monster|pile|poo|poop|smelly|smh|stink|stinks|stinky|turd	อุนจิ|อึ
+0	🤡		clown face|clown|face	หน้าตลก|ตลก|หน้า|โจ๊กเกอร์
+0	👹		ogre|creature|devil|face|fairy|fairytale|fantasy|mask|monster|scary|tale	ยักษ์ญี่ปุ่น|ญี่ปุ่น|ปิศาจ|ยักษ์|หน้า
+0	👺		goblin|angry|creature|face|fairy|fairytale|fantasy|mask|mean|monster|tale	ปีศาจญี่ปุ่น|ญี่ปุ่น|ปิศาจ|หน้า
+0	👻		ghost|boo|creature|excited|face|fairy|fairytale|fantasy|halloween|haunting|monster|scary|silly|tale	ผี|นิทาน|น่ากลัว|หลอก|หลอน|ฮาโลวีน
+0	👽		alien|creature|extraterrestrial|face|fairy|fairytale|fantasy|monster|space|tale|ufo	เอเลี่ยน|นอกโลก|มนุษย์ต่างดาว|ยูเอฟโอ|หน้า|อวกาศ|แฟนตาซี
+0	👾		alien monster|alien|creature|extraterrestrial|face|fairy|fairytale|fantasy|game|gamer|games|monster|pixelated|space|tale|ufo	สัตว์ประหลาดเอเลี่ยน|นอกโลก|พิกเซล|มนุษย์ต่างดาว|ยูเอฟโอ|สัตว์ประหลาด|หน้า|อวกาศ|เกมส์|เอเลี่ยน
+0	🤖		robot|face|monster	หุ่นยนต์|สัตว์ประหลาด|หน้า
+0	😺		grinning cat|animal|cat|face|grinning|mouth|open|smile|smiling	แมวยิ้มอ้าปาก|ปาก|ยิ้ม|ยิ้มอ้าปาก|หน้า|อ้าปาก|แมว
+0	😸		grinning cat with smiling eyes|animal|cat|eye|eyes|face|grin|grinning|smile|smiling	แมวยิ้มอ้าปากและยิ้มออกตา|ตา|ยิงฟัน|ยิ้ม|สัตว์|หน้า|อ้าปาก|แมว
+0	😹		cat with tears of joy|animal|cat|face|joy|laugh|laughing|lol|tear|tears	แมวร้องไห้ดีใจ|ดีใจ|น้ำตา|ยิ้ม|ร้องไห้|สัตว์|หน้า|หัวเราะ|แมว
+0	😻		smiling cat with heart-eyes|animal|cat|eye|face|heart|heart-eyes|love|smile|smiling	แมวยิ้มมีตารูปหัวใจ|ตา|ยิ้ม|สัตว์|หน้า|หลงรัก|หัวใจ|แมว
+0	😼		cat with wry smile|animal|cat|face|ironic|smile|wry	แมวยิ้มเจ้าเล่ห์|ยิ้ม|ยิ้มเยาะ|หน้า|เจ้าเล่ห์|แมว
+0	😽		kissing cat|animal|cat|closed|eye|eyes|face|kiss|kissing	แมวส่งจุ๊บ|จูบ|ตา|สัตว์|ส่งจุ๊บ|หน้า|แมว
+0	🙀		weary cat|animal|cat|face|oh|surprised|weary	แมวตกใจ|ตกใจ|ประหลาดใจ|สัตว์|หน้า|แมว|โอ๊ะ
+0	😿		crying cat|animal|cat|cry|crying|face|sad|tear	แมวร้องไห้|น้ำตา|ร้องไห้|หน้า|เศร้า|แมว
+0	😾		pouting cat|animal|cat|face|pouting	แมวโกรธ|หน้า|แมว|โกรธ
+0	🙈		see-no-evil monkey|embarrassed|evil|face|forbidden|forgot|gesture|hide|monkey|no|omg|prohibited|scared|secret|smh|watch	ลิงปิดตา|ปิดตา|ลิง
+0	🙉		hear-no-evil monkey|animal|ears|evil|face|forbidden|gesture|hear|listen|monkey|no|not|prohibited|secret|shh|tmi	ลิงปิดหู|ปิดหู|ลิง
+0	🙊		speak-no-evil monkey|animal|evil|face|forbidden|gesture|monkey|no|not|oops|prohibited|quiet|secret|speak|stealth	ลิงปิดปาก|ปิดปาก|ลิง
+0	💌		love letter|heart|letter|love|mail|romance|valentine	จดหมายรัก|ความรัก|จดหมาย|หัวใจ|อีเมล
+0	💘		heart with arrow|143|adorbs|arrow|cupid|date|emotion|heart|ily|love|romance|valentine	ศรปักใจ|ความรัก|ลูกศร|หัวใจ
+0	💝		heart with ribbon|143|anniversary|emotion|heart|ily|kisses|ribbon|valentine|xoxo	หัวใจผูกริบบิ้น|ครบรอบ|จูบ|ซึ้ง|ผูกโบว์|ริบบิ้น|วาเลนไทน์|หัวใจ
+0	💖		sparkling heart|143|emotion|excited|good|heart|ily|kisses|morning|night|sparkle|sparkling|xoxo	หัวใจวิบวับ|จูบ|ตื่นเต้น|ประกาย|รัก|วิบวับ|หัวใจ|เช้า|เยี่ยม
+0	💗		growing heart|143|emotion|excited|growing|heart|heartpulse|ily|kisses|muah|nervous|pulse|xoxo	ใจพองโต|จูบ|ตื่นเต้น|ประหม่า|พองโต|สีชมพู|หัวใจ
+0	💓		beating heart|143|beating|cardio|emotion|heart|heartbeat|ily|love|pulsating|pulse	หัวใจเต้น|หัวใจ
+0	💞		revolving hearts|143|adorbs|anniversary|emotion|heart|hearts|revolving	หัวใจโคจร|หัวใจ
+0	💕		two hearts|143|anniversary|date|dating|emotion|heart|hearts|ily|kisses|love|loving|two|xoxo	ใจ 2 ดวง|ครบรอบ|คู่รัก|จูบ|ซึ้ง|มดขึ้น|หวาน|หัวใจ|เดท
+0	💟		heart decoration|143|decoration|emotion|heart|hearth|purple|white	หัวใจประดับ|หัวใจ
+0	❣️		heart exclamation|bang|exclamation|heart|heavy|mark|punctuation	เครื่องหมายอัศเจรีย์รูปหัวใจ|ตกใจ|วรรคตอน|หัวใจ|เครื่องหมายอัศเจรีย์|เลือด
+0	💔		broken heart|break|broken|crushed|emotion|heart|heartbroken|lonely|sad	อกหัก|หัวใจ
+0	❤️‍🔥		heart on fire|burn|fire|heart|love|lust|sacred	ไฟไหม้หัวใจ|รัก|ร้อนรุ่ม|หลง|หัวใจ|เผ็ด|ไฟไหม้
+0	❤️‍🩹		mending heart|healthier|heart|improving|mending|recovering|recuperating|well	หัวใจที่มีการซ่อมแซม|ซ่อมแซม|ดีขึ้น|พักฟื้น|รักษา|สุขภาพดี|หัวใจ|เยียวยา
+0	❤️		red heart|emotion|heart|love|red	หัวใจสีแดง|หัวใจ|หัวใจแดง
+0	🩷		pink heart|143|adorable|cute|emotion|heart|ily|like|love|pink|special|sweet	หัวใจสีชมพู|ชอบ|ซึ้ง|น่ารัก|พิเศษ|สวีท|สีชมพู|หลงรัก|หัวใจ
+0	🧡		orange heart|143|heart|orange	หัวใจสีส้ม|สีส้ม|หัวใจ|เปรี้ยว
+0	💛		yellow heart|143|cardiac|emotion|heart|ily|love|yellow	หัวใจสีเหลือง|ฉ่ำ|สดใส|สว่างจ้า|สีเหลือง|หัวใจ
+0	💚		green heart|143|emotion|green|heart|ily|love|romantic	หัวใจสีเขียว|ขจี|ชุ่มฉ่ำ|รักธรรมชาติ|สีขียว|หัวใจ|เย็นสบาย|โรแมนติก
+0	💙		blue heart|143|blue|emotion|heart|ily|love|romance	หัวใจสีน้ำเงิน|รัก|สีน้ำเงิน|หัวใจ|อารมณ์|โรแมนติก
+0	🩵		light blue heart|143|blue|cute|cyan|emotion|heart|ily|light|like|love|sky|special|teal	หัวใจสีฟ้า|ชอบ|ซึ้ง|น่ารัก|ฟ้าอ่อน|สีน้ำเงิน|หัวใจ|เขียว
+0	💜		purple heart|143|bestest|emotion|heart|ily|love|purple	หัวใจสีม่วง|ยอดเยี่ยม|รัก|สีม่วง|หัวใจ|อารมณ์
+0	🤎		brown heart|143|brown|heart	หัวใจสีน้ำตาล|สีน้ำตาล|หัวใจ
+0	🖤		black heart|black|evil|heart|wicked	ใจดำ|ชั่ว|ปีศาจ|สีดำ|หัวใจ|เลว|โหดร้าย
+0	🩶		grey heart|143|emotion|gray|grey|heart|ily|love|silver|slate|special	หัวใจสีเทา|พิเศษ|รัก|สีเทา|หัวใจ|หินชนวน|อารมณ์|เงิน
+0	🤍		white heart|143|heart|white	หัวใจสีขาว|บริสุทธิ์|สะอาด|สีขาว|หัวใจ
+0	💋		kiss mark|dating|emotion|heart|kiss|kissing|lips|mark|romance|sexy	รอยจูบ|จูบ|ปาก|อวัยวะ
+0	💯		hundred points|100|TRUE|a+|agree|clearly|definitely|faithful|fleek|full|hundred|keep|perfect|point|score|truth|yup	คะแนนเต็ม|100|คะแนน|จริง|ชัดเจน|เต็ม|เยี่ยม|เลิศ|เห็นด้วย
+0	💢		anger symbol|anger|angry|comic|mad|symbol|upset	สัญลักษณ์ความโกรธ|ตลก|บ้า|สัญลักษณ์|เศร้า|โกรธ|โมโห
+0	🫯		fight cloud|argument|brawl|debate|disagreement|fight|ruckus|wrestle	ก้อนเมฆต่อสู้|ชกต่อย|ตะลุมบอน|ตีรันฟันแทง|ต่อสู้|ทะเลาะ|แลกหมัด|ไม่ลงรอย
+0	💥		collision|bomb|boom|collide|comic|explode	การปะทะ|การ์ตูน|ชน|ตูม|บูม|ปะทะ|ระเบิด|โกรธมาก
+0	💫		dizzy|comic|shining|shooting|star|stars	มึนหัว|เห็นดาว
+0	💦		sweat droplets|comic|drip|droplet|droplets|drops|splashing|squirt|sweat|water|wet|work|workout	เหงื่อหยด|เหงื่อ
+0	💨		dashing away|away|cloud|comic|dash|dashing|fart|fast|go|gone|gotta|running|smoke	วิ่งฉิว|การ์ตูน|ควัน|ผายลม|พุ่งชน|หนี|หายไป|เมฆ
+0	🕳️		hole|hole	หลุม|หลุมดำ
+0	💬		speech balloon|balloon|bubble|comic|dialog|message|sms|speech|talk|text|typing	พูดไม่ออก|การ์ตูน|ข้อความ|คำพูด|คิด|บทสนทนา|พิมพ์|ฟอง
+0	👁️‍🗨️		eye in speech bubble|balloon|bubble|eye|speech|witness	ตาในลูกโป่งคำพูด|คำพูด|ตา|พยาน|ลูกโป่ง|เห็น
+0	🗨️		left speech bubble|balloon|bubble|dialog|left|speech	ฟองคำพูด|คำพูด|บทสนทนา|ฟอง|ลูกโป่ง
+0	🗯️		right anger bubble|anger|angry|balloon|bubble|mad|right	ฟองคำพูดรุนแรง|ฟองคำพูด|ลูกโป่ง|โกรธ
+0	💭		thought balloon|balloon|bubble|cartoon|cloud|comic|daydream|decisions|dream|idea|invent|invention|realize|think|thoughts|wonder	ลูกโป่งความคิด|ความคิด|ลูกโป่ง
+0	💤		ZZZ|comic|good|goodnight|night|sleep|sleeping|sleepy|tired|zzz	หลับปุ๋ย|กรน|การ์ตูน|ง่วง|นอน|ราตรีสวัสดิ์|หลับ|เหนื่อย
+1	👋	👋🏻,👋🏼,👋🏽,👋🏾,👋🏿	waving hand|bye|cya|g2g|greetings|gtg|hand|hello|hey|hi|later|outtie|ttfn|ttyl|wave|yo|you	โบกมือ|ทักทาย|บ๊ายบาย|ร่ำลา|สวัสดี|หวัดดี|อวัยวะ|ฮัลโหล|ไปก่อนนะ
+1	🤚	🤚🏻,🤚🏼,🤚🏽,🤚🏾,🤚🏿	raised back of hand|back|backhand|hand|raised	ยกมือ|มือ|หลังมือ
+1	🖐️	🖐🏻,🖐🏼,🖐🏽,🖐🏾,🖐🏿	hand with fingers splayed|finger|fingers|hand|raised|splayed|stop	ชูมือกางนิ้ว|กางนิ้ว|ชูมือ|ผาย|ยกขึ้น|หยุด|อวัยวะ
+1	✋	✋🏻,✋🏼,✋🏽,✋🏾,✋🏿	raised hand|5|five|hand|high|raised|stop	ตั้งฝ่ามือ|มือ|อวัยวะ
+1	🖖	🖖🏻,🖖🏼,🖖🏽,🖖🏾,🖖🏿	vulcan salute|Vulcan|finger|hand|hands|salute	ชูนิ้วแบบวัลแคน|นิ้ว|มือ|วัลแคน|อวัยวะ
+1	🫱	🫱🏻,🫱🏼,🫱🏽,🫱🏾,🫱🏿	rightwards hand|hand|handshake|hold|reach|right|rightward|rightwards|shake	มือหันไปทางขวา|ขวา|จับมือ|ถือ|ยื่น|หันไปทาง|เชคแฮนด์
+1	🫲	🫲🏻,🫲🏼,🫲🏽,🫲🏾,🫲🏿	leftwards hand|hand|handshake|hold|left|leftward|leftwards|reach|shake	มือหันไปทางซ้าย|จับมือ|ซ้าย|ถือ|ยื่น|หันไปทาง|เชคแฮนด์
+1	🫳	🫳🏻,🫳🏼,🫳🏽,🫳🏾,🫳🏿	palm down hand|dismiss|down|drop|dropped|hand|palm|pick|shoo|up	มือคว่ำฝ่ามือ|คว่ำ|ทำตก|ปล่อย|ฝ่ามือ|วาง|ส่งเสียงไล่|หยิบ|เลิก|เลือก
+1	🫴	🫴🏻,🫴🏼,🫴🏽,🫴🏾,🫴🏿	palm up hand|beckon|catch|come|hand|hold|know|lift|me|offer|palm|tell	มือหงายฝ่ามือ|กวัก|จับ|ถือ|ฝ่ามือ|มาเลย|ยก|หงาย|เรียก|เสนอ|แบ
+1	🫷	🫷🏻,🫷🏼,🫷🏽,🫷🏾,🫷🏿	leftwards pushing hand|block|five|halt|hand|high|hold|leftward|leftwards|pause|push|pushing|refuse|slap|stop|wait	มือผลักไปทางซ้าย|ตบ|ทางซ้าย|บล็อค|ปฏิเสธ|ผลัก|ฝ่ามือ|พักก่อน|รอ|หยุด|แปะ
+1	🫸	🫸🏻,🫸🏼,🫸🏽,🫸🏾,🫸🏿	rightwards pushing hand|block|five|halt|hand|high|hold|pause|push|pushing|refuse|rightward|rightwards|slap|stop|wait	มือผลักไปทางขวา|ตบ|ทางขวา|บล็อค|ปฏิเสธ|ผลัก|ฝ่ามือ|พักก่อน|รอ|หยุด|แปะ
+1	👌	👌🏻,👌🏼,👌🏽,👌🏾,👌🏿	OK hand|OK|awesome|bet|dope|fleek|fosho|got|gotcha|hand|legit|okay|pinch|rad|sure|sweet|three	ทำมือโอเค|ตกลง|นิ้ว|มือ|หยิก|เยี่ยม|โอเค|ใช่|ได้เลย
+1	🤌	🤌🏻,🤌🏼,🤌🏽,🤌🏾,🤌🏿	pinched fingers|fingers|gesture|hand|hold|huh|interrogation|patience|pinched|relax|sarcastic|ugh|what|zip	หุบนิ้ว|จีบ|ถาม|ท่าทาง|นิ้ว|ปากจัด|ผ่อนคลาย|มือ|หุบ|อดทน
+1	🤏	🤏🏻,🤏🏼,🤏🏽,🤏🏾,🤏🏿	pinching hand|amount|bit|fingers|hand|little|pinching|small|sort	ทำมือบีบนิ้วเข้าหากัน|จิ๋ว|ท่าทาง|นิดเดียว|บีบนิ้ว|ปริมาณ|มือ|เล็กน้อย
+1	✌️	✌🏻,✌🏼,✌🏽,✌🏾,✌🏿	victory hand|hand|peace|v|victory	ชู 2 นิ้ว|ชูสองนิ้ว
+1	🤞	🤞🏻,🤞🏼,🤞🏽,🤞🏾,🤞🏿	crossed fingers|cross|crossed|finger|fingers|hand|luck	นิ้วไขว้|ท่าทาง|นิ้ว|ภาวนา|มือ|โชคดี|ไขว้
+1	🫰	🫰🏻,🫰🏼,🫰🏽,🫰🏾,🫰🏿	hand with index finger and thumb crossed|<3|crossed|expensive|finger|hand|heart|index|love|money|snap|thumb	นิ้วชี้ไขว้นิ้วโป้ง|ดีด|มินิฮาร์ท|มือ|รัก|หัวใจ|เงิน|แพง
+1	🤟	🤟🏻,🤟🏼,🤟🏽,🤟🏾,🤟🏿	love-you gesture|ILY|fingers|gesture|hand|love|love-you|three|you	ทำมือ ‘ฉันรักเธอ’|คุณ|ท่าทาง|นิ้ว|มือ|รักเธอ|สาม
+1	🤘	🤘🏻,🤘🏼,🤘🏽,🤘🏾,🤘🏿	sign of the horns|finger|hand|horns|rock-on|sign	ชูนิ้วชาวร็อก|ขาร็อก|ชูนิ้ว|ท่าทาง|มือ|สัญญาณ|เขา
+1	🤙	🤙🏻,🤙🏼,🤙🏽,🤙🏾,🤙🏿	call me hand|Shaka|call|hand|hang|loose|me	มือโทร|มือ|โทร
+1	👈	👈🏻,👈🏼,👈🏽,👈🏾,👈🏿	backhand index pointing left|backhand|finger|hand|index|left|point|pointing	นิ้วชี้ทางซ้าย|ชี้|ซ้าย|ทิศ|ท่าทาง|นิ้ว|หลังมือ
+1	👉	👉🏻,👉🏼,👉🏽,👉🏾,👉🏿	backhand index pointing right|backhand|finger|hand|index|point|pointing|right	นิ้วชี้ทางขวา|ขวา|ชี้|นิ้ว|มือ
+1	👆	👆🏻,👆🏼,👆🏽,👆🏾,👆🏿	backhand index pointing up|backhand|finger|hand|index|point|pointing|up	หลังมือนิ้วชี้ขึ้น|ขึ้น|ชี้|ทิศ|ท่าทาง|นิ้ว|บน|หลังมือ
+1	🖕	🖕🏻,🖕🏼,🖕🏽,🖕🏾,🖕🏿	middle finger|finger|hand|middle	ชูนิ้วกลาง|ขึ้น|ชี้|ท่าทาง|มือ
+1	👇	👇🏻,👇🏼,👇🏽,👇🏾,👇🏿	backhand index pointing down|backhand|down|finger|hand|index|point|pointing	นิ้วชี้ลง|ชี้|นิ้ว|ลง|ล่าง|หลังมือ|ใต้
+1	☝️	☝🏻,☝🏼,☝🏽,☝🏾,☝🏿	index pointing up|finger|hand|index|point|pointing|this|up	นิ้วชี้ขึ้น|ขึ้น|ชี้|นิ้ว|บน|มือ|เหนือ
+1	🫵	🫵🏻,🫵🏼,🫵🏽,🫵🏾,🫵🏿	index pointing at the viewer|at|finger|hand|index|pointing|poke|viewer|you	นิ้วชี้ไปที่ผู้ดู|คุณ|จิ้ม|ชี้หน้า|นิ้ว|ผู้ดู|มือ|สั่ง|ไปที่
+1	👍	👍🏻,👍🏼,👍🏽,👍🏾,👍🏿	thumbs up|+1|good|hand|like|thumb|up|yes	ชูนิ้วโป้งขึ้น|ชอบ|ชูนิ้วโป้ง|มือ|ยกขึ้น|สุดยอด|เก่ง|เจ๋ง|เยี่ยม|โอเค
+1	👎	👎🏻,👎🏼,👎🏽,👎🏾,👎🏿	thumbs down|-1|bad|dislike|down|good|hand|no|nope|thumb|thumbs	คว่ำนิ้วโป้งลง|คว่ำลง|ดิสไลค์|นิ้วโป้ง|มือ|แย่|ไม่ชอบ
+1	🫹	🫹🏻,🫹🏼,🫹🏽,🫹🏾,🫹🏿	leftwards thumb sign|grip|left|neutral|point|that|this	ชี้นิ้วโป้งไปด้านซ้าย|ชี้|ซ้าย|ทางนั้น|ทางนี้|ทางโน้น
+1	🫺	🫺🏻,🫺🏼,🫺🏽,🫺🏾,🫺🏿	rightwards thumb sign|grip|neutral|point|right|that|this	ชี้นิ้วโป้งไปด้านขวา|ขวา|ชี้|ทางนั้น|ทางนี้|ทางโน้น
+1	✊	✊🏻,✊🏼,✊🏽,✊🏾,✊🏿	raised fist|clenched|fist|hand|punch|raised|solidarity	กำมือ|ค้อน|หมัด|อวัยวะ
+1	👊	👊🏻,👊🏼,👊🏽,👊🏾,👊🏿	oncoming fist|absolutely|agree|boom|bro|bruh|bump|clenched|correct|fist|hand|knuckle|oncoming|pound|punch|rock|ttyl	กำปั้น|ชก|มือ|อวัยวะ
+1	🤛	🤛🏻,🤛🏼,🤛🏽,🤛🏾,🤛🏿	left-facing fist|fist|left-facing|leftwards	กำปั้นขวา|กำปั้น|ขวา
+1	🤜	🤜🏻,🤜🏼,🤜🏽,🤜🏾,🤜🏿	right-facing fist|fist|right-facing|rightwards	กำปั้นซ้าย|กำปั้น|ซ้าย
+1	👏	👏🏻,👏🏼,👏🏽,👏🏾,👏🏿	clapping hands|applause|approval|awesome|clap|congrats|congratulations|excited|good|great|hand|homie|job|nice|prayed|well|yay	ตบมือ|มือ|อวัยวะ
+1	🙌	🙌🏻,🙌🏼,🙌🏽,🙌🏾,🙌🏿	raising hands|celebration|gesture|hand|hands|hooray|praise|raised|raising	ชู 2 มือ|ดีใจ|มือ|อวัยวะ
+1	🫶	🫶🏻,🫶🏼,🫶🏽,🫶🏾,🫶🏿	heart hands|<3|hands|heart|love|you	มือรูปหัวใจ|คุณ|นิ้ว|มือ|รัก|หัวใจ
+1	👐	👐🏻,👐🏼,👐🏽,👐🏾,👐🏿	open hands|hand|hands|hug|jazz|open|swerve	แบมือ|มือ|อวัยวะ
+1	🤲	🤲🏻,🤲🏼,🤲🏽,🤲🏾,🤲🏿	palms up together|cupped|dua|hands|palms|pray|prayer|together|up|wish	แบสองมือ|ฝ่ามือติดกัน|สวดมนต์|อธิษฐาน
+1	🤝	🤝🏻,🤝🏼,🤝🏽,🤝🏾,🤝🏿	handshake|agreement|deal|hand|meeting|shake	จับมือ|คืนดี|ตกลง|ประชุม|ร่วมงาน|เชคแฮนด์
+1	🙏	🙏🏻,🙏🏼,🙏🏽,🙏🏾,🙏🏿	folded hands|appreciate|ask|beg|blessed|bow|cmon|five|folded|gesture|hand|high|please|pray|thanks|thx	พนมมือ|ขอบคุณ|มือ|อวัยวะ|เคารพ|ไหว้
+1	✍️	✍🏻,✍🏼,✍🏽,✍🏾,✍🏿	writing hand|hand|write|writing	เขียนหนังสือ|มือ|อวัยวะ|เขียน
+1	💅	💅🏻,💅🏼,💅🏽,💅🏾,💅🏿	nail polish|bored|care|cosmetics|done|makeup|manicure|nail|polish|whatever	สีทาเล็บ|ตกแต่ง|ทาเล็บ|นิ้ว|มือ|สำอาง|เสริมสวย
+1	🤳	🤳🏻,🤳🏼,🤳🏽,🤳🏾,🤳🏿	selfie|camera|phone	เซลฟี่|กล้อง|มือถือ
+1	💪	💪🏻,💪🏼,💪🏽,💪🏾,💪🏿	flexed biceps|arm|beast|bench|biceps|bodybuilder|bro|curls|flex|gains|gym|jacked|muscle|press|ripped|strong|weightlift	เบ่งกล้าม|กล้าม|ยกน้ำหนัก|ยิม|อวัยวะ|เบ่ง|แขน|แข็งแรง|ไบเซป
+1	🦾		mechanical arm|accessibility|arm|mechanical|prosthetic	แขนกล|กายอุปกรณ์|การเข้าถึง|หุ่นยนต์|อวัยวะ|เทียม
+1	🦿		mechanical leg|accessibility|leg|mechanical|prosthetic	ขากล|กายอุปกรณ์|การเข้าถึง|หุ่นยนต์|อวัยวะ|เทียม
+1	🦵	🦵🏻,🦵🏼,🦵🏽,🦵🏾,🦵🏿	leg|bent|foot|kick|knee|limb	ขา|งอ|อวัยวะ|เข่า|เตะ|เท้า
+1	🦶	🦶🏻,🦶🏼,🦶🏽,🦶🏾,🦶🏿	foot|ankle|feet|kick|stomp	เท้า|กระทืบ|ข้อเท้า|เตะ|เหยียบ
+1	👂	👂🏻,👂🏼,👂🏽,👂🏾,👂🏿	ear|body|ears|hear|hearing|listen|listening|sound	หู|ฟัง|อวัยวะ
+1	🦻	🦻🏻,🦻🏼,🦻🏽,🦻🏾,🦻🏿	ear with hearing aid|accessibility|aid|ear|hard|hearing	หูใส่อุปกรณ์ช่วยฟัง|การช่วยเหลือพิเศษ|การเข้าถึง|ยาก|หู|อุปกรณ์|เครื่องช่วยฟัง|ได้ยิน
+1	👃	👃🏻,👃🏼,👃🏽,👃🏾,👃🏿	nose|body|noses|nosey|odor|smell|smells	จมูก|ดม|อวัยวะ
+1	🧠		brain|intelligent|smart	สมอง|ฉลาด
+1	🫀		anatomical heart|anatomical|beat|cardiology|heart|heartbeat|organ|pulse|real|red	หัวใจ|กายวิภาค|ชีพจร|สีแดง|หทัยวิทยา|อวัยวะ|เต้น
+1	🫁		lungs|breath|breathe|exhalation|inhalation|lung|organ|respiration	ปอด|กายวิภาค|ภายใน|ลมหายใจ|อวัยวะ
+1	🦷		tooth|dentist|pearly|teeth|white	ฟัน|ขาว|ทันตแพทย์|หมอ|ไข่มุก
+1	🦴		bone|bones|dog|skeleton|wishbone	กระดูก|สุนัข|โครงกระดูก
+1	👀		eyes|body|eye|face|googly|look|looking|omg|peep|see|seeing	ตา 2 ข้าง|ตา|อวัยวะ
+1	👁️		eye|1|body|one	ตาข้างเดียว|ข้างเดียว|ดวงตา|อวัยวะ|เพ่งมอง
+1	👅		tongue|body|lick|slurp	ลิ้น|อวัยวะ
+1	👄		mouth|beauty|body|kiss|kissing|lips|lipstick	ปาก|อวัยวะ
+1	🫦		biting lip|anxious|bite|biting|fear|flirt|flirting|kiss|lip|lipstick|nervous|sexy|uncomfortable|worried|worry	ขบริมฝีปาก|กลัว|จีบ|ประหม่า|ยั่ว|ริมฝีปาก|วิตกกังวล|อึดอัด|อ่อย|เจ้าชู้|เซ็กซี่
+1	👶	👶🏻,👶🏼,👶🏽,👶🏾,👶🏿	baby|babies|children|goo|infant|newborn|pregnant|young	ทารก|คน|ท้อง|ลูก|หัวจุก|เกิดใหม่|เด็ก
+1	🧒	🧒🏻,🧒🏼,🧒🏽,🧒🏾,🧒🏿	child|bright-eyed|grandchild|kid|young|younger	เด็ก|เด็ก
+1	👦	👦🏻,👦🏼,👦🏽,👦🏾,👦🏿	boy|bright-eyed|child|grandson|kid|son|young|younger	เด็กชาย|คน|ผู้ชาย|ลูก|หนุ่ม|หลาน|เด็ก
+1	👧	👧🏻,👧🏼,👧🏽,👧🏾,👧🏿	girl|Virgo|bright-eyed|child|daughter|granddaughter|kid|young|younger|zodiac	เด็กหญิง|คน|ผู้หญิง|ลูก|สาว|หลาน|เด็ก
+1	🧑	🧑🏻,🧑🏼,🧑🏽,🧑🏾,🧑🏿	person|adult	คน|ผู้ใหญ่|เป็นกลางทางเพศ|ไม่ระบุเพศ
+1	👱	👱🏻,👱🏼,👱🏽,👱🏾,👱🏿	person: blond hair|blond|blond-haired|human|person	คนผมทอง|คน|ต่างชาติ|บลอนด์|ผมทอง|หัวทอง
+1	👨	👨🏻,👨🏼,👨🏽,👨🏾,👨🏿	man|adult|bro	ผู้ชาย|คน
+1	🧔	🧔🏻,🧔🏼,🧔🏽,🧔🏾,🧔🏿	person: beard|beard|bearded|person|whiskers	ผู้ชายมีเครา|คน|จอน|ผู้ชาย|หนวด|เครา
+1	🧔‍♂️	🧔🏻‍♂️,🧔🏼‍♂️,🧔🏽‍♂️,🧔🏾‍♂️,🧔🏿‍♂️	man: beard|beard|bearded|man|whiskers	ชายมีเครา|คน|จอน|ผู้ชาย|หนวด|เครา
+1	🧔‍♀️	🧔🏻‍♀️,🧔🏼‍♀️,🧔🏽‍♀️,🧔🏾‍♀️,🧔🏿‍♀️	woman: beard|beard|bearded|whiskers|woman	ผู้หญิงมีเครา|ผู้หญิง|มีเครา
+1	👨‍🦰	👨🏻‍🦰,👨🏼‍🦰,👨🏽‍🦰,👨🏾‍🦰,👨🏿‍🦰	man: red hair|adult|bro|man|red hair	ผู้ชาย: ผมแดง|คน|ผมแดง|ผู้ชาย
+1	👨‍🦱	👨🏻‍🦱,👨🏼‍🦱,👨🏽‍🦱,👨🏾‍🦱,👨🏿‍🦱	man: curly hair|adult|bro|curly hair|man	ผู้ชาย: ผมหยิก|คน|ผมหยิก|ผู้ชาย
+1	👨‍🦳	👨🏻‍🦳,👨🏼‍🦳,👨🏽‍🦳,👨🏾‍🦳,👨🏿‍🦳	man: white hair|adult|bro|man|white hair	ผู้ชาย: ผมขาว|คน|ผมขาว|ผู้ชาย
+1	👨‍🦲	👨🏻‍🦲,👨🏼‍🦲,👨🏽‍🦲,👨🏾‍🦲,👨🏿‍🦲	man: bald|adult|bald|bro|man	ผู้ชาย: หัวล้าน|คน|ผู้ชาย|หัวล้าน
+1	👩	👩🏻,👩🏼,👩🏽,👩🏾,👩🏿	woman|adult|lady	ผู้หญิง|คน
+1	👩‍🦰	👩🏻‍🦰,👩🏼‍🦰,👩🏽‍🦰,👩🏾‍🦰,👩🏿‍🦰	woman: red hair|adult|lady|red hair|woman	ผู้หญิง: ผมแดง|คน|ผมแดง|ผู้หญิง
+1	🧑‍🦰	🧑🏻‍🦰,🧑🏼‍🦰,🧑🏽‍🦰,🧑🏾‍🦰,🧑🏿‍🦰	person: red hair|adult|person|red hair	คน: ผมแดง|คน|ผมแดง|ผู้ใหญ่|เป็นกลางทางเพศ|ไม่ระบุเพศ
+1	👩‍🦱	👩🏻‍🦱,👩🏼‍🦱,👩🏽‍🦱,👩🏾‍🦱,👩🏿‍🦱	woman: curly hair|adult|curly hair|lady|woman	ผู้หญิง: ผมหยิก|คน|ผมหยิก|ผู้หญิง
+1	🧑‍🦱	🧑🏻‍🦱,🧑🏼‍🦱,🧑🏽‍🦱,🧑🏾‍🦱,🧑🏿‍🦱	person: curly hair|adult|curly hair|person	คน: ผมหยิก|คน|ผมหยิก|ผู้ใหญ่|เป็นกลางทางเพศ|ไม่ระบุเพศ
+1	👩‍🦳	👩🏻‍🦳,👩🏼‍🦳,👩🏽‍🦳,👩🏾‍🦳,👩🏿‍🦳	woman: white hair|adult|lady|white hair|woman	ผู้หญิง: ผมขาว|คน|ผมขาว|ผู้หญิง
+1	🧑‍🦳	🧑🏻‍🦳,🧑🏼‍🦳,🧑🏽‍🦳,🧑🏾‍🦳,🧑🏿‍🦳	person: white hair|adult|person|white hair	คน: ผมขาว|คน|ผมขาว|ผู้ใหญ่|เป็นกลางทางเพศ|ไม่ระบุเพศ
+1	👩‍🦲	👩🏻‍🦲,👩🏼‍🦲,👩🏽‍🦲,👩🏾‍🦲,👩🏿‍🦲	woman: bald|adult|bald|lady|woman	ผู้หญิง: หัวล้าน|คน|ผู้หญิง|หัวล้าน
+1	🧑‍🦲	🧑🏻‍🦲,🧑🏼‍🦲,🧑🏽‍🦲,🧑🏾‍🦲,🧑🏿‍🦲	person: bald|adult|bald|person	คน: หัวล้าน|คน|ผู้ใหญ่|หัวล้าน|เป็นกลางทางเพศ|ไม่ระบุเพศ
+1	👱‍♀️	👱🏻‍♀️,👱🏼‍♀️,👱🏽‍♀️,👱🏾‍♀️,👱🏿‍♀️	woman: blond hair|blond|blond-haired|blonde|hair|woman	ผู้หญิงผมทอง|ผม|ผมทอง|ผู้หญิง
+1	👱‍♂️	👱🏻‍♂️,👱🏼‍♂️,👱🏽‍♂️,👱🏾‍♂️,👱🏿‍♂️	man: blond hair|blond|blond-haired|hair|man	ผู้ชายผมทอง|ผม|ผมทอง|ผู้ชาย
+1	🧓	🧓🏻,🧓🏼,🧓🏽,🧓🏾,🧓🏿	older person|adult|elderly|grandparent|old|person|wise	คนชรา|คน|ฉลาด|ชรา|ตายาย|ปู่ย่า|ผู้ใหญ่|แก่
+1	👴	👴🏻,👴🏼,👴🏽,👴🏾,👴🏿	old man|adult|bald|elderly|gramps|grandfather|grandpa|man|old|wise	ชายแก่|คนแก่|ชาย
+1	👵	👵🏻,👵🏼,👵🏽,👵🏾,👵🏿	old woman|adult|elderly|grandma|grandmother|granny|lady|old|wise|woman	หญิงแก่|คนแก่|หญิง
+1	🙍	🙍🏻,🙍🏼,🙍🏽,🙍🏾,🙍🏿	person frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|person|upset	ขมวดคิ้ว|คน|คิ้ว|บึ้งตึง|ผิดหวัง|หงุดหงิด|อารมณ์เสีย|เศร้า|แซด|ไม่พอใจ|ไม่มีความสุข
+1	🙍‍♂️	🙍🏻‍♂️,🙍🏼‍♂️,🙍🏽‍♂️,🙍🏾‍♂️,🙍🏿‍♂️	man frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|man|upset	ผู้ชายหน้าบึ้ง|ท่าทาง|ผู้ชาย|หน้าบึ้ง
+1	🙍‍♀️	🙍🏻‍♀️,🙍🏼‍♀️,🙍🏽‍♀️,🙍🏾‍♀️,🙍🏿‍♀️	woman frowning|annoyed|disappointed|disgruntled|disturbed|frown|frowning|frustrated|gesture|irritated|upset|woman	ผู้หญิงหน้าบึ้ง|ท่าทาง|ผู้หญิง|หน้าบึ้ง
+1	🙎	🙎🏻,🙎🏼,🙎🏽,🙎🏾,🙎🏿	person pouting|disappointed|downtrodden|frown|grimace|person|pouting|scowl|sulk|upset|whine	ปากยื่น|ขมวดคิ้ว|คน|งอน|ผิดหวัง|มุ่ย|หน้าบึ้ง|อารมณ์เสีย|โกรธ
+1	🙎‍♂️	🙎🏻‍♂️,🙎🏼‍♂️,🙎🏽‍♂️,🙎🏾‍♂️,🙎🏿‍♂️	man pouting|disappointed|downtrodden|frown|grimace|man|pouting|scowl|sulk|upset|whine	ผู้ชายโกรธ|ท่าทาง|ผู้ชาย|โกรธ
+1	🙎‍♀️	🙎🏻‍♀️,🙎🏼‍♀️,🙎🏽‍♀️,🙎🏾‍♀️,🙎🏿‍♀️	woman pouting|disappointed|downtrodden|frown|grimace|pouting|scowl|sulk|upset|whine|woman	ผู้หญิงโกรธ|ท่าทาง|ผู้หญิง|โกรธ
+1	🙅	🙅🏻,🙅🏼,🙅🏽,🙅🏾,🙅🏿	person gesturing NO|NO|forbidden|gesture|hand|not|person|prohibit	มือทำท่าไม่โอเค|คน|ท่าทาง|มือ|หยุด|ห้าม|อย่า|ไม่เห็นด้วย|ไม่โอเค
+1	🙅‍♂️	🙅🏻‍♂️,🙅🏼‍♂️,🙅🏽‍♂️,🙅🏾‍♂️,🙅🏿‍♂️	man gesturing NO|NO|forbidden|gesture|hand|man|not|prohibit	ผู้ชายทำท่าไม่โอเค|คน|ท่าทาง|ผู้ชาย|มือ|ห้าม|อย่า|ไม่
+1	🙅‍♀️	🙅🏻‍♀️,🙅🏼‍♀️,🙅🏽‍♀️,🙅🏾‍♀️,🙅🏿‍♀️	woman gesturing NO|NO|forbidden|gesture|hand|not|prohibit|woman	ผู้หญิงทำท่าไม่โอเค|ต้องห้าม|ท่าทาง|ผู้หญิง|ห้าม
+1	🙆	🙆🏻,🙆🏼,🙆🏽,🙆🏾,🙆🏿	person gesturing OK|OK|exercise|gesture|gesturing|hand|omg|person	ทำท่าโอเค|คน|ตกลง|ท่าทาง|มือ|ออกกำลังกาย|โอเค|ไม่น่าเชื่อ
+1	🙆‍♂️	🙆🏻‍♂️,🙆🏼‍♂️,🙆🏽‍♂️,🙆🏾‍♂️,🙆🏿‍♂️	man gesturing OK|OK|exercise|gesture|gesturing|hand|man|omg	ผู้ชายทำท่าโอเค|ตกลง|ท่าทาง|ผู้ชาย|มือ|ออกกำลังกาย|โอเค|ไม่น่าเชื่อ
+1	🙆‍♀️	🙆🏻‍♀️,🙆🏼‍♀️,🙆🏽‍♀️,🙆🏾‍♀️,🙆🏿‍♀️	woman gesturing OK|OK|exercise|gesture|gesturing|hand|omg|woman	ผู้หญิงทำท่าโอเค|ท่าทาง|ผู้หญิง|มือ|โอเค
+1	💁	💁🏻,💁🏼,💁🏽,💁🏾,💁🏿	person tipping hand|fetch|flick|flip|gossip|hand|person|sarcasm|sarcastic|sassy|seriously|tipping|whatever	โต๊ะสอบถาม|คน|ช่วยเหลือ|ซุบซิบ|ถากถาง|ทิ้ง|มือ|สะบัดผม|อะไรก็ได้
+1	💁‍♂️	💁🏻‍♂️,💁🏼‍♂️,💁🏽‍♂️,💁🏾‍♂️,💁🏿‍♂️	man tipping hand|fetch|flick|flip|gossip|hand|man|sarcasm|sarcastic|sassy|seriously|tipping|whatever	ผู้ชายแบมือ|ผู้ชาย|แบมือ
+1	💁‍♀️	💁🏻‍♀️,💁🏼‍♀️,💁🏽‍♀️,💁🏾‍♀️,💁🏿‍♀️	woman tipping hand|fetch|flick|flip|gossip|hand|sarcasm|sarcastic|sassy|seriously|tipping|whatever|woman	ผู้หญิงแบมือ|ผู้หญิง|แบมือ
+1	🙋	🙋🏻,🙋🏼,🙋🏽,🙋🏾,🙋🏿	person raising hand|gesture|hand|here|know|me|person|pick|question|raise|raising	ยกมือขึ้น|คน|คำถาม|ท่าทาง|ยกมือ|รับทราบ|รู้แล้ว|อยู่นี่|เลือกฉัน
+1	🙋‍♂️	🙋🏻‍♂️,🙋🏼‍♂️,🙋🏽‍♂️,🙋🏾‍♂️,🙋🏿‍♂️	man raising hand|gesture|hand|here|know|man|me|pick|question|raise|raising	ผู้ชายยกมือ|ท่าทาง|ผู้ชาย|ยกมือ
+1	🙋‍♀️	🙋🏻‍♀️,🙋🏼‍♀️,🙋🏽‍♀️,🙋🏾‍♀️,🙋🏿‍♀️	woman raising hand|gesture|hand|here|know|me|pick|question|raise|raising|woman	ผู้หญิงยกมือ|ท่าทาง|ผู้หญิง|ยกมือ
+1	🧏	🧏🏻,🧏🏼,🧏🏽,🧏🏾,🧏🏿	deaf person|accessibility|deaf|ear|gesture|hear|person	คนหูหนวก|การเข้าถึง|คน|ท่าทาง|พิการ|ฟัง|หูหนวก|ไม่ได้ยิน
+1	🧏‍♂️	🧏🏻‍♂️,🧏🏼‍♂️,🧏🏽‍♂️,🧏🏾‍♂️,🧏🏿‍♂️	deaf man|accessibility|deaf|ear|gesture|hear|man	ผู้ชายหูหนวก|ผู้ชาย|หูหนวก
+1	🧏‍♀️	🧏🏻‍♀️,🧏🏼‍♀️,🧏🏽‍♀️,🧏🏾‍♀️,🧏🏿‍♀️	deaf woman|accessibility|deaf|ear|gesture|hear|woman	ผู้หญิงหูหนวก|ผู้หญิง|หูหนวก
+1	🙇	🙇🏻,🙇🏼,🙇🏽,🙇🏾,🙇🏿	person bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|meditate|meditation|person|pity|regret|sorry	ท่าขอโทษ|ขอร้อง|ขออภัย|ขอโทษ|คน|ท่าทาง|สมาธิ|สำนึกผิด|เสียใจ|โค้งคำนับ
+1	🙇‍♂️	🙇🏻‍♂️,🙇🏼‍♂️,🙇🏽‍♂️,🙇🏾‍♂️,🙇🏿‍♂️	man bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|man|meditate|meditation|pity|regret|sorry	ผู้ชายหมอบคำนับ|กราบ|ขอโทษ|ท่าทาง|ผู้ชาย
+1	🙇‍♀️	🙇🏻‍♀️,🙇🏼‍♀️,🙇🏽‍♀️,🙇🏾‍♀️,🙇🏿‍♀️	woman bowing|apology|ask|beg|bow|bowing|favor|forgive|gesture|meditate|meditation|pity|regret|sorry|woman	ผู้หญิงหมอบคำนับ|ขอร้อง|ขออภัย|ขอโทษ|ท่าทาง|ผู้หญิง|สมาธิ|สำนึกผิด|เสียใจ|โค้งคำนับ
+1	🤦	🤦🏻,🤦🏼,🤦🏽,🤦🏾,🤦🏿	person facepalming|again|bewilder|disbelief|exasperation|facepalm|no|not|oh|omg|person|shock|smh	หมดกัน|คน|งง|ช็อค|ตกใจ|ผิดหวัง|เสียใจ|เหลือเชื่อ|โธ่|ไม่นะ
+1	🤦‍♂️	🤦🏻‍♂️,🤦🏼‍♂️,🤦🏽‍♂️,🤦🏾‍♂️,🤦🏿‍♂️	man facepalming|again|bewilder|disbelief|exasperation|facepalm|man|no|not|oh|omg|shock|smh	ผู้ชายเอามือก่ายหน้าผาก|กุมขมับ|งง|ช็อค|ตกใจ|ผิดหวัง|ผู้ชาย|เสียใจ|เหลือเชื่อ|โธ่|ไม่นะ
+1	🤦‍♀️	🤦🏻‍♀️,🤦🏼‍♀️,🤦🏽‍♀️,🤦🏾‍♀️,🤦🏿‍♀️	woman facepalming|again|bewilder|disbelief|exasperation|facepalm|no|not|oh|omg|shock|smh|woman	ผู้หญิงเอามือก่ายหน้าผาก|กุมขมับ|งง|ช็อค|ตกใจ|ผิดหวัง|ผู้หญิง|เสียใจ|เหลือเชื่อ|โธ่|ไม่นะ
+1	🤷	🤷🏻,🤷🏼,🤷🏽,🤷🏾,🤷🏿	person shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|maybe|person|shrug|shrugging|whatever|who	ยักไหล่|ช่างเถอะ|ไม่รู้|ไม่สน|ไม่แคร์
+1	🤷‍♂️	🤷🏻‍♂️,🤷🏼‍♂️,🤷🏽‍♂️,🤷🏾‍♂️,🤷🏿‍♂️	man shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|man|maybe|shrug|shrugging|whatever|who	ผู้ชายยักไหล่|ผู้ชาย|ยักไหล่|รู้|สงสัย|อาจจะ|เฉยเมย|เดา|ไม่ทราบ|ไม่สนใจ
+1	🤷‍♀️	🤷🏻‍♀️,🤷🏼‍♀️,🤷🏽‍♀️,🤷🏾‍♀️,🤷🏿‍♀️	woman shrugging|doubt|dunno|guess|idk|ignorance|indifference|knows|maybe|shrug|shrugging|whatever|who|woman	ผู้หญิงยักไหล่|ผู้หญิง|ยักไหล่|รู้|สงสัย|อาจจะ|เฉยเมย|เดา|ไม่ทราบ|ไม่สนใจ
+1	🧑‍⚕️	🧑🏻‍⚕️,🧑🏼‍⚕️,🧑🏽‍⚕️,🧑🏾‍⚕️,🧑🏿‍⚕️	health worker|doctor|health|healthcare|nurse|therapist|worker	หมอ|นักบำบัด|พยาบาล|เจ้าหน้าที่อนามัย
+1	👨‍⚕️	👨🏻‍⚕️,👨🏼‍⚕️,👨🏽‍⚕️,👨🏾‍⚕️,👨🏿‍⚕️	man health worker|doctor|health|healthcare|man|nurse|therapist|worker	หมอชาย|การดูแลสุขภาพ|นักบำบัด|นายแพทย์|ผู้ชาย|พยาบาล|หมอ
+1	👩‍⚕️	👩🏻‍⚕️,👩🏼‍⚕️,👩🏽‍⚕️,👩🏾‍⚕️,👩🏿‍⚕️	woman health worker|doctor|health|healthcare|nurse|therapist|woman|worker	หมอหญิง|การดูแลสุขภาพ|คน|นักบำบัด|พยาบาล|หมอ|แพทย์หญิง
+1	🧑‍🎓	🧑🏻‍🎓,🧑🏼‍🎓,🧑🏽‍🎓,🧑🏾‍🎓,🧑🏿‍🎓	student|graduate	บัณฑิต|รับปริญญา
+1	👨‍🎓	👨🏻‍🎓,👨🏼‍🎓,👨🏽‍🎓,👨🏾‍🎓,👨🏿‍🎓	man student|graduate|man|student	นักเรียนชาย|จบการศึกษา|นักเรียน|บัณฑิต|ผู้ชาย
+1	👩‍🎓	👩🏻‍🎓,👩🏼‍🎓,👩🏽‍🎓,👩🏾‍🎓,👩🏿‍🎓	woman student|graduate|student|woman	นักเรียนหญิง|นักเรียน|ผู้หญิง|เรียนจบ
+1	🧑‍🏫	🧑🏻‍🏫,🧑🏼‍🏫,🧑🏽‍🏫,🧑🏾‍🏫,🧑🏿‍🏫	teacher|instructor|lecturer|professor	ครู|ผู้สอน|ศาสตราจารย์|อาจารย์
+1	👨‍🏫	👨🏻‍🏫,👨🏼‍🏫,👨🏽‍🏫,👨🏾‍🏫,👨🏿‍🏫	man teacher|instructor|lecturer|man|professor|teacher	ครูชาย|ครู|บรรยาย|ผู้ชาย|ศาสตราจารย์|สอน|อาจารย์
+1	👩‍🏫	👩🏻‍🏫,👩🏼‍🏫,👩🏽‍🏫,👩🏾‍🏫,👩🏿‍🏫	woman teacher|instructor|lecturer|professor|teacher|woman	ครูหญิง|ครู|บรรยาย|ผู้หญิง|ศาสตราจารย์|สอน|อาจารย์
+1	🧑‍⚖️	🧑🏻‍⚖️,🧑🏼‍⚖️,🧑🏽‍⚖️,🧑🏾‍⚖️,🧑🏿‍⚖️	judge|justice|law|scales	ผู้พิพากษา|ตราชั่ง
+1	👨‍⚖️	👨🏻‍⚖️,👨🏼‍⚖️,👨🏽‍⚖️,👨🏾‍⚖️,👨🏿‍⚖️	man judge|judge|justice|law|man|scales	ผู้พิพากษาชาย|กฎหมาย|ชาย|ตราชั่ง|ผู้พิพากษา|ยุติธรรม|ศาล
+1	👩‍⚖️	👩🏻‍⚖️,👩🏼‍⚖️,👩🏽‍⚖️,👩🏾‍⚖️,👩🏿‍⚖️	woman judge|judge|justice|law|scales|woman	ผู้พิพากษาหญิง|การตัดสิน|ตราชั่ง|ผู้หญิง
+1	🧑‍🌾	🧑🏻‍🌾,🧑🏼‍🌾,🧑🏽‍🌾,🧑🏾‍🌾,🧑🏿‍🌾	farmer|gardener|rancher	ชาวนา|ชาวสวน|เจ้าของฟาร์ม
+1	👨‍🌾	👨🏻‍🌾,👨🏼‍🌾,👨🏽‍🌾,👨🏾‍🌾,👨🏿‍🌾	man farmer|farmer|gardener|man|rancher	ชาวนาชาย|งาน|ชาวนา|ชาวสวน|ผู้ชาย|เจ้าของฟาร์ม
+1	👩‍🌾	👩🏻‍🌾,👩🏼‍🌾,👩🏽‍🌾,👩🏾‍🌾,👩🏿‍🌾	woman farmer|farmer|gardener|rancher|woman	ชาวนาหญิง|งาน|ชาวนา|ชาวสวน|ผู้หญิง|เจ้าของฟาร์ม
+1	🧑‍🍳	🧑🏻‍🍳,🧑🏼‍🍳,🧑🏽‍🍳,🧑🏾‍🍳,🧑🏿‍🍳	cook|chef	กุ๊ก|เชฟ
+1	👨‍🍳	👨🏻‍🍳,👨🏼‍🍳,👨🏽‍🍳,👨🏾‍🍳,👨🏿‍🍳	man cook|chef|cook|man	พ่อครัว|งาน|ผู้ชาย|เชฟ
+1	👩‍🍳	👩🏻‍🍳,👩🏼‍🍳,👩🏽‍🍳,👩🏾‍🍳,👩🏿‍🍳	woman cook|chef|cook|woman	แม่ครัว|งาน|ผู้หญิง|เชฟ
+1	🧑‍🔧	🧑🏻‍🔧,🧑🏼‍🔧,🧑🏽‍🔧,🧑🏾‍🔧,🧑🏿‍🔧	mechanic|electrician|plumber|tradesperson	ช่างกล|ช่าง|ช่างประปา|ช่างไฟฟ้า
+1	👨‍🔧	👨🏻‍🔧,👨🏼‍🔧,👨🏽‍🔧,👨🏾‍🔧,👨🏿‍🔧	man mechanic|electrician|man|mechanic|plumber|tradesperson	ช่างซ่อมชาย|งาน|ช่างกล|ช่างประปา|ช่างไฟฟ้า|ซ่อมแซม|ผู้ชาย
+1	👩‍🔧	👩🏻‍🔧,👩🏼‍🔧,👩🏽‍🔧,👩🏾‍🔧,👩🏿‍🔧	woman mechanic|electrician|mechanic|plumber|tradesperson|woman	ช่างซ่อมหญิง|งาน|ช่างกล|ช่างประปา|ช่างไฟฟ้า|ซ่อมแซม|ผู้หญิง
+1	🧑‍🏭	🧑🏻‍🏭,🧑🏼‍🏭,🧑🏽‍🏭,🧑🏾‍🏭,🧑🏿‍🏭	factory worker|assembly|factory|industrial|worker	พนักงานโรงงาน|คนงาน|พนักงาน|อุตสาหกรรม|โรงงาน
+1	👨‍🏭	👨🏻‍🏭,👨🏼‍🏭,👨🏽‍🏭,👨🏾‍🏭,👨🏿‍🏭	man factory worker|assembly|factory|industrial|man|worker	พนักงานโรงงานชาย|คน|ประกอบ|ผู้ชาย|พนักงาน|อุตสาหกรรม|โรงงาน
+1	👩‍🏭	👩🏻‍🏭,👩🏼‍🏭,👩🏽‍🏭,👩🏾‍🏭,👩🏿‍🏭	woman factory worker|assembly|factory|industrial|woman|worker	พนักงานโรงงานหญิง|คน|ประกอบ|ผู้หญิง|พนักงาน|อุตสาหกรรม|โรงงาน
+1	🧑‍💼	🧑🏻‍💼,🧑🏼‍💼,🧑🏽‍💼,🧑🏾‍💼,🧑🏿‍💼	office worker|architect|business|manager|office|white-collar|worker	พนักงานออฟฟิศ|ธุรกิจ|ผู้จัดการ|พนักงานบริษัท|สถาปนิก|ออฟฟิศ
+1	👨‍💼	👨🏻‍💼,👨🏼‍💼,👨🏽‍💼,👨🏾‍💼,👨🏿‍💼	man office worker|architect|business|man|manager|office|white-collar|worker	พนักงานบริษัทชาย|ธุรกิจ|บริษัท|ผู้จัดการ|ผู้ชาย|พนักงาน|สถาปนิก|ออฟฟิศ
+1	👩‍💼	👩🏻‍💼,👩🏼‍💼,👩🏽‍💼,👩🏾‍💼,👩🏿‍💼	woman office worker|architect|business|manager|office|white-collar|woman|worker	พนักงานบริษัทหญิง|ธุรกิจ|บริษัท|ผู้จัดการ|ผู้หญิง|พนักงาน|สถาปนิก|ออฟฟิศ
+1	🧑‍🔬	🧑🏻‍🔬,🧑🏼‍🔬,🧑🏽‍🔬,🧑🏾‍🔬,🧑🏿‍🔬	scientist|biologist|chemist|engineer|mathematician|physicist	นักวิทยาศาสตร์|นักชีววิทยา|นักฟิสิกส์|นักเคมี|วิศวกร
+1	👨‍🔬	👨🏻‍🔬,👨🏼‍🔬,👨🏽‍🔬,👨🏾‍🔬,👨🏿‍🔬	man scientist|biologist|chemist|engineer|man|mathematician|physicist|scientist	นักวิทยาศาสตร์ชาย|คณิต|งาน|ชีววิทยา|นักวิทยาศาสตร์|ผู้ชาย|ฟิสิกส์|วิศวกร|เคมี
+1	👩‍🔬	👩🏻‍🔬,👩🏼‍🔬,👩🏽‍🔬,👩🏾‍🔬,👩🏿‍🔬	woman scientist|biologist|chemist|engineer|mathematician|physicist|scientist|woman	นักวิทยาศาสตร์หญิง|คณิต|งาน|ชีววิทยา|นักวิทยาศาสตร์|ผู้หญิง|ฟิสิกส์|วิศวกร|เคมี
+1	🧑‍💻	🧑🏻‍💻,🧑🏼‍💻,🧑🏽‍💻,🧑🏾‍💻,🧑🏿‍💻	technologist|coder|computer|developer|inventor|software	ผู้เชี่ยวชาญด้านเทคโนโลยี|คอมพิวเตอร์|ซอฟต์แวร์|นักประดิษฐ์|นักพัฒนา|โปรแกรมเมอร์
+1	👨‍💻	👨🏻‍💻,👨🏼‍💻,👨🏽‍💻,👨🏾‍💻,👨🏿‍💻	man technologist|coder|computer|developer|inventor|man|software|technologist	ผู้เชี่ยวชาญด้านเทคโนโลยีชาย|คอมพิวเตอร์|ซอฟต์แวร์|นักประดิษฐ์|นักพัฒนา|ผู้ชาย|ผู้เชี่ยวชาญด้านเทคโนโลยี|โปรแกรมเมอร์
+1	👩‍💻	👩🏻‍💻,👩🏼‍💻,👩🏽‍💻,👩🏾‍💻,👩🏿‍💻	woman technologist|coder|computer|developer|inventor|software|technologist|woman	ผู้เชี่ยวชาญด้านเทคโนโลยีหญิง|คอมพิวเตอร์|ซอฟต์แวร์|นักประดิษฐ์|นักพัฒนา|ผู้หญิง|ผู้เชี่ยวชาญด้านเทคโนโลยี|โปรแกรมเมอร์
+1	🧑‍🎤	🧑🏻‍🎤,🧑🏼‍🎤,🧑🏽‍🎤,🧑🏾‍🎤,🧑🏿‍🎤	singer|actor|entertainer|rock|rockstar|star	นักร้อง|ดารา|นักแสดง|ผู้ให้ความบันเทิง|ร็อค
+1	👨‍🎤	👨🏻‍🎤,👨🏼‍🎤,👨🏽‍🎤,👨🏾‍🎤,👨🏿‍🎤	man singer|actor|entertainer|man|rock|rockstar|singer|star	นักร้องชาย|งาน|ดารา|นักร้อง|นักแสดง|ผู้ชาย|ผู้ให้ความบันเทิง|ร็อค
+1	👩‍🎤	👩🏻‍🎤,👩🏼‍🎤,👩🏽‍🎤,👩🏾‍🎤,👩🏿‍🎤	woman singer|actor|entertainer|rock|rockstar|singer|star|woman	นักร้องหญิง|งาน|ดารา|นักร้อง|นักแสดง|ผู้หญิง|ผู้ให้ความบันเทิง|ร็อค
+1	🧑‍🎨	🧑🏻‍🎨,🧑🏼‍🎨,🧑🏽‍🎨,🧑🏾‍🎨,🧑🏿‍🎨	artist|palette	ศิลปิน|จานสี
+1	👨‍🎨	👨🏻‍🎨,👨🏼‍🎨,👨🏽‍🎨,👨🏾‍🎨,👨🏿‍🎨	man artist|artist|man|palette	ศิลปินชาย|งาน|จานสี|ผู้ชาย|วาดภาพ|ศิลปิน
+1	👩‍🎨	👩🏻‍🎨,👩🏼‍🎨,👩🏽‍🎨,👩🏾‍🎨,👩🏿‍🎨	woman artist|artist|palette|woman	ศิลปินหญิง|งาน|จานสี|ผู้หญิง|วาดภาพ|ศิลปิน
+1	🧑‍✈️	🧑🏻‍✈️,🧑🏼‍✈️,🧑🏽‍✈️,🧑🏾‍✈️,🧑🏿‍✈️	pilot|plane	นักบิน|เครื่องบิน
+1	👨‍✈️	👨🏻‍✈️,👨🏼‍✈️,👨🏽‍✈️,👨🏾‍✈️,👨🏿‍✈️	man pilot|man|pilot|plane	นักบินชาย|นักบิน|ผู้ชาย|เครื่องบิน
+1	👩‍✈️	👩🏻‍✈️,👩🏼‍✈️,👩🏽‍✈️,👩🏾‍✈️,👩🏿‍✈️	woman pilot|pilot|plane|woman	นักบินหญิง|นักบิน|ผู้หญิง|เครื่องบิน
+1	🧑‍🚀	🧑🏻‍🚀,🧑🏼‍🚀,🧑🏽‍🚀,🧑🏾‍🚀,🧑🏿‍🚀	astronaut|rocket|space	นักบินอวกาศ|จรวด
+1	👨‍🚀	👨🏻‍🚀,👨🏼‍🚀,👨🏽‍🚀,👨🏾‍🚀,👨🏿‍🚀	man astronaut|astronaut|man|rocket|space	นักบินอวกาศชาย|งาน|จรวด|นักบินอวกาศ|ผู้ชาย
+1	👩‍🚀	👩🏻‍🚀,👩🏼‍🚀,👩🏽‍🚀,👩🏾‍🚀,👩🏿‍🚀	woman astronaut|astronaut|rocket|space|woman	นักบินอวกาศหญิง|งาน|จรวด|นักบินอวกาศ|ผู้หญิง
+1	🧑‍🚒	🧑🏻‍🚒,🧑🏼‍🚒,🧑🏽‍🚒,🧑🏾‍🚒,🧑🏿‍🚒	firefighter|fire|firetruck	พนักงานดับเพลิง|รถดับเพลิง|ไฟไหม้
+1	👨‍🚒	👨🏻‍🚒,👨🏼‍🚒,👨🏽‍🚒,👨🏾‍🚒,👨🏿‍🚒	man firefighter|fire|firefighter|firetruck|man	พนักงานดับเพลิงชาย|งาน|ผู้ชาย|พนักงานดับเพลิง|รถดับเพลิง|ไฟไหม้
+1	👩‍🚒	👩🏻‍🚒,👩🏼‍🚒,👩🏽‍🚒,👩🏾‍🚒,👩🏿‍🚒	woman firefighter|fire|firefighter|firetruck|woman	พนักงานดับเพลิงหญิง|งาน|ผู้หญิง|พนักงานดับเพลิง|รถดับเพลิง|ไฟไหม้
+1	👮	👮🏻,👮🏼,👮🏽,👮🏾,👮🏿	police officer|apprehend|arrest|citation|cop|law|officer|over|police|pulled|undercover	เจ้าหน้าที่ตำรวจ|กฎหมาย|งาน|จับกุม|ตั้งด่าน|ตำรวจ|นอกเครื่องแบบ|ผู้ชาย|เจ้าหน้าที่
+1	👮‍♂️	👮🏻‍♂️,👮🏼‍♂️,👮🏽‍♂️,👮🏾‍♂️,👮🏿‍♂️	man police officer|apprehend|arrest|citation|cop|law|man|officer|over|police|pulled|undercover	ตำรวจชาย|ตำรวจ|ผู้ชาย|เจ้าหน้าที่
+1	👮‍♀️	👮🏻‍♀️,👮🏼‍♀️,👮🏽‍♀️,👮🏾‍♀️,👮🏿‍♀️	woman police officer|apprehend|arrest|citation|cop|law|officer|over|police|pulled|undercover|woman	ตำรวจหญิง|กฎหมาย|งาน|จับกุม|ตั้งด่าน|ตำรวจ|นอกเครื่องแบบ|ผู้หญิง|เจ้าหน้าที่
+1	🕵️	🕵🏻,🕵🏼,🕵🏽,🕵🏾,🕵🏿	detective|sleuth|spy	นักสืบ|งาน|แกะรอย
+1	🕵️‍♂️	🕵🏻‍♂️,🕵🏼‍♂️,🕵🏽‍♂️,🕵🏾‍♂️,🕵🏿‍♂️	man detective|detective|man|sleuth|spy	นักสืบชาย|นักสืบ|ผู้ชาย|สายลับ
+1	🕵️‍♀️	🕵🏻‍♀️,🕵🏼‍♀️,🕵🏽‍♀️,🕵🏾‍♀️,🕵🏿‍♀️	woman detective|detective|sleuth|spy|woman	นักสืบหญิง|นักสืบ|ผู้หญิง|สายลับ
+1	💂	💂🏻,💂🏼,💂🏽,💂🏾,💂🏿	guard|buckingham|helmet|london|palace	การ์ดคุ้มกัน|การ์ด|คุ้มกัน|งาน|ทหาร|บัคกิงแฮม|พระราชวัง|ยาม|ลอนดอน|หมวก
+1	💂‍♂️	💂🏻‍♂️,💂🏼‍♂️,💂🏽‍♂️,💂🏾‍♂️,💂🏿‍♂️	man guard|buckingham|guard|helmet|london|man|palace	องครักษ์ชาย|ผู้ชาย|องครักษ์
+1	💂‍♀️	💂🏻‍♀️,💂🏼‍♀️,💂🏽‍♀️,💂🏾‍♀️,💂🏿‍♀️	woman guard|buckingham|guard|helmet|london|palace|woman	องครักษ์หญิง|คุ้มกัน|งาน|ทหาร|บัคกิงแฮม|ผู้หญิง|พระราชวัง|ลอนดอน|หมวก|องครักษ์
+1	🥷	🥷🏻,🥷🏼,🥷🏽,🥷🏾,🥷🏿	ninja|assassin|fight|fighter|hidden|person|secret|skills|sly|soldier|stealth|war	นินจา|คน|ความลับ|ซ่อน|ต่อสู้|ทหาร|ทักษะ|พรางตัว|สงคราม|สังหาร
+1	👷	👷🏻,👷🏼,👷🏽,👷🏾,👷🏿	construction worker|build|construction|fix|hardhat|hat|man|person|rebuild|remodel|repair|work|worker	คนงานก่อสร้าง|ก่อสร้าง|คนงาน|ช่าง|ซ่อมแซม|ปลอดภัยไว้ก่อน|ผู้ชาย|หมวกนิรภัย
+1	👷‍♂️	👷🏻‍♂️,👷🏼‍♂️,👷🏽‍♂️,👷🏾‍♂️,👷🏿‍♂️	man construction worker|build|construction|fix|hardhat|hat|man|rebuild|remodel|repair|work|worker	พนักงานก่อสร้างชาย|ก่อสร้าง|คนงาน|ผู้ชาย
+1	👷‍♀️	👷🏻‍♀️,👷🏼‍♀️,👷🏽‍♀️,👷🏾‍♀️,👷🏿‍♀️	woman construction worker|build|construction|fix|hardhat|hat|man|rebuild|remodel|repair|woman|work|worker	พนักงานก่อสร้างหญิง|ก่อสร้าง|คนงาน|ช่าง|ซ่อมแซม|ปลอดภัยไว้ก่อน|ผู้หญิง|หมวกนิรภัย
+1	🫅	🫅🏻,🫅🏼,🫅🏽,🫅🏾,🫅🏿	person with crown|crown|monarch|noble|person|regal|royal|royalty	คนสวมมงกุฎ|กษัตริย์|ขุนนาง|คนชั้นสูง|ควีน|คิง|พระราชา|มงกุฎ|ราชนิกูล|ราชวงศ์|ราชินี
+1	🤴	🤴🏻,🤴🏼,🤴🏽,🤴🏾,🤴🏿	prince|crown|fairy|fairytale|fantasy|king|royal|royalty|tale	เจ้าชาย|องค์ชาย
+1	👸	👸🏻,👸🏼,👸🏽,👸🏾,👸🏿	princess|crown|fairy|fairytale|fantasy|queen|royal|royalty|tale	เจ้าหญิง|เทพนิยาย
+1	👳	👳🏻,👳🏼,👳🏽,👳🏾,👳🏿	person wearing turban|person|turban|wearing	ชายโพกหัว|คน|ชาวมุสลิม|ผู้ชาย|ผ้า|โพกหัว
+1	👳‍♂️	👳🏻‍♂️,👳🏼‍♂️,👳🏽‍♂️,👳🏾‍♂️,👳🏿‍♂️	man wearing turban|man|turban|wearing	ผู้ชายโพกหัว|ผู้ชาย|ผ้าโพกหัว
+1	👳‍♀️	👳🏻‍♀️,👳🏼‍♀️,👳🏽‍♀️,👳🏾‍♀️,👳🏿‍♀️	woman wearing turban|turban|wearing|woman	ผู้หญิงโพกหัว|คน|ชาวมุสลิม|ผู้หญิง|ผ้า|โพกหัว
+1	👲	👲🏻,👲🏼,👲🏽,👲🏾,👲🏿	person with skullcap|Chinese|cap|gua|guapi|hat|mao|person|pi|skullcap	ชายจีน|คน|ชาวจีน|ผู้ชาย|หมวก
+1	🧕	🧕🏻,🧕🏼,🧕🏽,🧕🏾,🧕🏿	woman with headscarf|bandana|head|headscarf|hijab|kerchief|mantilla|tichel|woman	ผู้หญิงโพกศีรษะ|คน|คลุม|ชาวมุสลิม|ผู้หญิง|ผ้าพันคอ|ศีรษะ|หัว|ฮิญาบ|โพก
+1	🤵	🤵🏻,🤵🏼,🤵🏽,🤵🏾,🤵🏿	person in tuxedo|formal|person|tuxedo|wedding	คนหล่อ|ทักซิโด้|ทางการ|ผู้ชาย|หนุ่ม|เจ้าบ่าว|เต็มยศ|เฟี้ยว|แต่งงาน
+1	🤵‍♂️	🤵🏻‍♂️,🤵🏼‍♂️,🤵🏽‍♂️,🤵🏾‍♂️,🤵🏿‍♂️	man in tuxedo|formal|groom|man|tuxedo|wedding	ผู้ชายใส่ทักซิโด้|ทักซิโด้|ผู้ชาย
+1	🤵‍♀️	🤵🏻‍♀️,🤵🏼‍♀️,🤵🏽‍♀️,🤵🏾‍♀️,🤵🏿‍♀️	woman in tuxedo|formal|tuxedo|wedding|woman	ผู้หญิงใส่ทักซิโด้|ทักซิโด้|ผู้หญิง
+1	👰	👰🏻,👰🏼,👰🏽,👰🏾,👰🏿	person with veil|person|veil|wedding	เจ้าสาว|แต่งงาน
+1	👰‍♂️	👰🏻‍♂️,👰🏼‍♂️,👰🏽‍♂️,👰🏾‍♂️,👰🏿‍♂️	man with veil|man|veil|wedding	ผู้ชายที่มีผ้าคลุมหน้า|ผู้ชาย|ผ้าคลุมหน้า
+1	👰‍♀️	👰🏻‍♀️,👰🏼‍♀️,👰🏽‍♀️,👰🏾‍♀️,👰🏿‍♀️	woman with veil|bride|veil|wedding|woman	ผู้หญิงที่มีผ้าคลุมหน้า|ผู้หญิง|ผ้าคลุมหน้า
+1	🤰	🤰🏻,🤰🏼,🤰🏽,🤰🏾,🤰🏿	pregnant woman|pregnant|woman	คนท้อง|ท้อง|แม่
+1	🫃	🫃🏻,🫃🏼,🫃🏽,🫃🏾,🫃🏿	pregnant man|belly|bloated|full|man|overeat|pregnant	ผู้ชายตั้งครรภ์|กินเยอะ|ครรภ์|ตั้งท้อง|ป่อง|ผู้ชาย|พุง|มีลูก|อิ่ม
+1	🫄	🫄🏻,🫄🏼,🫄🏽,🫄🏾,🫄🏿	pregnant person|belly|bloated|full|overeat|person|pregnant|stuffed	คนตั้งครรภ์|กินเยอะ|คน|ครรภ์|ตั้งท้อง|ป่อง|พุง|มีลูก|อิ่ม
+1	🤱	🤱🏻,🤱🏼,🤱🏽,🤱🏾,🤱🏿	breast-feeding|baby|breast|feeding|mom|mother|nursing|woman	ให้นม|ผู้หญิง|หน้าอก|เด็กทารก|เลี้ยงลูก|แม่
+1	👩‍🍼	👩🏻‍🍼,👩🏼‍🍼,👩🏽‍🍼,👩🏾‍🍼,👩🏿‍🍼	woman feeding baby|baby|feed|feeding|mom|mother|nanny|newborn|nursing|woman	ผู้หญิงให้นมลูก|ขวดนม|คน|ความรัก|ผู้หญิง|มารดา|เด็กทารก|เลี้ยงลูก|แม่|แรกเกิด
+1	👨‍🍼	👨🏻‍🍼,👨🏼‍🍼,👨🏽‍🍼,👨🏾‍🍼,👨🏿‍🍼	man feeding baby|baby|dad|father|feed|feeding|man|nanny|newborn|nursing	ผู้ชายให้นมลูก|ขวดนม|คน|ความรัก|บิดา|ผู้ชาย|พ่อ|เด็กทารก|เลี้ยงลูก|แรกเกิด
+1	🧑‍🍼	🧑🏻‍🍼,🧑🏼‍🍼,🧑🏽‍🍼,🧑🏾‍🍼,🧑🏿‍🍼	person feeding baby|baby|feed|feeding|nanny|newborn|nursing|parent	คนให้นมลูก|ขวดนม|คน|พ่อแม่|รัก|เด็กทารก|เลี้ยงลูก|แรกเกิด
+1	👼	👼🏻,👼🏼,👼🏽,👼🏾,👼🏿	baby angel|angel|baby|church|face|fairy|fairytale|fantasy|tale	นางฟ้าเด็ก|ทารก|นางฟ้า|เด็ก|เทพนิยาย|เทวดา
+1	🎅	🎅🏻,🎅🏼,🎅🏽,🎅🏾,🎅🏿	Santa Claus|Christmas|celebration|claus|fairy|fantasy|father|holiday|merry|santa|tale|xmas	ซานต้า|คริสต์มาส|ซานตาคลอส
+1	🤶	🤶🏻,🤶🏼,🤶🏽,🤶🏾,🤶🏿	Mrs. Claus|Christmas|Mrs|celebration|claus|fairy|fantasy|holiday|merry|mother|santa|tale|xmas	นางซานต้า|คริสต์มาส|ฉลอง|ซานตาคลอส|นิทาน|วันหยุด|แฟนตาซี|แมรี่|แม่
+1	🧑‍🎄	🧑🏻‍🎄,🧑🏼‍🎄,🧑🏽‍🎄,🧑🏾‍🎄,🧑🏿‍🎄	Mx Claus|Christmas|Mx|celebration|claus|fairy|fantasy|holiday|merry|santa|tale|xmas	ซานตาคลอส|คริสต์มาส|ฉลอง|นิทาน|วันหยุด|สุขสันต์|แฟนตาซี
+1	🦸	🦸🏻,🦸🏼,🦸🏽,🦸🏾,🦸🏿	superhero|good|hero|superpower	ซุปเปอร์ฮีโร่|ซุปเปอร์แมน|ดี|พลังวิเศษ|พาวเวอร์|ยอดมนุษย์|วีรบุรุษ|ฮีโร่|เก่ง
+1	🦸‍♂️	🦸🏻‍♂️,🦸🏼‍♂️,🦸🏽‍♂️,🦸🏾‍♂️,🦸🏿‍♂️	man superhero|good|hero|man|superhero|superpower	พระเอก|จอมพลัง|ตัวพ่อ|ผู้ชาย|ฮีโร่|เก่ง
+1	🦸‍♀️	🦸🏻‍♀️,🦸🏼‍♀️,🦸🏽‍♀️,🦸🏾‍♀️,🦸🏿‍♀️	woman superhero|good|hero|heroine|superhero|superpower|woman	ยอดหญิง|จอมพลัง|ตัวแม่|ผู้หญิง|ฮีโร่|เก่ง
+1	🦹	🦹🏻,🦹🏼,🦹🏽,🦹🏾,🦹🏿	supervillain|bad|criminal|evil|superpower|villain	ยอดมนุษย์|คนชั่ว|ซูเปอร์พาวเวอร์|ตัวโกง|ปีศาจ|ร้าย|อาชญากร|เลว
+1	🦹‍♂️	🦹🏻‍♂️,🦹🏼‍♂️,🦹🏽‍♂️,🦹🏾‍♂️,🦹🏿‍♂️	man supervillain|bad|criminal|evil|man|superpower|supervillain|villain	ตัวโกง|ตัวร้าย|ปีศาจ|ผู้ชาย|ผู้ร้าย|อาชญากร
+1	🦹‍♀️	🦹🏻‍♀️,🦹🏼‍♀️,🦹🏽‍♀️,🦹🏾‍♀️,🦹🏿‍♀️	woman supervillain|bad|criminal|evil|superpower|supervillain|villain|woman	นางร้าย|ตัวร้าย|ปีศาจ|ผู้ร้าย|ผู้หญิง|อาชญากร
+1	🧙	🧙🏻,🧙🏼,🧙🏽,🧙🏾,🧙🏿	mage|fantasy|magic|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard	นักเวทย์|คาถา|จอมขมังเวทย์|ผู้วิเศษ|พ่อมด|มายากล|ร่ายมนต์|สะกด|แฟนตาซี|แม่มด
+1	🧙‍♂️	🧙🏻‍♂️,🧙🏼‍♂️,🧙🏽‍♂️,🧙🏾‍♂️,🧙🏿‍♂️	man mage|fantasy|mage|magic|man|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard	พ่อมด|ผู้วิเศษ
+1	🧙‍♀️	🧙🏻‍♀️,🧙🏼‍♀️,🧙🏽‍♀️,🧙🏾‍♀️,🧙🏿‍♀️	woman mage|fantasy|mage|magic|play|sorcerer|sorceress|sorcery|spell|summon|witch|wizard|woman	แม่มด|ผู้วิเศษ
+1	🧚	🧚🏻,🧚🏼,🧚🏽,🧚🏾,🧚🏿	fairy|fairytale|fantasy|myth|person|pixie|tale|wings	นางฟ้า|คน|นิทาน|ปีก|แฟรี่
+1	🧚‍♂️	🧚🏻‍♂️,🧚🏼‍♂️,🧚🏽‍♂️,🧚🏾‍♂️,🧚🏿‍♂️	man fairy|Oberon|Puck|fairy|fairytale|fantasy|man|myth|person|pixie|tale|wings	เทพบุตร|แฟรี่ผู้ชาย
+1	🧚‍♀️	🧚🏻‍♀️,🧚🏼‍♀️,🧚🏽‍♀️,🧚🏾‍♀️,🧚🏿‍♀️	woman fairy|Titania|fairy|fairytale|fantasy|myth|person|pixie|tale|wings|woman	เทพธิดา|แฟรี่ผู้หญิง
+1	🧛	🧛🏻,🧛🏼,🧛🏽,🧛🏾,🧛🏿	vampire|Dracula|blood|fangs|halloween|scary|supernatural|teeth|undead	แวมไพร์|ผีดูดเลือด|ฟัน|อมตะ|ฮาโลวีน|เขี้ยว|เลือด|แดร็กคูลา|แดร็กคูล่า|ไม่ตาย
+1	🧛‍♂️	🧛🏻‍♂️,🧛🏼‍♂️,🧛🏽‍♂️,🧛🏾‍♂️,🧛🏿‍♂️	man vampire|blood|fangs|halloween|man|scary|supernatural|teeth|undead|vampire	แวมไพร์ผู้ชาย|อมตะ|แดร็กคูล่า
+1	🧛‍♀️	🧛🏻‍♀️,🧛🏼‍♀️,🧛🏽‍♀️,🧛🏾‍♀️,🧛🏿‍♀️	woman vampire|blood|fangs|halloween|scary|supernatural|teeth|undead|vampire|woman	แวมไพร์ผู้หญิง|อมตะ
+1	🧜	🧜🏻,🧜🏼,🧜🏽,🧜🏾,🧜🏿	merperson|creature|fairytale|folklore|ocean|sea|siren|trident	ครึ่งคนครึ่งปลา|ทะเล|นางเงือก|ประหลาด|มหาสมุทร|เทพนิยาย|เมอร์เมด
+1	🧜‍♂️	🧜🏻‍♂️,🧜🏼‍♂️,🧜🏽‍♂️,🧜🏾‍♂️,🧜🏿‍♂️	merman|Neptune|Poseidon|Triton|creature|fairytale|folklore|ocean|sea|siren|trident	เงือกชาย|เงือกชาย
+1	🧜‍♀️	🧜🏻‍♀️,🧜🏼‍♀️,🧜🏽‍♀️,🧜🏾‍♀️,🧜🏿‍♀️	mermaid|creature|fairytale|folklore|merwoman|ocean|sea|siren|trident	เงือก|เงือก
+1	🧝	🧝🏻,🧝🏼,🧝🏽,🧝🏾,🧝🏿	elf|elves|enchantment|fantasy|folklore|magic|magical|myth	เอลฟ์|ขลัง|จอมเวทย์|พลังเวทย์|เวทมนตร์|แฟนตาซี
+1	🧝‍♂️	🧝🏻‍♂️,🧝🏼‍♂️,🧝🏽‍♂️,🧝🏾‍♂️,🧝🏿‍♂️	man elf|elf|elves|enchantment|fantasy|folklore|magic|magical|man|myth	เอลฟ์ผู้ชาย|จอมเวทย์
+1	🧝‍♀️	🧝🏻‍♀️,🧝🏼‍♀️,🧝🏽‍♀️,🧝🏾‍♀️,🧝🏿‍♀️	woman elf|elf|elves|enchantment|fantasy|folklore|magic|magical|myth|woman	เอลฟ์ผู้หญิง|จอมเวทย์
+1	🧞		genie|djinn|fantasy|jinn|lamp|myth|rub|wishes	ยักษ์จีนี่|ขอพร|จินนี่|จีนี่|ตะเกียง|ถู|ยักษ์|แฟนตาซี
+1	🧞‍♂️		man genie|djinn|fantasy|genie|jinn|lamp|man|myth|rub|wishes	ยักษ์จีนี่ชาย|ขอพร|จินนี่|จีนี่|ตะเกียง|ถู|ผู้ชาย|ยักษ์|แฟนตาซี
+1	🧞‍♀️		woman genie|djinn|fantasy|genie|jinn|lamp|myth|rub|wishes|woman	ยักษ์จีนี่หญิง|ขอพร|จินนี่|จีนี่|ตะเกียง|ถู|ผู้หญิง|ยักษ์|แฟนตาซี
+1	🧟		zombie|apocalypse|dead|halloween|horror|scary|undead|walking	ซอมบี้|ตาย|น่ากลัว|ผีดิบ|สยองขวัญ|ฮาโลวีน|เดิน
+1	🧟‍♂️		man zombie|apocalypse|dead|halloween|horror|man|scary|undead|walking|zombie	ซอมบี้ผู้ชาย|ผีดิบ
+1	🧟‍♀️		woman zombie|apocalypse|dead|halloween|horror|scary|undead|walking|woman|zombie	ซอมบี้ผู้หญิง|ผีดิบ
+1	🧌		troll|fairy|fantasy|monster|tale|trolling	โทรลล์|มอนสเตอร์|ยักษ์|สัตว์ประหลาด|เทพนิยาย|แฟนตาซี
+1	🫈		hairy creature|bigfoot|cryptid|forest|giant|hairy|sasquatch|woodwose|yeti	สิ่งมีชีวิตขนยาว|ขนยาว|คนป่า|ซัสควอตช์|บิ๊กฟุต|ป่า|ยักษ์|สัตว์ประหลาด|เยติ
+1	💆	💆🏻,💆🏼,💆🏽,💆🏾,💆🏿	person getting massage|face|getting|headache|massage|person|relax|relaxing|salon|soothe|spa|tension|therapy|treatment	นวดหน้า|คน|ซาลอน|ทรีทเมนท์|นวด|บำบัด|ผ่อนคลาย|สปา|หน้า|เสริมสวย
+1	💆‍♂️	💆🏻‍♂️,💆🏼‍♂️,💆🏽‍♂️,💆🏾‍♂️,💆🏿‍♂️	man getting massage|face|getting|headache|man|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment	ผู้ชายกำลังนวดหน้า|คน|ซาลอน|ทรีทเมนท์|นวด|บำบัด|ผู้ชาย|ผ่อนคลาย|สปา|หน้า|เสริมสวย
+1	💆‍♀️	💆🏻‍♀️,💆🏼‍♀️,💆🏽‍♀️,💆🏾‍♀️,💆🏿‍♀️	woman getting massage|face|getting|headache|massage|relax|relaxing|salon|soothe|spa|tension|therapy|treatment|woman	ผู้หญิงกำลังนวดหน้า|คน|ซาลอน|ทรีทเมนท์|นวด|บำบัด|ผู้หญิง|ผ่อนคลาย|สปา|หน้า|เสริมสวย
+1	💇	💇🏻,💇🏼,💇🏽,💇🏾,💇🏿	person getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style	ตัดผม|คน|ความงาม|ตัด|ทำผม|ผม|เซ็ตผม|เสริมสวย
+1	💇‍♂️	💇🏻‍♂️,💇🏼‍♂️,💇🏽‍♂️,💇🏾‍♂️,💇🏿‍♂️	man getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|man|parlor|person|shears|style	ผู้ชายกำลังตัดผม|คน|ความงาม|ตัด|ตัดผม|ทำผม|ผม|ผู้ชาย|เซ็ตผม|เสริมสวย
+1	💇‍♀️	💇🏻‍♀️,💇🏼‍♀️,💇🏽‍♀️,💇🏾‍♀️,💇🏿‍♀️	woman getting haircut|barber|beauty|chop|cosmetology|cut|groom|hair|haircut|parlor|person|shears|style|woman	ผู้หญิงกำลังตัดผม|คน|ความงาม|ตัด|ตัดผม|ทำผม|ผม|ผู้หญิง|เซ็ตผม|เสริมสวย
+1	🚶	🚶🏻,🚶🏼,🚶🏽,🚶🏾,🚶🏿	person walking|amble|gait|hike|man|pace|pedestrian|person|stride|stroll|walk|walking	คนเดิน|ก้าว|คน|เดิน
+1	🚶‍♂️	🚶🏻‍♂️,🚶🏼‍♂️,🚶🏽‍♂️,🚶🏾‍♂️,🚶🏿‍♂️	man walking|amble|gait|hike|man|pace|pedestrian|stride|stroll|walk|walking	ผู้ชายเดิน|ก้าว|คน|ผู้ชาย|เดิน
+1	🚶‍♀️	🚶🏻‍♀️,🚶🏼‍♀️,🚶🏽‍♀️,🚶🏾‍♀️,🚶🏿‍♀️	woman walking|amble|gait|hike|man|pace|pedestrian|stride|stroll|walk|walking|woman	ผู้หญิงเดิน|ก้าว|คน|ผู้หญิง|เดิน
+1	🚶‍➡️	🚶🏻‍➡️,🚶🏼‍➡️,🚶🏽‍➡️,🚶🏾‍➡️,🚶🏿‍➡️	person walking: facing right|amble|facing|gait|hike|man|pace|pedestrian|person|right|stride|stroll|walk|walking	คนเดิน: หันขวา|ก้าว|คน|หันขวา|เดิน
+1	🚶‍♀️‍➡️	🚶🏻‍♀️‍➡️,🚶🏼‍♀️‍➡️,🚶🏽‍♀️‍➡️,🚶🏾‍♀️‍➡️,🚶🏿‍♀️‍➡️	woman walking: facing right|amble|facing|gait|hike|man|pace|pedestrian|right|stride|stroll|walk|walking|woman	ผู้หญิงเดิน: หันขวา|ก้าว|คน|ผู้หญิง|หันขวา|เดิน
+1	🚶‍♂️‍➡️	🚶🏻‍♂️‍➡️,🚶🏼‍♂️‍➡️,🚶🏽‍♂️‍➡️,🚶🏾‍♂️‍➡️,🚶🏿‍♂️‍➡️	man walking: facing right|amble|facing|gait|hike|man|pace|pedestrian|right|stride|stroll|walk|walking	ผู้ชายเดิน: หันขวา|ก้าว|คน|ผู้ชาย|หันขวา|เดิน
+1	🧍	🧍🏻,🧍🏼,🧍🏽,🧍🏾,🧍🏿	person standing|person|stand|standing	คนกำลังยืน|คน|ตัวตรง|ยืน
+1	🧍‍♂️	🧍🏻‍♂️,🧍🏼‍♂️,🧍🏽‍♂️,🧍🏾‍♂️,🧍🏿‍♂️	man standing|man|stand|standing	ผู้ชายกำลังยืน|คน|ตัวตรง|ผู้ชาย|ยืน
+1	🧍‍♀️	🧍🏻‍♀️,🧍🏼‍♀️,🧍🏽‍♀️,🧍🏾‍♀️,🧍🏿‍♀️	woman standing|stand|standing|woman	ผู้หญิงกำลังยืน|คน|ตัวตรง|ผู้หญิง|ยืน
+1	🧎	🧎🏻,🧎🏼,🧎🏽,🧎🏾,🧎🏿	person kneeling|kneel|kneeling|knees|person	คนกำลังคุกเข่า|คน|คุกเข่า|นั่ง
+1	🧎‍♂️	🧎🏻‍♂️,🧎🏼‍♂️,🧎🏽‍♂️,🧎🏾‍♂️,🧎🏿‍♂️	man kneeling|kneel|kneeling|knees|man	ผู้ชายกำลังคุกเข่า|คน|คุกเข่า|นั่ง|ผู้ชาย
+1	🧎‍♀️	🧎🏻‍♀️,🧎🏼‍♀️,🧎🏽‍♀️,🧎🏾‍♀️,🧎🏿‍♀️	woman kneeling|kneel|kneeling|knees|woman	ผู้หญิงกำลังคุกเข่า|คน|คุกเข่า|นั่ง|ผู้หญิง
+1	🧎‍➡️	🧎🏻‍➡️,🧎🏼‍➡️,🧎🏽‍➡️,🧎🏾‍➡️,🧎🏿‍➡️	person kneeling: facing right|facing|kneel|kneeling|knees|person|right	คนกำลังคุกเข่า: หันขวา|คน|คุกเข่า|นั่ง|หันขวา
+1	🧎‍♀️‍➡️	🧎🏻‍♀️‍➡️,🧎🏼‍♀️‍➡️,🧎🏽‍♀️‍➡️,🧎🏾‍♀️‍➡️,🧎🏿‍♀️‍➡️	woman kneeling: facing right|facing|kneel|kneeling|knees|right|woman	ผู้หญิงกำลังคุกเข่า: หันขวา|คน|คุกเข่า|นั่ง|ผู้หญิง|หันขวา
+1	🧎‍♂️‍➡️	🧎🏻‍♂️‍➡️,🧎🏼‍♂️‍➡️,🧎🏽‍♂️‍➡️,🧎🏾‍♂️‍➡️,🧎🏿‍♂️‍➡️	man kneeling: facing right|facing|kneel|kneeling|knees|man|right	ผู้ชายกำลังคุกเข่า: หันขวา|คน|คุกเข่า|นั่ง|ผู้ชาย|หันขวา
+1	🧑‍🦯	🧑🏻‍🦯,🧑🏼‍🦯,🧑🏽‍🦯,🧑🏾‍🦯,🧑🏿‍🦯	person with white cane|accessibility|blind|cane|person|probing|white	คนเดินถือไม้เท้านำทาง|การช่วยเหลือพิเศษ|การเข้าถึง|ตาบอด
+1	🧑‍🦯‍➡️	🧑🏻‍🦯‍➡️,🧑🏼‍🦯‍➡️,🧑🏽‍🦯‍➡️,🧑🏾‍🦯‍➡️,🧑🏿‍🦯‍➡️	person with white cane: facing right|accessibility|blind|cane|facing|person|probing|right|white	คนเดินถือไม้เท้านำทาง: หันขวา|การช่วยเหลือพิเศษ|การเข้าถึง|คนเดินถือไม้เท้านำทาง|ตาบอด|หันขวา
+1	👨‍🦯	👨🏻‍🦯,👨🏼‍🦯,👨🏽‍🦯,👨🏾‍🦯,👨🏿‍🦯	man with white cane|accessibility|blind|cane|man|probing|white	ผู้ชายเดินถือไม้เท้านำทาง|การช่วยเหลือพิเศษ|การเข้าถึง|คนตาบอด|ผู้ชาย|สำรวจ|เดิน|ไม้เท้า
+1	👨‍🦯‍➡️	👨🏻‍🦯‍➡️,👨🏼‍🦯‍➡️,👨🏽‍🦯‍➡️,👨🏾‍🦯‍➡️,👨🏿‍🦯‍➡️	man with white cane: facing right|accessibility|blind|cane|facing|man|probing|right|white	ผู้ชายเดินถือไม้เท้านำทาง: หันขวา|การช่วยเหลือพิเศษ|การเข้าถึง|คนตาบอด|ผู้ชาย|สำรวจ|หันขวา|เดิน|ไม้เท้า
+1	👩‍🦯	👩🏻‍🦯,👩🏼‍🦯,👩🏽‍🦯,👩🏾‍🦯,👩🏿‍🦯	woman with white cane|accessibility|blind|cane|probing|white|woman	ผู้หญิงเดินถือไม้เท้านำทาง|คนตาบอด|ผู้หญิง|สำรวจ|เข้าถึง|เดิน|ไม้เท้า
+1	👩‍🦯‍➡️	👩🏻‍🦯‍➡️,👩🏼‍🦯‍➡️,👩🏽‍🦯‍➡️,👩🏾‍🦯‍➡️,👩🏿‍🦯‍➡️	woman with white cane: facing right|accessibility|blind|cane|facing|probing|right|white|woman	ผู้หญิงเดินถือไม้เท้านำทาง: หันขวา|คนตาบอด|ผู้หญิง|สำรวจ|หันขวา|เข้าถึง|เดิน|ไม้เท้า
+1	🧑‍🦼	🧑🏻‍🦼,🧑🏼‍🦼,🧑🏽‍🦼,🧑🏾‍🦼,🧑🏿‍🦼	person in motorized wheelchair|accessibility|motorized|person|wheelchair	คนนั่งวีลแชร์ไฟฟ้า|การช่วยเหลือพิเศษ|การเข้าถึง|วีลแชร์
+1	🧑‍🦼‍➡️	🧑🏻‍🦼‍➡️,🧑🏼‍🦼‍➡️,🧑🏽‍🦼‍➡️,🧑🏾‍🦼‍➡️,🧑🏿‍🦼‍➡️	person in motorized wheelchair: facing right|accessibility|facing|motorized|person|right|wheelchair	คนนั่งวีลแชร์ไฟฟ้า: หันขวา|การช่วยเหลือพิเศษ|การเข้าถึง|คนนั่งวีลแชร์ไฟฟ้า|วีลแชร์|หันขวา
+1	👨‍🦼	👨🏻‍🦼,👨🏼‍🦼,👨🏽‍🦼,👨🏾‍🦼,👨🏿‍🦼	man in motorized wheelchair|accessibility|man|motorized|wheelchair	ผู้ชายนั่งวีลแชร์ไฟฟ้า|การช่วยเหลือพิเศษ|การเข้าถึง|คน|ผู้ชาย|รถเข็น|วีลแชร์ไฟฟ้า
+1	👨‍🦼‍➡️	👨🏻‍🦼‍➡️,👨🏼‍🦼‍➡️,👨🏽‍🦼‍➡️,👨🏾‍🦼‍➡️,👨🏿‍🦼‍➡️	man in motorized wheelchair: facing right|accessibility|facing|man|motorized|right|wheelchair	ผู้ชายนั่งวีลแชร์ไฟฟ้า: หันขวา|การช่วยเหลือพิเศษ|การเข้าถึง|คน|ผู้ชาย|รถเข็น|วีลแชร์ไฟฟ้า|หันขวา
+1	👩‍🦼	👩🏻‍🦼,👩🏼‍🦼,👩🏽‍🦼,👩🏾‍🦼,👩🏿‍🦼	woman in motorized wheelchair|accessibility|motorized|wheelchair|woman	ผู้หญิงนั่งวีลแชร์ไฟฟ้า|คน|ผู้หญิง|รถเข็น|วีลแชร์ไฟฟ้า|เข้าถึง
+1	👩‍🦼‍➡️	👩🏻‍🦼‍➡️,👩🏼‍🦼‍➡️,👩🏽‍🦼‍➡️,👩🏾‍🦼‍➡️,👩🏿‍🦼‍➡️	woman in motorized wheelchair: facing right|accessibility|facing|motorized|right|wheelchair|woman	ผู้หญิงนั่งวีลแชร์ไฟฟ้า: หันขวา|คน|ผู้หญิง|รถเข็น|วีลแชร์ไฟฟ้า|หันขวา|เข้าถึง
+1	🧑‍🦽	🧑🏻‍🦽,🧑🏼‍🦽,🧑🏽‍🦽,🧑🏾‍🦽,🧑🏿‍🦽	person in manual wheelchair|accessibility|manual|person|wheelchair	คนนั่งวีลแชร์ธรรมดา|การช่วยเหลือพิเศษ|การเข้าถึง|วีลแชร์
+1	🧑‍🦽‍➡️	🧑🏻‍🦽‍➡️,🧑🏼‍🦽‍➡️,🧑🏽‍🦽‍➡️,🧑🏾‍🦽‍➡️,🧑🏿‍🦽‍➡️	person in manual wheelchair: facing right|accessibility|facing|manual|person|right|wheelchair	คนนั่งวีลแชร์ธรรมดา: หันขวา|การช่วยเหลือพิเศษ|การเข้าถึง|คนนั่งวีลแชร์ธรรมดา|วีลแชร์|หันขวา
+1	👨‍🦽	👨🏻‍🦽,👨🏼‍🦽,👨🏽‍🦽,👨🏾‍🦽,👨🏿‍🦽	man in manual wheelchair|accessibility|man|manual|wheelchair	ผู้ชายนั่งวีลแชร์ธรรมดา|คน|ผู้ชาย|รถเข็น|วีลแชร์|เข้าถึง|แมนวล
+1	👨‍🦽‍➡️	👨🏻‍🦽‍➡️,👨🏼‍🦽‍➡️,👨🏽‍🦽‍➡️,👨🏾‍🦽‍➡️,👨🏿‍🦽‍➡️	man in manual wheelchair: facing right|accessibility|facing|man|manual|right|wheelchair	ผู้ชายนั่งวีลแชร์ธรรมดา: หันขวา|คน|ผู้ชาย|รถเข็น|วีลแชร์|หันขวา|เข้าถึง|แมนวล
+1	👩‍🦽	👩🏻‍🦽,👩🏼‍🦽,👩🏽‍🦽,👩🏾‍🦽,👩🏿‍🦽	woman in manual wheelchair|accessibility|manual|wheelchair|woman	ผู้หญิงนั่งวีลแชร์ธรรมดา|คน|ผู้หญิง|รถเข็น|วีลแชร์|เข้าถึง|แมนวล
+1	👩‍🦽‍➡️	👩🏻‍🦽‍➡️,👩🏼‍🦽‍➡️,👩🏽‍🦽‍➡️,👩🏾‍🦽‍➡️,👩🏿‍🦽‍➡️	woman in manual wheelchair: facing right|accessibility|facing|manual|right|wheelchair|woman	ผู้หญิงนั่งวีลแชร์ธรรมดา: หันขวา|คน|ผู้หญิง|รถเข็น|วีลแชร์|หันขวา|เข้าถึง|แมนวล
+1	🏃	🏃🏻,🏃🏼,🏃🏽,🏃🏾,🏃🏿	person running|fast|hurry|marathon|move|person|quick|race|racing|run|rush|speed	คนวิ่ง|กีฬา|คน|ความเร็ว|นักวิ่ง|มาราธอน|รีบ|วิ่ง|เร่งรีบ|แข่งขัน
+1	🏃‍♂️	🏃🏻‍♂️,🏃🏼‍♂️,🏃🏽‍♂️,🏃🏾‍♂️,🏃🏿‍♂️	man running|fast|hurry|man|marathon|move|quick|race|racing|run|rush|speed	ผู้ชายวิ่ง|กีฬา|คน|ความเร็ว|นักวิ่ง|ผู้ชาย|มาราธอน|รีบ|วิ่ง|เร่งรีบ|แข่งขัน
+1	🏃‍♀️	🏃🏻‍♀️,🏃🏼‍♀️,🏃🏽‍♀️,🏃🏾‍♀️,🏃🏿‍♀️	woman running|fast|hurry|marathon|move|quick|race|racing|run|rush|speed|woman	ผู้หญิงวิ่ง|กีฬา|คน|ความเร็ว|นักวิ่ง|ผู้หญิง|มาราธอน|รีบ|วิ่ง|เร่งรีบ|แข่งขัน
+1	🏃‍➡️	🏃🏻‍➡️,🏃🏼‍➡️,🏃🏽‍➡️,🏃🏾‍➡️,🏃🏿‍➡️	person running: facing right|facing|fast|hurry|marathon|move|person|quick|race|racing|right|run|rush|speed	คนวิ่ง: หันขวา|กีฬา|คน|ความเร็ว|นักวิ่ง|มาราธอน|รีบ|วิ่ง|หันขวา|เร่งรีบ|แข่งขัน
+1	🏃‍♀️‍➡️	🏃🏻‍♀️‍➡️,🏃🏼‍♀️‍➡️,🏃🏽‍♀️‍➡️,🏃🏾‍♀️‍➡️,🏃🏿‍♀️‍➡️	woman running: facing right|facing|fast|hurry|marathon|move|quick|race|racing|right|run|rush|speed|woman	ผู้หญิงวิ่ง: หันขวา|กีฬา|คน|ความเร็ว|นักวิ่ง|ผู้หญิง|มาราธอน|รีบ|วิ่ง|หันขวา|เร่งรีบ|แข่งขัน
+1	🏃‍♂️‍➡️	🏃🏻‍♂️‍➡️,🏃🏼‍♂️‍➡️,🏃🏽‍♂️‍➡️,🏃🏾‍♂️‍➡️,🏃🏿‍♂️‍➡️	man running: facing right|facing|fast|hurry|man|marathon|move|quick|race|racing|right|run|rush|speed	ผู้ชายวิ่ง: หันขวา|กีฬา|คน|ความเร็ว|นักวิ่ง|ผู้ชาย|มาราธอน|รีบ|วิ่ง|หันขวา|เร่งรีบ|แข่งขัน
+1	🧑‍🩰	🧑🏻‍🩰,🧑🏼‍🩰,🧑🏽‍🩰,🧑🏾‍🩰,🧑🏿‍🩰	ballet dancer|ballet|dancer	นักบัลเล่ต์|นักเต้น|บัลเล่ต์
+1	💃	💃🏻,💃🏼,💃🏽,💃🏾,💃🏿	woman dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|salsa|tango|woman	นักเต้น|ซัลซ่า|ผู้หญิง|ฟลาเมงโก|เต้น|เต้นรำ|แดนเซอร์|แทงโก้
+1	🕺	🕺🏻,🕺🏼,🕺🏽,🕺🏾,🕺🏿	man dancing|dance|dancer|dancing|elegant|festive|flair|flamenco|groove|let’s|man|salsa|tango	คนเต้น|ซัลซ่า|นักเต้น|ผู้ชาย|ฟลาเมงโก|เต้น|เต้นรำ|แดนเซอร์|แทงโก้
+1	🕴️	🕴🏻,🕴🏼,🕴🏽,🕴🏾,🕴🏿	person in suit levitating|business|levitating|person|suit	คนใส่สูทลอยได้|คน|ผู้ชาย|ลอย|สูท
+1	👯	👯🏻,👯🏼,👯🏽,👯🏾,👯🏿	people with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies	คนในชุดหูกระต่าย|กระต่าย|คน|ชุด|ปาร์ตี้|ฝาแฝด|หู|เต้น|เพื่อน|แดนเซอร์
+1	👯‍♂️	👯🏻‍♂️,👯🏼‍♂️,👯🏽‍♂️,👯🏾‍♂️,👯🏿‍♂️	men with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|men|pair|party|partying|people|soulmate|twin|twinsies	ผู้ชายในชุดหูกระต่าย|กระต่าย|คน|ชุด|ปาร์ตี้|ผู้ชาย|ฝาแฝด|หู|เต้น|เพื่อน|แดนเซอร์
+1	👯‍♀️	👯🏻‍♀️,👯🏼‍♀️,👯🏽‍♀️,👯🏾‍♀️,👯🏿‍♀️	women with bunny ears|bestie|bff|bunny|counterpart|dancer|double|ear|identical|pair|party|partying|people|soulmate|twin|twinsies|women	ผู้หญิงในชุดหูกระต่าย|กระต่าย|คน|ชุด|ปาร์ตี้|ผู้หญิง|ฝาแฝด|หู|เต้น|เพื่อน|แดนเซอร์
+1	🧖	🧖🏻,🧖🏼,🧖🏽,🧖🏾,🧖🏿	person in steamy room|day|luxurious|pamper|person|relax|room|sauna|spa|steam|steambath|unwind	คนในห้องอบไอน้ำ|คน|ซาวน่า|ผ่อนคลาย|ร้อน|สปา|ห้อง|อบไอน้ำ
+1	🧖‍♂️	🧖🏻‍♂️,🧖🏼‍♂️,🧖🏽‍♂️,🧖🏾‍♂️,🧖🏿‍♂️	man in steamy room|day|luxurious|man|pamper|relax|room|sauna|spa|steam|steambath|unwind	ผู้ชายในห้องอบไอน้ำ|คน|ซาวน่า|ผู้ชาย|ผ่อนคลาย|ร้อน|สปา|ห้อง|อบไอน้ำ
+1	🧖‍♀️	🧖🏻‍♀️,🧖🏼‍♀️,🧖🏽‍♀️,🧖🏾‍♀️,🧖🏿‍♀️	woman in steamy room|day|luxurious|pamper|relax|room|sauna|spa|steam|steambath|unwind|woman	ผู้หญิงในห้องอบไอน้ำ|คน|ซาวน่า|ผู้หญิง|ผ่อนคลาย|ร้อน|สปา|ห้อง|อบไอน้ำ
+1	🧗	🧗🏻,🧗🏼,🧗🏽,🧗🏾,🧗🏿	person climbing|climb|climber|climbing|mountain|person|rock|scale|up	นักไต่เขา|กีฬา|คน|ปีนผา|ปีนเขา|ภูเขา|ไต่เขา
+1	🧗‍♂️	🧗🏻‍♂️,🧗🏼‍♂️,🧗🏽‍♂️,🧗🏾‍♂️,🧗🏿‍♂️	man climbing|climb|climber|climbing|man|mountain|rock|scale|up	ผู้ชายไต่เขา|กีฬา|คน|ปีนผา|ปีนเขา|ผู้ชาย|ภูเขา|ไต่เขา
+1	🧗‍♀️	🧗🏻‍♀️,🧗🏼‍♀️,🧗🏽‍♀️,🧗🏾‍♀️,🧗🏿‍♀️	woman climbing|climb|climber|climbing|mountain|rock|scale|up|woman	ผู้หญิงไต่เขา|กีฬา|คน|ปีนผา|ปีนเขา|ผู้หญิง|ภูเขา|ไต่เขา
+1	🤺		person fencing|fencer|fencing|person|sword	นักฟันดาบ|กีฬา|คน|ดวล|ดาบ|ฟัน
+1	🏇	🏇🏻,🏇🏼,🏇🏽,🏇🏾,🏇🏿	horse racing|horse|jockey|racehorse|racing|riding|sport	แข่งม้า|จ๊อกกี้|ม้า|แข่ง
+1	⛷️		skier|ski|snow	นักสกี|สกี|หิมะ
+1	🏂	🏂🏻,🏂🏼,🏂🏽,🏂🏾,🏂🏿	snowboarder|ski|snow|snowboard|sport	นักสโนว์บอร์ด|สกี|สโนว์บอร์ด|หิมะ
+1	🏌️	🏌🏻,🏌🏼,🏌🏽,🏌🏾,🏌🏿	person golfing|ball|birdie|caddy|driving|golf|golfing|green|person|pga|putt|range|tee	นักกอล์ฟ|กอล์ฟ|กีฬา|คน|ตี|พัตต์|ออกรอบ|แคดดี้|ไดร์ฟ
+1	🏌️‍♂️	🏌🏻‍♂️,🏌🏼‍♂️,🏌🏽‍♂️,🏌🏾‍♂️,🏌🏿‍♂️	man golfing|ball|birdie|caddy|driving|golf|golfing|green|man|pga|putt|range|tee	ผู้ชายตีกอล์ฟ|กอล์ฟ|กีฬา|คน|ตี|ผู้ชาย|พัตต์|ออกรอบ|แคดดี้|ไดร์ฟ
+1	🏌️‍♀️	🏌🏻‍♀️,🏌🏼‍♀️,🏌🏽‍♀️,🏌🏾‍♀️,🏌🏿‍♀️	woman golfing|ball|birdie|caddy|driving|golf|golfing|green|pga|putt|range|tee|woman	ผู้หญิงตีกอล์ฟ|กอล์ฟ|กีฬา|คน|ตี|ผู้หญิง|พัตต์|ออกรอบ|แคดดี้|ไดร์ฟ
+1	🏄	🏄🏻,🏄🏼,🏄🏽,🏄🏾,🏄🏿	person surfing|beach|ocean|person|sport|surf|surfer|surfing|swell|waves	นักโต้คลื่น|กีฬา|คน|คลื่น|ชายหาด|ทะเล|นักเซิร์ฟ|มหาสมุทร|เซิร์ฟ|โต้คลื่น
+1	🏄‍♂️	🏄🏻‍♂️,🏄🏼‍♂️,🏄🏽‍♂️,🏄🏾‍♂️,🏄🏿‍♂️	man surfing|beach|man|ocean|sport|surf|surfer|surfing|swell|waves	ผู้ชายโต้คลื่น|กีฬา|คน|คลื่น|ชายหาด|ทะเล|นักเซิร์ฟ|ผู้ชาย|มหาสมุทร|เซิร์ฟ|โต้คลื่น
+1	🏄‍♀️	🏄🏻‍♀️,🏄🏼‍♀️,🏄🏽‍♀️,🏄🏾‍♀️,🏄🏿‍♀️	woman surfing|beach|ocean|person|sport|surf|surfer|surfing|swell|waves	ผู้หญิงโต้คลื่น|กีฬา|คน|คลื่น|ชายหาด|ทะเล|นักเซิร์ฟ|ผู้หญิง|มหาสมุทร|เซิร์ฟ|โต้คลื่น
+1	🚣	🚣🏻,🚣🏼,🚣🏽,🚣🏾,🚣🏿	person rowing boat|boat|canoe|cruise|fishing|lake|oar|paddle|person|raft|river|row|rowboat|rowing	นักพายเรือ|กีฬา|คน|ตกปลา|ทะเลสาบ|พาย|เรือ|แจว|แม่น้ำ|ไม้พาย
+1	🚣‍♂️	🚣🏻‍♂️,🚣🏼‍♂️,🚣🏽‍♂️,🚣🏾‍♂️,🚣🏿‍♂️	man rowing boat|boat|canoe|cruise|fishing|lake|man|oar|paddle|raft|river|row|rowboat|rowing	ผู้ชายพายเรือ|กีฬา|คน|ตกปลา|ทะเลสาบ|ผู้ชาย|พาย|เรือ|แจว|แม่น้ำ|ไม้พาย
+1	🚣‍♀️	🚣🏻‍♀️,🚣🏼‍♀️,🚣🏽‍♀️,🚣🏾‍♀️,🚣🏿‍♀️	woman rowing boat|boat|canoe|cruise|fishing|lake|oar|paddle|raft|river|row|rowboat|rowing|woman	ผู้หญิงพายเรือ|กีฬา|คน|ตกปลา|ทะเลสาบ|ผู้หญิง|พาย|เรือ|แจว|แม่น้ำ|ไม้พาย
+1	🏊	🏊🏻,🏊🏼,🏊🏽,🏊🏾,🏊🏿	person swimming|freestyle|person|sport|swim|swimmer|swimming|triathlon	นักว่ายน้ำ|กีฬา|คน|ฟรีสไตล์|ว่ายน้ำ|ไตรกีฬา
+1	🏊‍♂️	🏊🏻‍♂️,🏊🏼‍♂️,🏊🏽‍♂️,🏊🏾‍♂️,🏊🏿‍♂️	man swimming|freestyle|man|sport|swim|swimmer|swimming|triathlon	ผู้ชายว่ายน้ำ|กีฬา|คน|นักว่ายน้ำ|ผู้ชาย|ฟรีสไตล์|ว่ายน้ำ|ไตรกีฬา
+1	🏊‍♀️	🏊🏻‍♀️,🏊🏼‍♀️,🏊🏽‍♀️,🏊🏾‍♀️,🏊🏿‍♀️	woman swimming|freestyle|man|sport|swim|swimmer|swimming|triathlon	ผู้หญิงว่ายน้ำ|กีฬา|คน|นักว่ายน้ำ|ผู้หญิง|ฟรีสไตล์|ว่ายน้ำ|ไตรกีฬา
+1	⛹️	⛹🏻,⛹🏼,⛹🏽,⛹🏾,⛹🏿	person bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|net|person|player|throw	คนเล่นบอล|กีฬา|คน|ชิงแชมป์|นักกีฬา|นักบาส|บาส|บาสเก็ตบอล|ลูก
+1	⛹️‍♂️	⛹🏻‍♂️,⛹🏼‍♂️,⛹🏽‍♂️,⛹🏾‍♂️,⛹🏿‍♂️	man bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|man|net|player|throw	ผู้ชายเล่นบอล|กีฬา|คน|ชิงแชมป์|นักกีฬา|นักบาส|บาส|บาสเก็ตบอล|ผู้ชาย|ลูก
+1	⛹️‍♀️	⛹🏻‍♀️,⛹🏼‍♀️,⛹🏽‍♀️,⛹🏾‍♀️,⛹🏿‍♀️	woman bouncing ball|athletic|ball|basketball|bouncing|championship|dribble|net|player|throw|woman	ผู้หญิงเล่นบอล|กีฬา|คน|ชิงแชมป์|นักกีฬา|นักบาส|บาส|บาสเก็ตบอล|ผู้หญิง|ลูก
+1	🏋️	🏋🏻,🏋🏼,🏋🏽,🏋🏾,🏋🏿	person lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|person|powerlifting|weight|weightlifter|weights|workout	นักยกน้ำหนัก|กีฬา|คน|ดัมเบล|บาร์เบล|ยกน้ำหนัก|ออกกำลังกาย|เพาะกาย|เล่นเวท
+1	🏋️‍♂️	🏋🏻‍♂️,🏋🏼‍♂️,🏋🏽‍♂️,🏋🏾‍♂️,🏋🏿‍♂️	man lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|man|powerlifting|weight|weightlifter|weights|workout	ผู้ชายยกน้ำหนัก|กีฬา|คน|ดัมเบล|บาร์เบล|ผู้ชาย|ยกน้ำหนัก|ออกกำลังกาย|เพาะกาย|เล่นเวท
+1	🏋️‍♀️	🏋🏻‍♀️,🏋🏼‍♀️,🏋🏽‍♀️,🏋🏾‍♀️,🏋🏿‍♀️	woman lifting weights|barbell|bodybuilder|deadlift|lifter|lifting|powerlifting|weight|weightlifter|weights|woman|workout	ผู้หญิงยกน้ำหนัก|กีฬา|คน|ดัมเบล|บาร์เบล|ผู้หญิง|ยกน้ำหนัก|ออกกำลังกาย|เพาะกาย|เล่นเวท
+1	🚴	🚴🏻,🚴🏼,🚴🏽,🚴🏾,🚴🏿	person biking|bicycle|bicyclist|bike|biking|cycle|cyclist|person|riding|sport	นักปั่นจักรยาน|กีฬา|ขี่|คน|จักรยาน|ปั่น
+1	🚴‍♂️	🚴🏻‍♂️,🚴🏼‍♂️,🚴🏽‍♂️,🚴🏾‍♂️,🚴🏿‍♂️	man biking|bicycle|bicyclist|bike|biking|cycle|cyclist|man|riding|sport	ผู้ชายปั่นจักรยาน|กีฬา|ขี่|คน|จักรยาน|ปั่น|ผู้ชาย
+1	🚴‍♀️	🚴🏻‍♀️,🚴🏼‍♀️,🚴🏽‍♀️,🚴🏾‍♀️,🚴🏿‍♀️	woman biking|bicycle|bicyclist|bike|biking|cycle|cyclist|riding|sport|woman	ผู้หญิงปั่นจักรยาน|กีฬา|ขี่|คน|จักรยาน|ปั่น|ผู้หญิง
+1	🚵	🚵🏻,🚵🏼,🚵🏽,🚵🏾,🚵🏿	person mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|mountain|person|riding|sport	นักปั่นจักรยานเสือภูเขา|กีฬา|ขี่|คน|จักรยาน|ปั่น|เสือภูเขา
+1	🚵‍♂️	🚵🏻‍♂️,🚵🏼‍♂️,🚵🏽‍♂️,🚵🏾‍♂️,🚵🏿‍♂️	man mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|man|mountain|riding|sport	ผู้ชายปั่นจักรยานเสือภูเขา|กีฬา|ขี่|คน|จักรยาน|ปั่น|ผู้ชาย|เสือภูเขา
+1	🚵‍♀️	🚵🏻‍♀️,🚵🏼‍♀️,🚵🏽‍♀️,🚵🏾‍♀️,🚵🏿‍♀️	woman mountain biking|bicycle|bicyclist|bike|biking|cycle|cyclist|mountain|riding|sport|woman	ผู้หญิงปั่นจักรยานเสือภูเขา|กีฬา|ขี่|คน|จักรยาน|ปั่น|ผู้หญิง|เสือภูเขา
+1	🤸	🤸🏻,🤸🏼,🤸🏽,🤸🏾,🤸🏿	person cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|person|somersault	คนตีลังกา|คน|คล่องแคล่ว|ตีลังกา|ท่า|มีความสุข|ยิมนาสติก|ล้อเกวียน
+1	🤸‍♂️	🤸🏻‍♂️,🤸🏼‍♂️,🤸🏽‍♂️,🤸🏾‍♂️,🤸🏿‍♂️	man cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|man|somersault	ผู้ชายตีลังกา|คน|คล่องแคล่ว|ตีลังกา|ท่า|ผู้ชาย|มีความสุข|ยิมนาสติก|ล้อเกวียน
+1	🤸‍♀️	🤸🏻‍♀️,🤸🏼‍♀️,🤸🏽‍♀️,🤸🏾‍♀️,🤸🏿‍♀️	woman cartwheeling|active|cartwheel|cartwheeling|excited|flip|gymnastics|happy|somersault|woman	ผู้หญิงตีลังกา|คน|คล่องแคล่ว|ตีลังกา|ท่า|ผู้หญิง|มีความสุข|ยิมนาสติก|ล้อเกวียน
+1	🤼	🤼🏻,🤼🏼,🤼🏽,🤼🏾,🤼🏿	people wrestling|combat|duel|grapple|people|ring|tournament|wrestle|wrestling	นักมวยปล้ำ|กีฬา|คน|ดวล|ต่อสู้|มวยปล้ำ|สังเวียน|แข่งขัน
+1	🤼‍♂️	🤼🏻‍♂️,🤼🏼‍♂️,🤼🏽‍♂️,🤼🏾‍♂️,🤼🏿‍♂️	men wrestling|combat|duel|grapple|men|ring|tournament|wrestle|wrestling	ผู้ชายเล่นมวยปล้ำ|กีฬา|คน|ดวล|ต่อสู้|ผู้ชาย|มวยปล้ำ|สังเวียน|แข่งขัน
+1	🤼‍♀️	🤼🏻‍♀️,🤼🏼‍♀️,🤼🏽‍♀️,🤼🏾‍♀️,🤼🏿‍♀️	women wrestling|combat|duel|grapple|ring|tournament|women|wrestle|wrestling	ผู้หญิงเล่นมวยปล้ำ|กีฬา|คน|ดวล|ต่อสู้|ผู้หญิง|มวยปล้ำ|สังเวียน|แข่งขัน
+1	🤽	🤽🏻,🤽🏼,🤽🏽,🤽🏾,🤽🏿	person playing water polo|person|playing|polo|sport|swimming|water|waterpolo	นักโปโลน้ำ|กีฬา|คน|น้ำ|โปโล
+1	🤽‍♂️	🤽🏻‍♂️,🤽🏼‍♂️,🤽🏽‍♂️,🤽🏾‍♂️,🤽🏿‍♂️	man playing water polo|man|playing|polo|sport|swimming|water|waterpolo	ผู้ชายเล่นโปโลน้ำ|กีฬา|คน|น้ำ|ผู้ชาย|โปโล
+1	🤽‍♀️	🤽🏻‍♀️,🤽🏼‍♀️,🤽🏽‍♀️,🤽🏾‍♀️,🤽🏿‍♀️	woman playing water polo|playing|polo|sport|swimming|water|waterpolo|woman	ผู้หญิงเล่นโปโลน้ำ|กีฬา|คน|น้ำ|ผู้หญิง|โปโล
+1	🤾	🤾🏻,🤾🏼,🤾🏽,🤾🏾,🤾🏿	person playing handball|athletics|ball|catch|chuck|handball|hurl|lob|person|pitch|playing|sport|throw|toss	นักแฮนด์บอล|กีฬา|ขว้าง|คน|บอล|ลูก|แฮนด์บอล|โยน
+1	🤾‍♂️	🤾🏻‍♂️,🤾🏼‍♂️,🤾🏽‍♂️,🤾🏾‍♂️,🤾🏿‍♂️	man playing handball|athletics|ball|catch|chuck|handball|hurl|lob|man|pitch|playing|sport|throw|toss	ผู้ชายเล่นแฮนด์บอล|กีฬา|ขว้าง|คน|บอล|ผู้ชาย|ลูก|แฮนด์บอล|โยน
+1	🤾‍♀️	🤾🏻‍♀️,🤾🏼‍♀️,🤾🏽‍♀️,🤾🏾‍♀️,🤾🏿‍♀️	woman playing handball|athletics|ball|catch|chuck|handball|hurl|lob|pitch|playing|sport|throw|toss|woman	ผู้หญิงเล่นแฮนด์บอล|กีฬา|ขว้าง|คน|บอล|ผู้หญิง|ลูก|แฮนด์บอล|โยน
+1	🤹	🤹🏻,🤹🏼,🤹🏽,🤹🏾,🤹🏿	person juggling|act|balance|balancing|handle|juggle|juggling|manage|multitask|person|skill	คนเล่นจั๊กกลิ้ง|คน|จั๊กกลิ้ง|ทรงตัว|ทักษะ|บาลานซ์|มัลติทาสก์|มายากล|เล่นกล|โยนบอล
+1	🤹‍♂️	🤹🏻‍♂️,🤹🏼‍♂️,🤹🏽‍♂️,🤹🏾‍♂️,🤹🏿‍♂️	man juggling|act|balance|balancing|handle|juggle|juggling|man|manage|multitask|skill	ผู้ชายเล่นจั๊กกลิ้ง|คน|จั๊กกลิ้ง|ทรงตัว|ทักษะ|บาลานซ์|ผู้ชาย|มัลติทาสก์|มายากล|เล่นกล|โยนบอล
+1	🤹‍♀️	🤹🏻‍♀️,🤹🏼‍♀️,🤹🏽‍♀️,🤹🏾‍♀️,🤹🏿‍♀️	woman juggling|act|balance|balancing|handle|juggle|juggling|manage|multitask|skill|woman	ผู้หญิงเล่นจั๊กกลิ้ง|คน|จั๊กกลิ้ง|ทรงตัว|ทักษะ|บาลานซ์|ผู้หญิง|มัลติทาสก์|มายากล|เล่นกล|โยนบอล
+1	🧘	🧘🏻,🧘🏼,🧘🏽,🧘🏾,🧘🏿	person in lotus position|cross|legged|legs|lotus|meditation|peace|person|position|relax|serenity|yoga|yogi|zen	คนนั่งสมาธิ|ขัดสมาธิ|คน|นั่ง|ผ่อนคลาย|สงบ|สติ|สมาธิ|โยคะ
+1	🧘‍♂️	🧘🏻‍♂️,🧘🏼‍♂️,🧘🏽‍♂️,🧘🏾‍♂️,🧘🏿‍♂️	man in lotus position|cross|legged|legs|lotus|man|meditation|peace|position|relax|serenity|yoga|yogi|zen	ผู้ชายนั่งสมาธิ|ขัดสมาธิ|คน|นั่ง|ผู้ชาย|ผ่อนคลาย|สงบ|สติ|สมาธิ|โยคะ
+1	🧘‍♀️	🧘🏻‍♀️,🧘🏼‍♀️,🧘🏽‍♀️,🧘🏾‍♀️,🧘🏿‍♀️	woman in lotus position|cross|legged|legs|lotus|meditation|peace|position|relax|serenity|woman|yoga|yogi|zen	ผู้หญิงนั่งสมาธิ|ขัดสมาธิ|คน|นั่ง|ผู้หญิง|ผ่อนคลาย|สงบ|สติ|สมาธิ|โยคะ
+1	🛀	🛀🏻,🛀🏼,🛀🏽,🛀🏾,🛀🏿	person taking bath|bath|bathtub|person|taking|tub	คนนอนแช่น้ำในอ่าง|คน|นอนแช่|อาบน้ำ|อ่าง
+1	🛌	🛌🏻,🛌🏼,🛌🏽,🛌🏾,🛌🏿	person in bed|bed|bedtime|good|goodnight|hotel|nap|night|person|sleep|tired|zzz	คนนอนหลับ|กลางคืน|กู๊ดไนท์|คน|งีบ|ง่วง|นอน|หลับ|เวลานอน|เหนื่อย|โรงแรม
+1	🧑‍🤝‍🧑	🧑🏻‍🤝‍🧑🏻,🧑🏼‍🤝‍🧑🏼,🧑🏽‍🤝‍🧑🏽,🧑🏾‍🤝‍🧑🏾,🧑🏿‍🤝‍🧑🏿	people holding hands|bae|bestie|bff|couple|dating|flirt|friends|hand|hold|people|twins	คนจับมือกัน|คน|คู่|จับมือ|จีบ|จูง|รัก|เดท|เพื่อน|แฝด
+1	👭	👭🏻,👭🏼,👭🏽,👭🏾,👭🏿	women holding hands|bae|bestie|bff|couple|dating|flirt|friends|girls|hand|hold|sisters|twins|women	หญิง-หญิงจับมือ|คู่|จับมือ|จีบ|ผู้หญิง|พี่น้อง|เดท|เพื่อน|แฝด
+1	👫	👫🏻,👫🏼,👫🏽,👫🏾,👫🏿	woman and man holding hands|bae|bestie|bff|couple|dating|flirt|friends|hand|hold|man|twins|woman	ชาย-หญิงจับมือ|คู่รัก|จับมือ|จีบ|ผู้ชาย|ผู้หญิง|เดท|เพื่อน|แฝด
+1	👬	👬🏻,👬🏼,👬🏽,👬🏾,👬🏿	men holding hands|bae|bestie|bff|boys|brothers|couple|dating|flirt|friends|hand|hold|men|twins	ชาย-ชายจับมือ|คู่|จับมือ|จีบ|ผู้ชาย|พี่น้อง|เดท|เพื่อน|แฝด
+1	💏	💏🏻,💏🏼,💏🏽,💏🏾,💏🏿	kiss|anniversary|babe|bae|couple|date|dating|heart|love|mwah|person|romance|together|xoxo	จูบ|คน|คู่รัก|ร่วมกัน|วันครบรอบ|หัวใจ|เดท|โรแมนติก
+1	👩‍❤️‍💋‍👨	👩🏻‍❤️‍💋‍👨🏻,👩🏼‍❤️‍💋‍👨🏼,👩🏽‍❤️‍💋‍👨🏽,👩🏾‍❤️‍💋‍👨🏾,👩🏿‍❤️‍💋‍👨🏿	kiss: woman, man|anniversary|babe|bae|couple|date|dating|heart|kiss|love|man|mwah|person|romance|together|woman|xoxo	จูบ: ผู้หญิง ผู้ชาย|คน|คู่รัก|จูบ|ผู้ชาย|ผู้หญิง|ร่วมกัน|วันครบรอบ|หัวใจ|เดท|โรแมนติก
+1	👨‍❤️‍💋‍👨	👨🏻‍❤️‍💋‍👨🏻,👨🏼‍❤️‍💋‍👨🏼,👨🏽‍❤️‍💋‍👨🏽,👨🏾‍❤️‍💋‍👨🏾,👨🏿‍❤️‍💋‍👨🏿	kiss: man, man|anniversary|babe|bae|couple|date|dating|heart|kiss|love|man|mwah|person|romance|together|xoxo	จูบ: ผู้ชาย ผู้ชาย|คน|คู่รัก|จูบ|ผู้ชาย|ร่วมกัน|วันครบรอบ|หัวใจ|เดท|โรแมนติก
+1	👩‍❤️‍💋‍👩	👩🏻‍❤️‍💋‍👩🏻,👩🏼‍❤️‍💋‍👩🏼,👩🏽‍❤️‍💋‍👩🏽,👩🏾‍❤️‍💋‍👩🏾,👩🏿‍❤️‍💋‍👩🏿	kiss: woman, woman|anniversary|babe|bae|couple|date|dating|heart|kiss|love|mwah|person|romance|together|woman|xoxo	จูบ: ผู้หญิง ผู้หญิง|คน|คู่รัก|จูบ|ผู้หญิง|ร่วมกัน|วันครบรอบ|หัวใจ|เดท|โรแมนติก
+1	💑	💑🏻,💑🏼,💑🏽,💑🏾,💑🏿	couple with heart|anniversary|babe|bae|couple|dating|heart|kiss|love|person|relationship|romance|together|you	คู่รัก|รักกัน|โรแมนติก
+1	👩‍❤️‍👨	👩🏻‍❤️‍👨🏻,👩🏼‍❤️‍👨🏼,👩🏽‍❤️‍👨🏽,👩🏾‍❤️‍👨🏾,👩🏿‍❤️‍👨🏿	couple with heart: woman, man|anniversary|babe|bae|couple|dating|heart|kiss|love|man|person|relationship|romance|together|woman|you	คู่รัก: ผู้หญิง ผู้ชาย|คู่รัก|ผู้ชาย|ผู้หญิง|รักกัน|โรแมนติก
+1	👨‍❤️‍👨	👨🏻‍❤️‍👨🏻,👨🏼‍❤️‍👨🏼,👨🏽‍❤️‍👨🏽,👨🏾‍❤️‍👨🏾,👨🏿‍❤️‍👨🏿	couple with heart: man, man|anniversary|babe|bae|couple|dating|heart|kiss|love|man|person|relationship|romance|together|you	คู่รัก: ผู้ชาย ผู้ชาย|คู่รัก|ผู้ชาย|รักกัน|โรแมนติก
+1	👩‍❤️‍👩	👩🏻‍❤️‍👩🏻,👩🏼‍❤️‍👩🏼,👩🏽‍❤️‍👩🏽,👩🏾‍❤️‍👩🏾,👩🏿‍❤️‍👩🏿	couple with heart: woman, woman|anniversary|babe|bae|couple|dating|heart|kiss|love|person|relationship|romance|together|woman|you	คู่รัก: ผู้หญิง ผู้หญิง|คู่รัก|ผู้หญิง|รักกัน|โรแมนติก
+1	👨‍👩‍👦		family: man, woman, boy|boy|child|family|man|woman	ครอบครัว: ผู้ชาย ผู้หญิง และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👩‍👧		family: man, woman, girl|child|family|girl|man|woman	ครอบครัว: ผู้ชาย ผู้หญิง และ เด็กหญิง|คน|ครอบครัว|ผู้ชาย|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👨‍👩‍👧‍👦		family: man, woman, girl, boy|boy|child|family|girl|man|woman	ครอบครัว: ผู้ชาย ผู้หญิง เด็กหญิง และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|เด็กหญิง|แม่
+1	👨‍👩‍👦‍👦		family: man, woman, boy, boy|boy|child|family|man|woman	ครอบครัว: ผู้ชาย ผู้หญิง เด็กชาย และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👩‍👧‍👧		family: man, woman, girl, girl|child|family|girl|man|woman	ครอบครัว: ผู้ชาย ผู้หญิง เด็กหญิง และ เด็กหญิง|คน|ครอบครัว|ผู้ชาย|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👨‍👨‍👦		family: man, man, boy|boy|child|family|man	ครอบครัว: ผู้ชาย ผู้ชาย และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👨‍👧		family: man, man, girl|child|family|girl|man	ครอบครัว: ผู้ชาย ผู้ชาย และ เด็กหญิง|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👨‍👨‍👧‍👦		family: man, man, girl, boy|boy|child|family|girl|man	ครอบครัว: ผู้ชาย ผู้ชาย เด็กหญิง และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|เด็กหญิง|แม่
+1	👨‍👨‍👦‍👦		family: man, man, boy, boy|boy|child|family|man	ครอบครัว: ผู้ชาย ผู้ชาย เด็กชาย และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👨‍👧‍👧		family: man, man, girl, girl|child|family|girl|man	ครอบครัว: ผู้ชาย ผู้ชาย เด็กหญิง และ เด็กหญิง|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👩‍👩‍👦		family: woman, woman, boy|boy|child|family|woman	ครอบครัว: ผู้หญิง ผู้หญิง และ เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👩‍👩‍👧		family: woman, woman, girl|child|family|girl|woman	ครอบครัว: ผู้หญิง ผู้หญิง และ เด็กหญิง|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👩‍👩‍👧‍👦		family: woman, woman, girl, boy|boy|child|family|girl|woman	ครอบครัว: ผู้หญิง ผู้หญิง เด็กหญิง และ เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|เด็กหญิง|แม่
+1	👩‍👩‍👦‍👦		family: woman, woman, boy, boy|boy|child|family|woman	ครอบครัว: ผู้หญิง ผู้หญิง เด็กชาย และ เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👩‍👩‍👧‍👧		family: woman, woman, girl, girl|child|family|girl|woman	ครอบครัว: ผู้หญิง ผู้หญิง เด็กหญิง และ เด็กหญิง|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👨‍👦		family: man, boy|boy|child|family|man	ครอบครัว: ผู้ชาย เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👦‍👦		family: man, boy, boy|boy|child|family|man	ครอบครัว: ผู้ชาย เด็กชาย และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👨‍👧		family: man, girl|child|family|girl|man	ครอบครัว: ผู้ชาย เด็กหญิง|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👨‍👧‍👦		family: man, girl, boy|boy|child|family|girl|man	ครอบครัว: ผู้ชาย เด็กหญิง และ เด็กชาย|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|เด็กหญิง|แม่
+1	👨‍👧‍👧		family: man, girl, girl|child|family|girl|man	ครอบครัว: ผู้ชาย เด็กหญิง และ เด็กหญิง|คน|ครอบครัว|ผู้ชาย|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👩‍👦		family: woman, boy|boy|child|family|woman	ครอบครัว: ผู้หญิง เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👩‍👦‍👦		family: woman, boy, boy|boy|child|family|woman	ครอบครัว: ผู้หญิง เด็กชาย และ เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|แม่
+1	👩‍👧		family: woman, girl|child|family|girl|woman	ครอบครัว: ผู้หญิง เด็กหญิง|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	👩‍👧‍👦		family: woman, girl, boy|boy|child|family|girl|woman	ครอบครัว: ผู้หญิง เด็กหญิง และ เด็กชาย|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กชาย|เด็กหญิง|แม่
+1	👩‍👧‍👧		family: woman, girl, girl|child|family|girl|woman	ครอบครัว: ผู้หญิง เด็กหญิง และ เด็กหญิง|คน|ครอบครัว|ผู้หญิง|พ่อ|พ่อแม่ลูก|เด็ก|เด็กหญิง|แม่
+1	🗣️		speaking head|face|head|silhouette|speak|speaking	เงาคนกำลังพูด|คน|พูด|เงา
+1	👤		bust in silhouette|bust|mysterious|shadow|silhouette	เงาครึ่งตัวคนเดียว|คน|รูปปั้นครึ่งตัว|ลึกลับ|เงา
+1	👥		busts in silhouette|bff|bust|busts|everyone|friend|friends|people|silhouette	เงาครึ่งตัว 2 คน|ผู้คน
+1	🫂		people hugging|comfort|embrace|farewell|friendship|goodbye|hello|hug|hugging|love|people|thanks	คนกอดกัน|กอด|ขอบคุณ|คน|ปลอบ|มิตรภาพ|รัก|ลาก่อน|สวัสดี|อุ่นใจ|เพื่อน
+1	👪		family|child	ครอบครัว|คน|พ่อ|พ่อแม่ลูก|เด็ก|แม่
+1	🧑‍🧑‍🧒		family: adult, adult, child|adult|child|family	ครอบครัว: ผู้ใหญ่, ผู้ใหญ่, เด็ก|ครอบครัว|ผู้ใหญ่|เด็ก
+1	🧑‍🧑‍🧒‍🧒		family: adult, adult, child, child|adult|child|family	ครอบครัว: ผู้ใหญ่, ผู้ใหญ่, เด็ก, เด็ก|ครอบครัว|ผู้ใหญ่|ลูก|เด็ก
+1	🧑‍🧒		family: adult, child|adult|child|family	ครอบครัว: ผู้ใหญ่, เด็ก|ครอบครัว|ผู้ใหญ่|เด็ก
+1	🧑‍🧒‍🧒		family: adult, child, child|adult|child|family	ครอบครัว: ผู้ใหญ่, เด็ก, เด็ก|ครอบครัว|ผู้ใหญ่|ลูก|เด็ก
+1	👣		footprints|barefoot|clothing|footprint|omw|print|walk	รอยเท้า|อวัยวะ|เท้า
+1	🫆		fingerprint|clue|crime|detective|forensics|identity|mystery|print|safety|trace	ลายนิ้วมือ|รอยนิ้วมือ|ลายพิมพ์นิ้วมือ
+3	🐵		monkey face|animal|banana|face|monkey	หน้าลิง|กล้วย|ยิ้ม|ลิง|สัตว์|ใบหน้า
+3	🐒		monkey|animal|banana	ลิง|สัตว์
+3	🦍		gorilla|animal	กอริลล่า|ลิง|สัตว์|หน้าขน
+3	🦧		orangutan|animal|ape|monkey	อุรังอุตัง|ลิง|สัตว์|เอป
+3	🐶		dog face|adorbs|animal|dog|face|pet|puppies|puppy	หน้าสุนัข|น่ารัก|สัตว์|สุนัข|หมา|ใบหน้า
+3	🐕		dog|animal|animals|dogs|pet	สุนัข|สัตว์|หมา
+3	🦮		guide dog|accessibility|animal|blind|dog|guide	สุนัขนำทาง|การช่วยเหลือพิเศษ|การเข้าถึง|ตาบอด|นำทาง|สัตว์|สุนัข|หมา
+3	🐕‍🦺		service dog|accessibility|animal|assistance|dog|service	สุนัขบริการ|การช่วยเหลือพิเศษ|การเข้าถึง|ตาบอด|นำทาง|บริการ|สัตว์|สุนัข|หมา
+3	🐩		poodle|animal|dog|fluffy	พุดเดิ้ล|สัตว์|สุนัข
+3	🐺		wolf|animal|face	หมาป่า|สัตว์|หน้า|หน้าหมาป่า
+3	🦊		fox|animal|face	จิ้งจอก|สัตว์|หน้า
+3	🦝		raccoon|animal|curious|sly	แรคคูน|ขี้สงสัย|มีเล่ห์เหลี่ยม|สัตว์|แร็คคูน
+3	🐱		cat face|animal|cat|face|kitten|kitty|pet	หน้าแมว|สัตว์|แมว
+3	🐈		cat|animal|animals|cats|kitten|pet	แมว|สัตว์
+3	🐈‍⬛		black cat|animal|black|cat|feline|halloween|meow|unlucky	แมวดำ|ดำ|สัตว์|ฮาโลวีน|เหมียว|แมว|โชคร้าย
+3	🦁		lion|Leo|alpha|animal|face|mane|order|rawr|roar|safari|strong|zodiac	สิงโต|ราศี|ราศีสิงห์|หน้า|หน้าสิงโต
+3	🐯		tiger face|animal|big|cat|face|predator|tiger	หน้าเสือ|สัตว์|เสือ
+3	🐅		tiger|animal|big|cat|predator|zoo	เสือ|สัตว์
+3	🐆		leopard|animal|big|cat|predator|zoo	เสือดาว|สัตว์|เสือ
+3	🐴		horse face|animal|dressage|equine|face|farm|horse|horses	หน้าม้า|ม้า|สัตว์
+3	🫎		moose|alces|animal|antlers|elk|mammal	มูส|สัตว์|สัตว์เลี้ยงลูกด้วยนม|เขา|เอลก์
+3	🫏		donkey|animal|ass|burro|hinny|mammal|mule|stubborn	ลา|ดื้อ|ลาตัวเล็ก|ล่อ|สัตว์|สัตว์เลี้ยงลูกด้วยนม
+3	🐎		horse|animal|equestrian|farm|racehorse|racing	ม้า|สัตว์
+3	🦄		unicorn|face	ยูนิคอร์น|ม้า|หน้า
+3	🦓		zebra|animal|stripe	ม้าลาย|ลายทาง
+3	🦌		deer|animal	กวาง|สัตว์|หัว|เขา
+3	🦬		bison|animal|buffalo|herd|wisent	ควายไบซัน|กระทิง|ควาย|ฝูง|วัวป่า|สัตว์|ไบซัน|ไวเซนต์
+3	🐮		cow face|animal|cow|face|farm|milk|moo	หน้าวัว|วัว|สัตว์
+3	🐂		ox|Taurus|animal|animals|bull|farm|zodiac	วัวตัวผู้|วัว|สัตว์
+3	🐃		water buffalo|animal|buffalo|water|zoo	ควาย|สัตว์
+3	🐄		cow|animal|animals|farm|milk|moo	วัว|สัตว์
+3	🐷		pig face|animal|bacon|face|farm|pig|pork	หน้าหมู|สัตว์|หมู
+3	🐖		pig|animal|bacon|farm|pork|sow	หมู|สัตว์
+3	🐗		boar|animal|pig	หมูป่าตัวผู้|สัตว์|หมูป่า
+3	🐽		pig nose|animal|face|farm|nose|pig|smell|snout	จมูกหมู|หมู
+3	🐏		ram|Aries|animal|horns|male|sheep|zodiac|zoo	แกะตัวผู้|สัตว์|แกะ
+3	🐑		ewe|animal|baa|farm|female|fluffy|lamb|sheep|wool	แกะ|สัตว์
+3	🐐		goat|Capricorn|animal|farm|milk|zodiac	แพะ|สัตว์
+3	🐪		camel|animal|desert|dromedary|hump|one	อูฐโหนกเดียว|สัตว์|อูฐ
+3	🐫		two-hump camel|animal|bactrian|camel|desert|hump|two|two-hump	อูฐสองโหนก|สัตว์|อูฐ
+3	🦙		llama|alpaca|animal|guanaco|vicuña|wool	ลามะ|กัวนาโค|ขน|บีกูญ่า|วิคุนย่า|สัตว์|อัลปากา
+3	🦒		giraffe|animal|spots	ยีราฟ|กีฬา
+3	🐘		elephant|animal	ช้าง|สัตว์
+3	🦣		mammoth|animal|extinction|large|tusk|wooly	ช้างแมมมอธ|ขนสัตว์|งา|ช้าง|ยุคน้ำแข็ง|สูญพันธุ์|แมมมอธ|ใหญ่
+3	🦏		rhinoceros|animal	แรด|นอ|สัตว์
+3	🦛		hippopotamus|animal|hippo	ฮิปโปโปเตมัส|สัตว์|ฮิปโป
+3	🐭		mouse face|animal|face|mouse	หน้าหนู|สัตว์|หนู
+3	🐁		mouse|animal|animals	หนูตัวเล็ก|สัตว์|หนู
+3	🐀		rat|animal	หนูตัวใหญ่|สัตว์|หนู
+3	🐹		hamster|animal|face|pet	หนูแฮมสเตอร์|สัตว์|ใบหน้า
+3	🐰		rabbit face|animal|bunny|face|pet|rabbit	หน้ากระต่าย|กระต่าย|สัตว์|หน้า
+3	🐇		rabbit|animal|bunny|pet	กระต่าย|สัตว์
+3	🐿️		chipmunk|animal|squirrel	ชิปมังก์|กระรอก|สัตว์
+3	🦫		beaver|animal|dam|teeth	บีเวอร์|ฟัน|สัตว์|เขื่อน
+3	🦔		hedgehog|animal|spiny	เฮดจ์ฮ็อก|สัตว์|หนาม|เม่น
+3	🦇		bat|animal|vampire	ค้างคาว|ดูดเลือด|สัตว์|แวมไพร์
+3	🐻		bear|animal|face|grizzly|growl|honey	หมี|สัตว์|หน้า|หน้าหมี
+3	🐻‍❄️		polar bear|animal|arctic|bear|polar|white	หมีขั้วโลก|ขั้วโลกเหนือ|ขาว|หมี
+3	🐨		koala|animal|australia|bear|down|face|marsupial|under	โคอาล่า|สัตว์|หน้า|หมี|ออสเตรเลีย
+3	🐼		panda|animal|bamboo|face	แพนด้า|สัตว์|หน้า|หน้าแพนด้า|หมี
+3	🦥		sloth|lazy|slow	สลอธ|ขี้เกียจ|สโลว์ไลฟ์|อืดอาด|เชื่องช้า
+3	🦦		otter|animal|fishing|playful	ตัวนาก|ขี้เล่น|ตกปลา|นาก|สัตว์
+3	🦨		skunk|animal|stink	สกังก์|สัตว์|ส่งกลิ่น|เหม็น
+3	🦘		kangaroo|animal|joey|jump|marsupial	จิงโจ้|กระโดด|สัตว์|สัตว์ที่มีกระเป๋าหน้าท้อง|ออสเตรเลีย|โจอี้
+3	🦡		badger|animal|honey|pester	แบดเจอร์|ก่อกวน|สัตว์|ฮันนี่แบดเจอร์
+3	🐾		paw prints|feet|paw|paws|print|prints	รอยเท้าสัตว์|รอยเท้า
+3	🦃		turkey|bird|gobble|thanksgiving	ไก่งวง|สัตว์|สัตว์ปีก
+3	🐔		chicken|animal|bird|ornithology	ไก่|นก|ปักษี|สัตว์
+3	🐓		rooster|animal|bird|ornithology	ไก่ตัวผู้|นก|ปักษี|สัตว์
+3	🐣		hatching chick|animal|baby|bird|chick|egg|hatching	ลูกเจี๊ยบออกจากไข่|ลูกเจี๊ยบ|สัตว์
+3	🐤		baby chick|animal|baby|bird|chick|ornithology	ลูกเจี๊ยบ|นก|ปักษี|สัตว์|ไก่
+3	🐥		front-facing baby chick|animal|baby|bird|chick|front-facing|newborn|ornithology	ลูกเจี๊ยบยืนหันหน้า|นก|ปักษี|ลูกเจี๊ยบ|สัตว์|เกิดใหม่|เผชิญหน้า|ไก่
+3	🐦		bird|animal|ornithology	นก|สัตว์
+3	🐧		penguin|animal|antarctica|bird|ornithology	เพนกวิน|สัตว์
+3	🕊️		dove|bird|fly|ornithology|peace	นกพิราบขาว|นก|นางนวล|บิน|ปักษี|พิราบขาว|สันติภาพ
+3	🦅		eagle|animal|bird|ornithology	อินทรี|นก|ปักษี|สัตว์
+3	🦆		duck|animal|bird|ornithology	เป็ด|นก|ปักษี|สัตว์
+3	🦢		swan|animal|bird|cygnet|duckling|ornithology|ugly	หงส์|นก|ปักษี|ลูกเป็ดขี้เหร่|สัตว์
+3	🦉		owl|animal|bird|ornithology|wise	นกฮูก|ฉลาด|ตาโต|ปักษี|สัตว์|เค้าแมว
+3	🦤		dodo|animal|bird|extinction|large|ornithology	นกโดโด|ปักษี|มอริเชียส|สัตว์|สูญพันธุ์|ใหญ่
+3	🪶		feather|bird|flight|light|plumage	ขนนก|การบิน|ขนสัตว์|นก|ปีก|เบา
+3	🦩		flamingo|animal|bird|flamboyant|ornithology|tropical	นกฟลามิงโก|ทรอปิคอล|ปักษี|สัตว์|สีชมพู|หรูหรา
+3	🦚		peacock|animal|bird|colorful|ornithology|ostentatious|peahen|pretty|proud	นกยูง|ทะนงตัว|ปักษี|ภูมิใจ|รำแพน|สัตว์|สีสัน|โอ้อวด
+3	🦜		parrot|animal|bird|ornithology|pirate|talk	นกแก้ว|ปักษี|พูดคุย|สัตว์|สีสัน|โจรสลัด
+3	🪽		wing|angelic|ascend|aviation|bird|fly|flying|heavenly|mythology|soar	ปีก|ตำนาน|นก|นางฟ้า|บิน|พุ่งขึ้น|สวรรค์
+3	🐦‍⬛		black bird|animal|beak|bird|black|caw|corvid|crow|ornithology|raven|rook	นกสีดำ|กา|ดำ|นก|สัตว์|อีกา|เบิร์ด|เรเวน|แบล็ก
+3	🪿		goose|animal|bird|duck|flock|fowl|gaggle|gander|geese|honk|ornithology|silly	ห่าน|ก้าบ|ทึ่ม|นก|สัตว์ปีก|เด๋อ|เป็ด
+3	🐦‍🔥		phoenix|ascend|ascension|emerge|fantasy|firebird|glory|immortal|rebirth|reincarnation|reinvent|renewal|revival|revive|rise|transform	นกฟินิกซ์|กลับชาติ|ชัยชนะ|ฟินิกซ์|อมตะ|เกิดใหม่|เทพนิยาย|ไฟ
+3	🐸		frog|animal|face	กบ|ยิ้ม|สัตว์|ใบหน้า
+3	🐊		crocodile|animal|zoo	จระเข้|สัตว์
+3	🐢		turtle|animal|terrapin|tortoise	เต่า|สัตว์
+3	🦎		lizard|animal|reptile	จิ้งจก|ตุ๊กแก|เลื้อยคลาน
+3	🐍		snake|Ophiuchus|animal|bearer|serpent|zodiac	งู|สัตว์|อสรพิษ
+3	🐲		dragon face|animal|dragon|face|fairy|fairytale|tale	หน้ามังกร|นิยาย|มังกร|สัตว์|หน้า
+3	🐉		dragon|animal|fairy|fairytale|knights|tale	มังกร|สัตว์
+3	🦕		sauropod|brachiosaurus|brontosaurus|dinosaur|diplodocus	ไดโนเสาร์|ซอโรพอด|บรอนโตซอรัส|ไดพลอโดคัส
+3	🦖		T-Rex|Rex|T|Tyrannosaurus|dinosaur	ทีเร็กซ์|ไดโนเสาร์|ไทแรนโนซอรัส เร็กซ์
+3	🐳		spouting whale|animal|beach|face|ocean|spouting|whale	ปลาวาฬพ่นน้ำ|ปลาวาฬ|สัตว์
+3	🐋		whale|animal|beach|ocean	ปลาวาฬ|สัตว์
+3	🐬		dolphin|animal|beach|flipper|ocean	ปลาโลมา|ครีบ|มหาสมุทร|สัตว์|หาด
+3	🫍		orca|marine|ocean|whale	วาฬออร์กา|วาฬ|สัตว์ทะเล|ออร์กา|เพชรฆาต
+3	🦭		seal|animal|lion|ocean|sea	แมวน้ำ|มหาสมุทร|สัตว์|สิงโตทะเล
+3	🐟		fish|Pisces|animal|dinner|fishes|fishing|zodiac	ปลา|มื้อเย็น|ราศี|สัตว์
+3	🐠		tropical fish|animal|fish|fishes|tropical	ปลาเขตร้อน|ปลา|สัตว์
+3	🐡		blowfish|animal|fish	ปลาปักเป้า|ปลา|สัตว์
+3	🦈		shark|animal|fish	ฉลาม|ปลา
+3	🐙		octopus|animal|creature|ocean	ปลาหมึกยักษ์|ปลาหมึก|สัตว์
+3	🐚		spiral shell|animal|beach|conch|sea|shell|spiral	หอย|ทะเล|สังข์|สัตว์|หาด|เปลือกหอย
+3	🪸		coral|change|climate|ocean|reef|sea	ปะการัง|ทะเล|ภูมิอากาศ|มหาสมุทร|เปลี่ยนแปลง
+3	🪼		jellyfish|animal|aquarium|burn|invertebrate|jelly|life|marine|ocean|ouch|plankton|sea|sting|stinger|tentacles	แมงกะพรุน|ต่อย|สัตว์ทะเล|สัตว์ไม่มีกระดูกสันหลัง|เยลลี่|แสบร้อน|โอ๊ย
+3	🦀		crab|Cancer|zodiac	ปู|กรกฎ|ราศี|สัตว์
+3	🦞		lobster|animal|bisque|claws|seafood	กุ้งมังกร|ก้าม|ซีฟู๊ด|ล็อปสเตอร์|สัตว์|อาหารทะเล
+3	🦐		shrimp|food|shellfish|small	กุ้ง|อาหาร
+3	🦑		squid|animal|food|mollusk	หมึก|ปลา|อาหาร
+3	🦪		oyster|diving|pearl	หอยนางรม|ดำน้ำ|มุก|หอยมุก|ไข่มุก
+3	🐌		snail|animal|escargot|garden|nature|slug	หอยทาก|สัตว์
+3	🦋		butterfly|insect|pretty	ผีเสื้อ|สวย|แมลง
+3	🫌		monarch butterfly|caterpillar|change|fragile|hope|insect|metamorphosis|migration|transformation	ผีเสื้อจักรพรรดิ|ผีเสื้อ|หนอนผีเสื้อ|อพยพ|แมลง
+3	🐛		bug|animal|garden|insect	แมลง|สัตว์|หนอน
+3	🐜		ant|animal|garden|insect	มด|แมลง
+3	🐝		honeybee|animal|bee|bumblebee|honey|insect|nature|spring	ผึ้ง|สัตว์|แมลง
+3	🪲		beetle|animal|bug|insect	ด้วง|สัตว์|แมลง
+3	🐞		lady beetle|animal|beetle|garden|insect|lady|ladybird|ladybug|nature	เต่าทอง|สัตว์|แมลง|แมลงเต่าทอง
+3	🦗		cricket|Orthoptera|animal|bug|grasshopper|insect	จิ้งหรีด|ตั๊กแตน|แมลง
+3	🪳		cockroach|animal|insect|pest|roach	แมลงสาบ|กะจั๊ว|น่าขยะแขยง|น่ารังเกียจ|ศัตรูพืช|สัตว์|แมลง
+3	🕷️		spider|animal|insect	แมงมุม|แมลง
+3	🕸️		spider web|spider|web	ใยแมงมุม|แมงมุม|ใย
+3	🦂		scorpion|Scorpio|Scorpius|zodiac	แมงป่อง|พิจิก|ราศี
+3	🦟		mosquito|bite|disease|fever|insect|malaria|pest|virus	ยุง|มาลาเรีย|ยุงกัด|แมลง|โรค|ไข้|ไวรัส
+3	🪰		fly|animal|disease|insect|maggot|pest|rotting	แมลงวัน|ศัตรูพืช|สัตว์|หนอนแมลงวัน|หัวเขียว|เน่า|เน่าเสีย|เหม็น|แมลง|โรค
+3	🪱		worm|animal|annelid|earthworm|parasite	หนอน|กระดึบ|กระดึ๊บ|ปรสิต|สัตว์|หนอนปล้อง|ไส้เดือน
+3	🦠		microbe|amoeba|bacteria|science|virus	จุลินทรีย์|วิทยาศาสตร์|อะมีบา|แบคทีเรีย|ไวรัส
+3	💐		bouquet|anniversary|birthday|date|flower|love|plant|romance	ช่อดอกไม้|ดอกไม้
+3	🌸		cherry blossom|blossom|cherry|flower|plant|spring|springtime	ดอกซากุระ|ดอกไม้
+3	💮		white flower|flower|white	ตราดอกไม้|ดอกไม้
+3	🪷		lotus|Buddhism|Hinduism|beauty|calm|flower|peace|purity|serenity	ดอกบัว|ความงาม|ความบริสุทธิ์|ความสงบ|ดอกไม้|วันพระ|ศาสนาพุทธ|ศาสนาฮินดู|อินเดีย|ไหว้พระ
+3	🏵️		rosette|plant	ลายดอกกุหลาบ|ดอกไม้
+3	🌹		rose|beauty|elegant|flower|love|plant|red|valentine	ดอกกุหลาบ|กุหลาบแดง|ดอกไม้
+3	🥀		wilted flower|dying|flower|wilted	ดอกไม้เหี่ยว|กุหลาบ|ดอกไม้|เฉา|เหี่ยว
+3	🌺		hibiscus|flower|plant	ดอกชบา|ชบา|ดอกไม้
+3	🌻		sunflower|flower|outdoors|plant|sun	ดอกทานตะวัน|ดอกไม้|ทานตะวัน
+3	🌼		blossom|buttercup|dandelion|flower|plant	ดอกไม้บาน|ดอกไม้
+3	🌷		tulip|blossom|flower|growth|plant	ทิวลิป|ดอกไม้
+3	🪻		hyacinth|bloom|bluebonnet|flower|indigo|lavender|lilac|lupine|plant|purple|shrub|snapdragon|spring|violet	ไฮยาซินธ์|ดอกไม้|ดอกไม้บาน|บลูบอนเนต|ลาเวนเดอร์|ลิ้นมังกร|ลูพิน|สีม่วง
+3	🌱		seedling|plant|sapling|sprout|young	ต้นอ่อน|พืช
+3	🪴		potted plant|decor|grow|house|nurturing|plant|pot|potted	ไม้กระถาง|กระถาง|ของตกแต่ง|ต้นไม้|บ้าน|ปลูก|พืช|เพาะปลูก|เลี้ยงต้นไม้|ไม้ประดับ
+3	🌲		evergreen tree|christmas|evergreen|forest|pine|tree	ต้นสน|ต้นไม้
+3	🌳		deciduous tree|deciduous|forest|green|habitat|shedding|tree	ต้นไม้ร่มรื่น|ต้นไม้|ร่มเงา
+3	🌴		palm tree|beach|palm|plant|tree|tropical	ต้นมะพร้าว|ต้นปาล์ม
+3	🌵		cactus|desert|drought|nature|plant	ตะบองเพชร|พืช
+3	🌾		sheaf of rice|ear|grain|grains|plant|rice|sheaf	รวงข้าว|ต้นข้าว
+3	🌿		herb|leaf|plant	สมุนไพร|ใบไม้
+3	☘️		shamrock|irish|plant	ใบโคลเวอร์|พืช
+3	🍀		four leaf clover|4|clover|four|four-leaf|irish|leaf|lucky|plant	ใบโคลเวอร์ 4 แฉก|สี่แฉก|โคลเวอร์|โชคดี|ใบไม้|ไอริช
+3	🍁		maple leaf|falling|leaf|maple	ใบเมเปิ้ล|ใบไม้ร่วง
+3	🍂		fallen leaf|autumn|fall|fallen|falling|leaf	ใบไม้ร่วง|พืช|ร่วง|ใบไม้
+3	🍃		leaf fluttering in wind|blow|flutter|fluttering|leaf|wind	ใบไม้ปลิว|ปลิว|พืช|ลมพัด|ใบไม้
+3	🪹		empty nest|branch|empty|home|nest|nesting	รังนกเปล่า|ทำรัง|รังนก|รังเปล่า
+3	🪺		nest with eggs|bird|branch|egg|eggs|nest|nesting	รังนกที่มีไข่|ทำรังวางไข่|นก|รังนก|ไข่|ไข่นก
+3	🍄		mushroom|fungus|toadstool	เห็ด|พืช
+3	🪾		leafless tree|bare|barren|branches|dead|drought|leafless|tree|trunk|winter|wood	ต้นไม้ไร้ใบ|หน้าแล้ง|แล้ง|แห้งแล้ง
+4	🍇		grapes|Dionysus|fruit|grape	องุ่น|ผลไม้
+4	🍈		melon|cantaloupe|fruit	เมลอน|ผลไม้
+4	🍉		watermelon|fruit	แตงโม|ผลไม้
+4	🍊		tangerine|c|citrus|fruit|nectarine|orange|vitamin	ส้ม|ผลไม้
+4	🍋		lemon|citrus|fruit|sour	เลมอน|ผลไม้
+4	🍋‍🟩		lime|acidity|citrus|cocktail|fruit|garnish|key|margarita|mojito|refreshing|salsa|sour|tangy|tequila|tropical|zest	มะนาว|ค็อกเทล|ผลไม้|สดชื่น|ส้ม|เขตร้อน|เครื่องปรุง|เตกีล่า|เปรี้ยว|โมฮิโต้
+4	🍌		banana|fruit|potassium	กล้วย|ผลไม้
+4	🍍		pineapple|colada|fruit|pina|tropical	สับปะรด|ผลไม้
+4	🥭		mango|food|fruit|tropical	มะม่วง|ผลไม้|อาหาร|เขตร้อน
+4	🍎		red apple|apple|diet|food|fruit|health|red|ripe	แอปเปิ้ลแดง|ผลไม้|แอปเปิ้ล
+4	🍏		green apple|apple|fruit|green	แอปเปิ้ลเขียว|ผลไม้|แอปเปิ้ล
+4	🍐		pear|fruit	ลูกแพร์|ผลไม้
+4	🍑		peach|fruit	ลูกพีช|ผลไม้
+4	🍒		cherries|berries|cherry|fruit|red	เชอร์รี่|ผลไม้
+4	🍓		strawberry|berry|fruit	สตรอว์เบอร์รี่|ผลไม้
+4	🫐		blueberries|berries|berry|bilberry|blue|blueberry|food|fruit	บลูเบอร์รี่|บิลเบอร์รี่|ผลไม้|สีน้ำเงิน|อาหาร
+4	🥝		kiwi fruit|food|fruit|kiwi	กีวี|ผลไม้|อาหาร
+4	🍅		tomato|food|fruit|vegetable	มะเขือเทศ|ผัก
+4	🫒		olive|food	มะกอก|อาหาร
+4	🥥		coconut|colada|palm|piña	มะพร้าว|ปาล์ม|พีน่า โคลาด้า
+4	🥑		avocado|food|fruit	อาโวคาโด|ผลไม้|อาหาร
+4	🍆		eggplant|aubergine|vegetable	มะเขือยาว|ผัก
+4	🥔		potato|food|vegetable	มันฝรั่ง|ผัก|มัน|อาหาร|โปเตโต้
+4	🥕		carrot|food|vegetable	แครอท|ผัก|อาหาร
+4	🌽		ear of corn|corn|crops|ear|farm|maize|maze	ข้าวโพด|ธัญพืช|พืช
+4	🌶️		hot pepper|hot|pepper	พริก|พืช|เผ็ด
+4	🫑		bell pepper|bell|capsicum|food|pepper|vegetable	พริกหยวก|ผัก|พริก|ระฆัง|สีเขียว|อาหาร|เผ็ด
+4	🥒		cucumber|food|pickle|vegetable	แตงกวา|ผัก|อาหาร|แตง
+4	🫝		pickle|brine|condiment|cucumber|ferment|gherkin|relish|trouble	แตงกวาดอง|ดอง|เครื่องปรุง|แตง|แตงกวา
+4	🥬		leafy green|bok|burgers|cabbage|choy|green|kale|leafy|lettuce|salad	ผักใบเขียว|กวางตุ้ง|กะหล่ำปลี|คะน้า|บ๊อกฉ่อย|ผักกาด|สลัด|เบอร์เกอร์|ใบเขียว
+4	🥦		broccoli|cabbage|wild	บรอกโคลี|กะหล่ำปลี|บร็อกโคลี่|ป่า|ผัก
+4	🧄		garlic|flavoring	กระเทียม|กลิ่น|ปรุงรส|ผัก|อาหาร
+4	🧅		onion|flavoring	หอมหัวใหญ่|ปรุงรส|ผัก|หัวหอม|อาหาร
+4	🥜		peanuts|food|nut|peanut|vegetable	ถั่ว|ธัญพืช|ผัก|อาหาร
+4	🫘		beans|food|kidney|legume|small	เมล็ดถั่ว|ถั่ว|ถั่วแดง|อาหาร
+4	🌰		chestnut|almond|plant	เกาลัด|พืช
+4	🫚		ginger root|beer|ginger|health|herb|natural|root|spice	ขิง|ข่า|ธรรมชาติ|ราก|สมุนไพร|สุขภาพ|อาหาร|เครื่องเทศ|เบียร์|แง่ง
+4	🫛		pea pod|beans|beanstalk|edamame|legume|pea|pod|soybean|vegetable|veggie	ฝักถั่ว|ถั่วแระ|ผัก|ฝัก|พืช|อาหาร|เขียว|เมล็ด
+4	🍄‍🟫		brown mushroom|food|fungi|fungus|mushroom|nature|pizza|portobello|shiitake|shroom|spore|sprout|toppings|truffle|vegetable|vegetarian|veggie	เห็ดสีน้ำตาล|กินเจ|ทรัฟเฟิล|ธรรมชาติ|ผัก|มังสวิรัติ|อาหาร|เชื้อรา|เห็ด|เห็ดหอม
+4	🫜		root vegetable|beet|food|garden|radish|root|salad|turnip|vegetable|vegetarian	พืชหัว|บีทรูท|ผัก|มังสวิรัติ|ราก|สลัด|สวน|หัวไชเท้า|อาหาร
+4	🍞		bread|carbs|food|grain|loaf|restaurant|toast|wheat	ขนมปัง|ก้อน|ข้าวสาลี|คาร์โบไฮเดรต|ธัญพืช|อาหาร
+4	🥐		croissant|bread|breakfast|crescent|food|french|roll	ครัวซอง|ขนม|ขนมปัง|อาหาร
+4	🥖		baguette bread|baguette|bread|food|french	ขนมปังฝรั่งเศส|ขนมปัง|อาหาร
+4	🫓		flatbread|arepa|bread|food|gordita|lavash|naan|pita	แฟลตเบรด|กรอบ|กอร์ดิต้า|ขนมปัง|นาน|พิต้า|ลาวาช|อาหาร|อาเรปา
+4	🥨		pretzel|convoluted|twisted	เพรตเซล|ขนมปัง|อาหาร|เงื่อน|เพรทเซล
+4	🥯		bagel|bakery|bread|breakfast|schmear	เบเกิล|ขนมปัง|ทาแยม|อาหารเช้า|เบเกอรี่
+4	🥞		pancakes|breakfast|crêpe|food|hotcake|pancake	แพนเค้ก|ขนมปัง|อาหาร
+4	🧇		waffle|breakfast|indecisive|iron	วาฟเฟิล|ขนมรังผึ้ง|อาหารเช้า|ไม่แน่ใจ
+4	🧀		cheese wedge|cheese|wedge	เนยแข็ง|ชีส
+4	🍖		meat on bone|bone|meat	เนื้อ|เนื้อติดกระดูก
+4	🍗		poultry leg|bone|chicken|drumstick|hungry|leg|poultry|turkey	น่องไก่|ไก่
+4	🥩		cut of meat|chop|cut|lambchop|meat|porkchop|red|steak	เนื้อหั่นชิ้น|สด|สัตว์|สับ|สเต็ก|หมู|หั่นชิ้น|เนื้อ|เลือด|แดง
+4	🥓		bacon|breakfast|food|meat	เบคอน|อาหาร|เนื้อ
+4	🍔		hamburger|burger|eat|fast|food|hungry	แฮมเบอร์เกอร์|กิน|ด่วน|ฟาสต์ฟู้ด|หิว|อาหาร
+4	🍟		french fries|fast|food|french|fries	เฟรนช์ฟราย|มันฝรั่งทอด
+4	🍕		pizza|cheese|food|hungry|pepperoni|slice	พิซซ่า 1 ชิ้น|ชิ้น|ชีส|พิซซ่า|หิว|อาหาร|เปปเปอโรนี
+4	🌭		hot dog|dog|frankfurter|hot|hotdog|sausage	ฮอทด็อก|ไส้กรอก
+4	🥪		sandwich|bread	แซนด์วิช|ขนมปัง|อาหาร
+4	🌮		taco|mexican	ทาโก้|เม็กซิกัน|เม็กซิโก
+4	🌯		burrito|mexican|wrap	เบอร์ริโต|เม็กซิกัน|เม็กซิโก
+4	🫔		tamale|food|mexican|pamonha|wrapped	ทามาเล่|ปาโมญา|ห่อหุ้ม|อาหาร|เม็กซิโก
+4	🥙		stuffed flatbread|falafel|flatbread|food|gyro|kebab|stuffed	เคบับ|อาหาร
+4	🧆		falafel|chickpea|meatball	ฟาลาเฟล|ตะวันออกกลาง|ถั่วชิกพี|ปั้น|ลูกชิ้น|ลูกไก่|อาหาร
+4	🥚		egg|breakfast|food	ไข่|ศูนย์|อาหาร
+4	🍳		cooking|breakfast|easy|egg|fry|frying|over|pan|restaurant|side|sunny|up	ทำอาหาร|กระทะ|ไข่ดาว
+4	🥘		shallow pan of food|casserole|food|paella|pan|shallow	กระทะ|กะทะ|ทำอาหาร|อาหาร
+4	🍲		pot of food|food|pot|soup|stew	สตูว์|หม้ออาหาร
+4	🫕		fondue|cheese|chocolate|food|melted|pot|ski	ฟองดูว์|ชีส|ช็อกโกแลต|ละลาย|สวิส|หม้อ|อาหาร
+4	🥣		bowl with spoon|bowl|breakfast|cereal|congee|oatmeal|porridge|spoon	ชามพร้อมช้อน|ข้าวต้ม|ซีเรียล|ซุป|อาหารเช้า|โจ๊ก
+4	🥗		green salad|food|green|salad	สลัด|คลีน|ผัก|อาหาร|ไดเอ็ท
+4	🍿		popcorn|corn|movie|pop	ป๊อปคอร์น|ข้าวโพดคั่ว
+4	🧈		butter|dairy	เนย|นม|วัว|อาหาร
+4	🧂		salt|condiment|flavor|mad|salty|shaker|taste|upset	เกลือ|กระปุก|ขวด|พริกไทย|รสชาติ|เครื่องปรุง|เค็ม
+4	🥫		canned food|can|canned|food	อาหารกระป๋อง|กระป๋อง
+4	🍱		bento box|bento|box|food	กล่องเบนโตะ|กล่องข้าว|สำรับ|อาหาร|เบนโตะ
+4	🍘		rice cracker|cracker|food|rice	ข้าวอบกรอบ|แครกเกอร์
+4	🍙		rice ball|Japanese|ball|food|rice	ข้าวปั้น|ก้อนข้าวปั้น
+4	🍚		cooked rice|cooked|food|rice	ข้าวสวย|ข้าว|ชามข้าว
+4	🍛		curry rice|curry|food|rice	ข้าวแกงกะหรี่|ข้าวราดแกง|แกงกะหรี่
+4	🍜		steaming bowl|bowl|chopsticks|food|noodle|pho|ramen|soup|steaming	ราเมน|ก๋วยเตี๋ยว|ชามก๋วยเตี๋ยว|บะหมี่
+4	🍝		spaghetti|food|meatballs|pasta|restaurant	สปาเก็ตตี้|พาสต้า
+4	🍠		roasted sweet potato|food|potato|roasted|sweet	มันเผา|มันเทศเผา
+4	🍢		oden|food|kebab|restaurant|seafood|skewer|stick	โอเด้ง|โอเด้งเสียบไม้
+4	🍣		sushi|food	ซูชิ|ซูชิ
+4	🍤		fried shrimp|fried|prawn|shrimp|tempura	กุ้งทอด|กุ้ง|อาหาร
+4	🍥		fish cake with swirl|cake|fish|food|pastry|restaurant|swirl	ลูกชิ้นปลา|ปลา|ลูกชิ้น
+4	🥮		moon cake|autumn|cake|festival|moon|yuèbǐng	ขนมไหว้พระจันทร์|ขนม|ฤดูใบไม้ร่วง|เทศกาล|ไหว้พระจันทร์
+4	🍡		dango|Japanese|dessert|skewer|stick|sweet	ดังโงะ|ดังโงะเสียบไม้|โมจิ
+4	🥟		dumpling|empanada|gyōza|jiaozi|pierogi|potsticker	เกี๊ยว|ขนมจีบ|เกี๊ยวซ่า
+4	🥠		fortune cookie|cookie|fortune|prophecy	คุกกี้เสี่ยงทาย|ขนม|คำพยากรณ์|คุกกี้|ดวง เสี่ยงทาย
+4	🥡		takeout box|box|chopsticks|delivery|food|oyster|pail|takeout	อาหารกล่องซื้อกลับบ้าน|กล่อง|ตะเกียบ|สั่งกลับบ้าน|อาหาร|เดลิเวอรี่
+4	🍦		soft ice cream|cream|dessert|food|ice|icecream|restaurant|serve|soft|sweet	ซอฟต์ครีม|ไอศกรีม
+4	🍧		shaved ice|dessert|ice|restaurant|shaved|sweet	น้ำแข็งไส|ของหวาน|น้ำหวาน|น้ำแข็ง
+4	🍨		ice cream|cream|dessert|food|ice|restaurant|sweet	ไอศกรีม|ของหวาน|ครีม|น้ำแข็ง
+4	🍩		doughnut|breakfast|dessert|donut|food|sweet	โดนัท|ขนม|ของหวาน
+4	🍪		cookie|chip|chocolate|dessert|sweet	คุกกี้|ขนม|ของหวาน
+4	🎂		birthday cake|bday|birthday|cake|celebration|dessert|happy|pastry|sweet	เค้กวันเกิด|ขนม|ของหวาน|ฉลอง|วันเกิด|สุขสันต์วันเกิด|เค้ก|เบิร์ดเดย์|แฮปปี้เบิร์ดเดย์
+4	🍰		shortcake|cake|dessert|pastry|slice|sweet	เค้ก|ชิ้นเค้ก
+4	🧁		cupcake|bakery|dessert|sprinkles|sugar|sweet|treat	คัพเค้ก|ขนมหวาน|ของหวาน|น้ำตาล|รสหวาน|เบเกอรี่
+4	🥧		pie|apple|filling|fruit|meat|pastry|pumpkin|slice	พาย|ขนมอบ|พายฟักทอง|พายแอปเปิ้ล
+4	🍫		chocolate bar|bar|candy|chocolate|dessert|halloween|sweet|tooth	ช็อกโกแลต|ช็อกโกแลตแท่ง
+4	🍬		candy|cavities|dessert|halloween|restaurant|sweet|tooth|wrapper	ลูกอม|ขนม|ของหวาน
+4	🍭		lollipop|candy|dessert|food|restaurant|sweet	อมยิ้ม|ขนม|ของหวาน|ลูกอม
+4	🍮		custard|dessert|pudding|sweet	คัสตาร์ด|พุดดิ้ง
+4	🍯		honey pot|barrel|bear|food|honey|honeypot|jar|pot|sweet	โถน้ำผึ้ง|น้ำผึ้ง|หวาน
+4	🍼		baby bottle|babies|baby|birth|born|bottle|drink|infant|milk|newborn	ขวดนม|นม
+4	🥛		glass of milk|drink|glass|milk	แก้วนม|นม|เครื่องดื่ม|แก้ว
+4	☕		hot beverage|beverage|cafe|caffeine|chai|coffee|drink|hot|morning|steaming|tea	เครื่องดื่มร้อน|กาแฟ|ชา|ร้อน|เครื่องดื่ม
+4	🫖		teapot|brew|drink|food|pot|tea	กาน้ำชา|กา|ชง|ชา|ดื่ม|น้ำชา|เครื่องดื่ม
+4	🍵		teacup without handle|beverage|cup|drink|handle|oolong|tea|teacup	ถ้วยชา|ชา|ชาเขียว
+4	🍶		sake|bar|beverage|bottle|cup|drink|restaurant	สาเก|ขวดสาเก|เหล้าสาเก
+4	🍾		bottle with popping cork|bar|bottle|cork|drink|popping	แชมเปญ|ขวด|จุกไม้ก๊อก|บาร์|เครื่องดื่ม
+4	🍷		wine glass|alcohol|bar|beverage|booze|club|drink|drinking|drinks|glass|restaurant|wine	ไวน์|แก้วไวน์|ไวน์แดง
+4	🍸		cocktail glass|alcohol|bar|booze|club|cocktail|drink|drinking|drinks|glass|mad|martini|men	ค็อกเทล|แก้วค็อกเทล
+4	🍹		tropical drink|alcohol|bar|booze|club|cocktail|drink|drinking|drinks|drunk|mai|party|tai|tropical|tropics	เครื่องดื่มผสมน้ำผลไม้|บาร์|ผลไม้|เครื่องดื่ม
+4	🍺		beer mug|alcohol|ale|bar|beer|booze|drink|drinking|drinks|mug|octoberfest|oktoberfest|pint|stein|summer	เบียร์|ฉลอง|ดื่ม|เหยือกเบียร์
+4	🍻		clinking beer mugs|alcohol|bar|beer|booze|bottoms|cheers|clink|clinking|drinking|drinks|mugs	เหยือกเบียร์ชนกัน|ฉลอง|ชน|ดื่ม|เครื่องดื่ม|เบียร์|เหยือก|แก้ว
+4	🥂		clinking glasses|celebrate|clink|clinking|drink|glass|glasses	ชนแก้ว|ฉลอง|ชน|เย้|แก้ว
+4	🥃		tumbler glass|glass|liquor|scotch|shot|tumbler|whiskey|whisky	แก้วเหล้า|ดื่ม|เพียว|เหล้า|แก้ว
+4	🫗		pouring liquid|accident|drink|empty|glass|liquid|oops|pour|pouring|spill|water	เทน้ำ|ดื่ม|น้ำหก|ว่างเปล่า|แก้วน้ำ
+4	🥤		cup with straw|cup|drink|juice|malt|soda|soft|straw|water	แก้วพร้อมหลอด|ดื่ม|น้ำ|น้ำผลไม้|น้ำอัดลม|หลอด|แก้ว
+4	🧋		bubble tea|boba|bubble|food|milk|pearl|tea	ชาไข่มุก|ชา|ชานม|นม|เครื่องดื่ม|ไข่มุก|ไต้หวัน
+4	🧃		beverage box|beverage|box|juice|straw|sweet	เครื่องดื่มแบบกล่อง|กล่อง|น้ำผลไม้|น้ำหวาน|หลอดดูด|เครื่องดื่ม
+4	🧉		mate|drink	ชามาเต|สมุนไพร|เครื่องดื่ม|แก้ว
+4	🧊		ice|cold|cube|iceberg	ก้อนน้ำแข็ง|ก้อน|น้ำแข็ง|ภูเขาน้ำแข็ง|หนาว|เย็น
+4	🥢		chopsticks|hashi|jeotgarak|kuaizi	ตะเกียบ|ตะเกียบ
+4	🍽️		fork and knife with plate|cooking|dinner|eat|fork|knife|plate	จานพร้อมส้อมและมีด|จาน|ทำอาหาร|มีด|ส้อม
+4	🍴		fork and knife|breakfast|breaky|cooking|cutlery|delicious|dinner|eat|feed|food|fork|hungry|knife|lunch|restaurant|yum|yummy	ส้อมและมีด|กินข้าว|ข้าวเช้า|ข้าวเที่ยง|ข้าวเย็น|ช้อนส้อม|มีด|มื้ออาหาร|ร้านอาหาร|ส้อม|อาหาร
+4	🥄		spoon|eat|tableware	ช้อน|ภาชนะ
+4	🔪		kitchen knife|chef|cooking|hocho|kitchen|knife|tool|weapon	มีดทำครัว|มีด|มืดทำครัว
+4	🫙		jar|condiment|container|empty|nothing|sauce|store	ขวดโหล|ขวดเปล่า|ซอส|ภาชนะ|ว่างเปล่า|เก็บ|เครื่องปรุงรส
+4	🏺		amphora|Aquarius|cooking|drink|jug|tool|weapon|zodiac	โถโบราณ|จักรราศี|ราศีกุมภ์|โถ
+5	🌍		globe showing Europe-Africa|Africa|Europe|Europe-Africa|earth|globe|showing|world	ลูกโลกแสดงทวีปยุโรปและแอฟริกา|ยุโรป|ลูกโลก|แอฟริกา
+5	🌎		globe showing Americas|Americas|earth|globe|showing|world	ลูกโลกแสดงทวีปอเมริกา|ลูกโลก|อเมริกา
+5	🌏		globe showing Asia-Australia|Asia|Asia-Australia|Australia|earth|globe|showing|world	ลูกโลกแสดงทวีปเอเชียและออสเตรเลีย|ลูกโลก|ออสเตรเลีย|เอเชีย
+5	🌐		globe with meridians|earth|globe|internet|meridians|web|world|worldwide	ลูกโลกแสดงเส้นเมริเดียน|ลูกโลก|เส้นเมริเดียน
+5	🗺️		world map|map|world	แผนที่โลก|แผนที่|โลก
+5	🗾		map of Japan|Japan|map	แผนที่ญี่ปุ่น|ญี่ปุ่น
+5	🧭		compass|direction|magnetic|navigation|orienteering	เข็มทิศ|การนำทาง|การผจญภัย|ขั้วแม่เหล็ก|ทิศทาง|โอเรนเทียริ่ง
+5	🏔️		snow-capped mountain|cold|mountain|snow|snow-capped	ภูเขามีหิมะ|ภูเขา|หนาว|หิมะ
+5	⛰️		mountain|mountain	ภูเขา|ภูเขา
+5	🛘		landslide|avalanche|danger|disaster|earthquake|mountain|mudslide|rocks	ดินถล่ม|ภัยพิบัติ|ภูเขา|หิน|หิมะถล่ม|อันตราย|แผ่นดินไหว|โคลนถล่ม
+5	🌋		volcano|eruption|mountain|nature	ภูเขาไฟ|ภูเขาไฟระเบิด
+5	🗻		mount fuji|fuji|mount|mountain|nature	ภูเขาไฟฟูจิ|ภูเขา
+5	🏕️		camping|camping	ตั้งแคมป์|เต็นท์|แคมป์
+5	🏖️		beach with umbrella|beach|umbrella	ร่มชายหาด|ชายหาด|ร่ม
+5	🏜️		desert|desert	ทะเลทราย|ทะเลทราย
+5	🏝️		desert island|desert|island	เกาะ|ทะเล|เกาะร้าง
+5	🏞️		national park|national|park	อุทยาน|ต้นไม้|อุทยานแห่งชาติ
+5	🏟️		stadium|stadium	สนามกีฬา|อัฒจันทร์
+5	🏛️		classical building|building|classical	อาคารสไตล์คลาสสิก|คลาสสิก|อาคาร
+5	🏗️		building construction|building|construction|crane	ก่อสร้างอาคาร|ก่อสร้าง|อาคาร
+5	🧱		brick|bricks|clay|mortar|wall	ก้อนอิฐ|กำแพง|ดิน|ปูน
+5	🪨		rock|boulder|heavy|solid|stone|tough	หิน|ก้อนหิน|ของแข็ง|หนัก|หินก้อนใหญ่
+5	🪵		wood|log|lumber|timber	ไม้|ซุง|ท่อนซุง|ท่อนไม้|ไม้ซุง
+5	🛖		hut|home|house|roundhouse|shelter|yurt	กระท่อม|กระโจม|ที่พัก|ที่อยู่|บ้าน|บ้านทรงกลม
+5	🏘️		houses|house	บ้านหลายหลัง|บ้าน
+5	🏚️		derelict house|derelict|home|house	บ้านร้าง|บ้าน|รกร้าง
+5	🏠		house|building|country|heart|home|ranch|settle|simple|suburban|suburbia|where	บ้านเดี่ยว|ตึก|บ้าน
+5	🏡		house with garden|building|country|garden|heart|home|house|ranch|settle|simple|suburban|suburbia|where	บ้านพร้อมสวน|บ้าน
+5	🏢		office building|building|city|cubical|job|office	ตึกสำนักงาน|ตึก|สำนักงาน
+5	🏣		Japanese post office|Japanese|building|office|post	ไปรษณีย์ญี่ปุ่น|ญี่ปุ่น|ตึก|ออฟฟิศ|ไปรษณีย์
+5	🏤		post office|European|building|office|post	ไปรษณีย์ยุโรป|ตึก|ยุโรป|ออฟฟิศ|ไปรษณีย์
+5	🏥		hospital|building|doctor|medicine	โรงพยาบาล|ตึก
+5	🏦		bank|building	ธนาคาร|ตึก
+5	🏨		hotel|building	โรงแรม|ตึก
+5	🏩		love hotel|building|hotel|love	ม่านรูด|โรงแรม
+5	🏪		convenience store|24|building|convenience|hours|store	ร้านสะดวกซื้อ|ของใช้|ร้านค้า|สินค้า
+5	🏫		school|building	โรงเรียน|ตึกเรียน
+5	🏬		department store|building|department|store	ห้างสรรพสินค้า|ร้านค้า|สินค้า|ห้าง
+5	🏭		factory|building	โรงงาน|สิ่งปลูกสร้าง
+5	🏯		Japanese castle|Japanese|building|castle	ปราสาทญี่ปุ่น|ญี่ปุ่น|ปราสาท
+5	🏰		castle|European|building	ปราสาทยุโรป|ปราสาท
+5	💒		wedding|chapel|hitched|nuptials|romance	งานแต่งงาน|แต่งงาน|โบสถ์
+5	🗼		Tokyo tower|Tokyo|tower	โตเกียวทาวเวอร์|โตเกียว
+5	🗽		Statue of Liberty|Liberty|Statue|liberty|new|ny|nyc|statue|york	เทพีเสรีภาพ|รูปปั้น
+5	⛪		church|Christian|bless|chapel|cross|religion	โบสถ์|คริสต์|ศาสนสถาน|ศาสนา|ไม้กางเขน
+5	🕌		mosque|Muslim|islam|masjid|religion	มัสยิด|มุสลิม|ศาสนา|อิสลาม
+5	🛕		hindu temple|hindu|temple	วัดฮินดู|วัด|ศาสนสถาน|ศาสนาฮินดู|ฮินดู|โบสถ์ฮินดู
+5	🕍		synagogue|Jew|Jewish|judaism|religion|temple	โบสถ์ยิว|ยิว|ยูดาย|ศาสนา|โบสถ์
+5	⛩️		shinto shrine|religion|shinto|shrine	ศาลเจ้าชินโต|ชินโต|ลัทธิ|ศาลเจ้า
+5	🕋		kaaba|Muslim|hajj|islam|religion|umrah	วิหารกะอ์บะฮ์|มุสลิม|ศาสนา|อิสลาม
+5	⛲		fountain|fountain	น้ำพุ|น้ำพุ
+5	⛺		tent|camping	เต็นท์|ตั้งแคมป์
+5	🌁		foggy|fog	หมอกลง|สะพาน|หมอก
+5	🌃		night with stars|night|star|stars	ดาว|กลางคืน|ดาวยามค่ำคืน|ตึก|อาคาร
+5	🏙️		cityscape|city	หมู่ตึกสูง|ตึกสูง|เมือง
+5	🌄		sunrise over mountains|morning|mountains|over|sun|sunrise	ดวงอาทิตย์โผล่พ้นเขา|ดวงอาทิตย์ตอนเช้า
+5	🌅		sunrise|morning|nature|sun	ดวงอาทิตย์ขึ้น|ดวงอาทิตย์|ดวงอาทิตย์ตอนเช้า
+5	🌆		cityscape at dusk|at|building|city|cityscape|dusk|evening|landscape|sun|sunset	เมืองยามโพล้เพล้|ตอนเย็น|โพล้เพล้
+5	🌇		sunset|building|dusk|sun	ดวงอาทิตย์ตก|ดวงอาทิตย์ตกเหนือตึก|ตึก|โพล้เพล้
+5	🌉		bridge at night|at|bridge|night	สะพานกลางคืน|กลางคืน|สะพาน
+5	♨️		hot springs|hot|hotsprings|springs|steaming	น้ำพุร้อน|น้ำพุ|ไอน้ำ
+5	🎠		carousel horse|carousel|entertainment|horse	ม้าหมุน|สวนสนุก
+5	🛝		playground slide|amusement|park|play|playground|playing|slide|sliding|theme	กระดานลื่นของเล่น|กระดานลื่น|ของเล่น|สนามเด็กเล่น|สวนสนุก|สไลด์|สไลด์เดอร์|สไลเดอร์|เล่น|ไถล|ไหล
+5	🎡		ferris wheel|amusement|ferris|park|theme|wheel	ชิงช้าสวรรค์|สวนสนุก
+5	🎢		roller coaster|amusement|coaster|park|roller|theme	รถไฟเหาะ|สวนสนุก|โรลเลอร์โคสเตอร์
+5	💈		barber pole|barber|cut|fresh|haircut|pole|shave	ร้านตัดผม|บาร์เบอร์
+5	🎪		circus tent|circus|tent	ละครสัตว์|เต๊นท์ละครสัตว์
+5	🚂		locomotive|caboose|engine|railway|steam|train|trains|travel	หัวรถจักรไอน้ำ|ยานพาหนะ|รถไฟ|เครื่องจักร|ไอน้ำ
+5	🚃		railway car|car|electric|railway|train|tram|travel|trolleybus	ตู้รถไฟ|รถราง|รถไฟฟ้า
+5	🚄		high-speed train|high-speed|railway|shinkansen|speed|train	ชินคันเซ็น|รถไฟความเร็วสูง
+5	🚅		bullet train|bullet|high-speed|nose|railway|shinkansen|speed|train|travel	รถไฟความเร็วสูง|ชินคันเซน|ยานพาหนะ|รถไฟ|หัวกระสุน|เร็ว
+5	🚆		train|arrived|choo|railway	รถไฟ|ยานพาหนะ
+5	🚇		metro|subway|travel	รถไฟใต้ดิน|ยานพาหนะ|รถไฟ
+5	🚈		light rail|arrived|light|monorail|rail|railway	รถไฟรางเบา|ยานพาหนะ|รถไฟ
+5	🚉		station|railway|train	สถานีรถไฟ|ยานพาหนะ|รถไฟ
+5	🚊		tram|trolleybus	รถรางบนราง|ยานพาหนะ|รถไฟ|ราง
+5	🚝		monorail|vehicle	รถไฟรางเดี่ยว|ยานพาหนะ|รถไฟ|ราง|เดี่ยว|โมโนเรล
+5	🚞		mountain railway|car|mountain|railway|trip	รางรถไฟภูเขา|ภูเขา|ยานพาหนะ|รถไฟ|ราง
+5	🚋		tram car|bus|car|tram|trolley|trolleybus	ตู้รถราง|ยานพาหนะ|รถ|รถราง
+5	🚌		bus|school|vehicle	รถบัส|ยานพาหนะ
+5	🚍		oncoming bus|bus|cars|oncoming	รถบัสกำลังมา|กำลังมา|ยานพาหนะ|รถบัส
+5	🚎		trolleybus|bus|tram|trolley	รถราง|ยานพาหนะ
+5	🚐		minibus|bus|drive|van|vehicle	มินิบัส|ยานพาหนะ|รถบัส
+5	🚑		ambulance|emergency|vehicle	รถพยาบาล|ยานพาหนะ
+5	🚒		fire engine|engine|fire|truck	รถดับเพลิง|ยานพาหนะ|รถ|สายดับเพลิง|ไฟ
+5	🚓		police car|5–0|car|cops|patrol|police	รถตำรวจ|ตรวจการณ์|ตำรวจ|ยานพาหนะ|รถยนต์
+5	🚔		oncoming police car|car|oncoming|police	รถตำรวจกำลังมา|กำลังมา|ตำรวจ|ยานพาหนะ|รถยนต์
+5	🚕		taxi|cab|cabbie|car|drive|vehicle|yellow	แท็กซี่|เครื่องยนต์
+5	🚖		oncoming taxi|cab|cabbie|cars|drove|hail|oncoming|taxi|yellow	แท็กซี่กำลังมา|กำลังมา|ยานพาหนะ|แท็กซี่
+5	🚗		automobile|car|driving|vehicle	รถ|ยานพาหนะ|รถยนต์
+5	🚘		oncoming automobile|automobile|car|cars|drove|oncoming|vehicle	รถกำลังมา|รถ
+5	🚙		sport utility vehicle|car|drive|recreational|sport|sportutility|utility|vehicle	รถบ้าน|รถ|รถพักผ่อน
+5	🛻		pickup truck|automobile|car|flatbed|pick-up|pickup|transportation|truck	รถกระบะ|กระบะ|การขนส่ง|ปิ๊กอัพ|รถบรรทุก|รถปิคอัพ|รถปิ๊กอัพ|รถพ่วง|รถยนต์
+5	🚚		delivery truck|car|delivery|drive|truck|vehicle	รถขนส่ง|ขับ|จัดส่ง|บรรทุก|ยานพาหนะ|รถ|สิบล้อ
+5	🚛		articulated lorry|articulated|car|drive|lorry|move|semi|truck|vehicle	รถบรรทุก|ขนส่ง|ยานพาหนะ|สิบล้อ
+5	🚜		tractor|vehicle	แทร็กเตอร์|ยานพาหนะ
+5	🏎️		racing car|car|racing|zoom	รถแข่ง|รถ|แข่ง
+5	🏍️		motorcycle|racing	มอเตอร์ไซค์|แข่ง
+5	🛵		motor scooter|motor|scooter	รถสกู๊ตเตอร์|รถ|สกู๊ตเตอร์
+5	🦽		manual wheelchair|accessibility|manual|wheelchair	วีลแชร์ธรรมดา|การช่วยเหลือการเข้าถึง|การเข้าถึง|รถเข็นแบบมือหมุน|วีลแชร์
+5	🦼		motorized wheelchair|accessibility|motorized|wheelchair	วีลแชร์ไฟฟ้า|การช่วยเหลือการเข้าถึง|การเข้าถึง|รถเข็นไฟฟ้า|วีลแชร์
+5	🛺		auto rickshaw|auto|rickshaw|tuk	รถสามล้อ|รถตุ๊กตุ๊ก|สามล้อ
+5	🚲		bicycle|bike|class|cycle|cycling|cyclist|gang|ride|spin|spinning	จักรยาน|ยานพาหนะ
+5	🛴		kick scooter|kick|scooter	สกู๊ตเตอร์|สกู๊ตเตอร์
+5	🛹		skateboard|board|skate|skater|wheels	สเก็ตบอร์ด|กีฬา|นักเล่นสเก็ต|ล้อ
+5	🛼		roller skate|blades|roller|skate|skates|sport	รองเท้าสเก็ต|กีฬา|สเก็ต|โรลเลอร์|โรลเลอร์สเก็ต|โรลเลอร์เบลด
+5	🚏		bus stop|bus|busstop|stop	ป้ายรถบัส|ป้ายรถ|ยานพาหนะ|รถบัส
+5	🛣️		motorway|highway|road	ทางด่วน|ถนน
+5	🛤️		railway track|railway|track|train	รางรถไฟ|รถไฟ
+5	🛢️		oil drum|drum|oil	ถังน้ำมัน|ถัง|น้ำมัน
+5	⛽		fuel pump|diesel|fuel|fuelpump|gas|gasoline|pump|station	ปั๊มน้ำมัน|น้ำมัน
+5	🛞		wheel|car|circle|tire|turn|vehicle	ล้อรถ|ยาง|ยางรถยนต์|รถ|รถยนต์|วงกลม|หมุน
+5	🚨		police car light|alarm|alert|beacon|car|emergency|light|police|revolving|siren	สัญญาณไฟตำรวจ|ฉุกเฉิน|ตำรวจ|ยานพาหนะ|รถยนต์|ไฟสัญญาณ
+5	🚥		horizontal traffic light|horizontal|intersection|light|signal|stop|stoplight|traffic	ไฟจราจรแนวนอน|จราจร|ทางแยก|สัญญาณ|หยุด|แนวนอน|ไฟ
+5	🚦		vertical traffic light|drove|intersection|light|signal|stop|stoplight|traffic|vertical	ไฟจราจรแนวตั้ง|จราจร|ทางแยก|สัญญาณ|หยุด|แนวตั้ง|ไฟ
+5	🛑		stop sign|octagonal|sign|stop	เครื่องหมายหยุด|หยุด|เครื่องหมาย|แปดเหลี่ยม
+5	🚧		construction|barrier	ป้ายไซต์ก่อสร้าง|กำลังก่อสร้าง
+5	🛙		lighthouse|beacon|enlightenment|guidance|hope|light|maritime|navigation|sea|signal	ประภาคาร|การเดินเรือ|ความหวัง|ทะเล|นำทาง|สัญญาณ|แสงสว่าง|ไฟ
+5	⚓		anchor|ship|tool	สมอเรือ|สมอ|เครื่องมือ|เรือ
+5	🛟		ring buoy|buoy|float|life|lifesaver|preserver|rescue|ring|safety|save|saver|swim	ห่วงชูชีพ|กู้ภัย|ความปลอดภัย|ชีวิต|ชูชีพ|ช่วยชีวิต|ลอย|ว่ายน้ำ|ห่วงยาง|เครื่องช่วยชีวิต
+5	⛵		sailboat|boat|resort|sailing|sea|yacht	เรือใบ|ทะเล|เรือ
+5	🛶		canoe|boat	แคนู|พาย|เรือ
+5	🚤		speedboat|billionaire|boat|lake|luxury|millionaire|summer|travel	เรือด่วน|ยานพาหนะ|เรือ
+5	🛳️		passenger ship|passenger|ship	เรือโดยสาร|เรือ
+5	⛴️		ferry|boat|passenger	เรือเฟอร์รี|เรือ
+5	🛥️		motor boat|boat|motor|motorboat	เรือยนต์|ยานพาหนะ|เรือ
+5	🚢		ship|boat|passenger|travel	เรือ|ยานพาหนะ
+5	✈️		airplane|aeroplane|fly|flying|jet|plane|travel	เครื่องบิน|ยานพาหนะ
+5	🛩️		small airplane|aeroplane|airplane|plane|small	เครื่องบินเล็ก|ยานพาหนะ|เครื่องบิน
+5	🛫		airplane departure|aeroplane|airplane|check-in|departure|departures|plane	เครื่องบินขึ้น|ขาออก|ยานพาหนะ|เครื่องบิน
+5	🛬		airplane arrival|aeroplane|airplane|arrival|arrivals|arriving|landing|plane	เครื่องบินลง|ขาเข้า|ยานพาหนะ|เครื่องบิน
+5	🪂		parachute|hang-glide|parasail|skydive	ร่มชูชีพ|กระโดดร่ม|ดิ่งเวหา|พาราเซล|แฮงไกลเดอร์|โดดร่ม
+5	💺		seat|chair	ที่นั่ง|เก้าอี้
+5	🚁		helicopter|copter|roflcopter|travel|vehicle	เฮลิคอปเตอร์|การเดินทาง|คอปเตอร์|ยานพาหนะ|ฮอ
+5	🚟		suspension railway|railway|suspension	รถไฟสะพานแขวน|ยานพาหนะ|รถไฟ|สะพานแขวน
+5	🚠		mountain cableway|cable|cableway|gondola|lift|mountain|ski	เคเบิลคาร์|ภูเขา|ยานพาหนะ
+5	🚡		aerial tramway|aerial|cable|car|gondola|ropeway|tramway	รถกระเช้าลอยฟ้า|ยานพาหนะ|รถกระเช้า|ลอยฟ้า|สายเคเบิล
+5	🛰️		satellite|space	ดาวเทียม|อวกาศ|เทคโนโลยี
+5	🚀		rocket|launch|rockets|space|travel	จรวด|ยานพาหนะ|อวกาศ
+5	🛸		flying saucer|UFO|aliens|extra|flying|saucer|terrestrial	จานบิน|มนุษย์ต่างดาว|ยานอวกาศ|ยูเอฟโอ|เอเลี่ยน
+5	🛎️		bellhop bell|bell|bellhop|hotel	กระดิ่งโรงแรม|กระดิ่ง|พนักงาน|โรงแรม
+5	🧳		luggage|bag|packing|roller|suitcase|travel	กระเป๋าเดินทาง|กระเป๋า|ท่องเที่ยว|บรรจุ|ล้อลาก|สัมภาระ|เก็บเสื้อผ้า|เดินทาง
+5	⌛		hourglass done|done|hourglass|sand|time|timer	นาฬิกาทราย|ทราย
+5	⏳		hourglass not done|done|flowing|hourglass|hours|not|sand|timer|waiting|yolo	นาฬิกาทรายจับเวลา|นาฬิกาทราย
+5	⌚		watch|clock|time	นาฬิกาข้อมือ|นาฬิกา
+5	⏰		alarm clock|alarm|clock|hours|hrs|late|time|waiting	นาฬิกาปลุก|ปลุก
+5	⏱️		stopwatch|clock|time	นาฬิกาจับเวลา|นาฬิกา
+5	⏲️		timer clock|clock|timer	นาฬิกานับถอยหลัง|จับเวลา|นับถอยหลัง|นาฬิกา
+5	🕰️		mantelpiece clock|clock|mantelpiece|time	นาฬิกาบนหิ้ง|นาฬิกา|เวลา
+5	🕛		twelve o’clock|12|12:00|clock|o’clock|time|twelve	สิบสองนาฬิกา|นาฬิกา|สิบสอง|เที่ยง|เวลา
+5	🕧		twelve-thirty|12|12:30|30|clock|thirty|time|twelve	สิบสองนาฬิกาครึ่ง|นาฬิกา
+5	🕐		one o’clock|1|1:00|clock|one|o’clock|time	หนึ่งนาฬิกา|ตีหนึ่ง|นาฬิกา|บ่ายโมง|เวลา
+5	🕜		one-thirty|1|1:30|30|clock|one|thirty|time	หนึ่งนาฬิกาครึ่ง|นาฬิกา|บ่ายโมงครึ่ง|สามสิบ|หนึ่ง|เวลา|โมงครึ่ง
+5	🕑		two o’clock|2|2:00|clock|o’clock|time|two	สองนาฬิกา|ตีสอง|นาฬิกา|บ่ายสอง|สอง
+5	🕝		two-thirty|2|2:30|30|clock|thirty|time|two	สองนาฬิกาครึ่ง|นาฬิกา|บ่ายสองโมงครึ่ง|สอง|สองโมงครึ่ง|สามสิบ|เวลา
+5	🕒		three o’clock|3|3:00|clock|o’clock|three|time	สามนาฬิกา|ตีสาม|นาฬิกา|บ่ายสาม|เวลา
+5	🕞		three-thirty|3|30|3:30|clock|thirty|three|time	สามนาฬิกาครึ่ง|นาฬิกา|บ่ายสามโมงครึ่ง|สามนาฬิกาสามสิบนาที|สามสิบ|เวลา
+5	🕓		four o’clock|4|4:00|clock|four|o’clock|time	สี่นาฬิกา|ตีสี่|นาฬิกา|บ่ายสี่โมง|สี่|เวลา
+5	🕟		four-thirty|30|4|4:30|clock|four|thirty|time	สี่นาฬิกาครึ่ง|4:30|ตีสี่ครึ่ง|นาฬิกา|สามสิบ|สี่|สี่โมงครึ่ง|เวลา
+5	🕔		five o’clock|5|5:00|clock|five|o’clock|time	ห้านาฬิกา|5:00|ตีห้า|นาฬิกา|ห้า|ห้าโมงเย็น|เวลา
+5	🕠		five-thirty|30|5|5:30|clock|five|thirty|time	ห้านาฬิกาครึ่ง|5:30|ตีห้าครึ่ง|นาฬิกา|ห้าโมงครึ่ง|เวลา
+5	🕕		six o’clock|6|6:00|clock|o’clock|six|time	หกนาฬิกา|6:00|นาฬิกา|หกโมง|เวลา
+5	🕡		six-thirty|30|6|6:30|clock|six|thirty	หกนาฬิกาครึ่ง|6:30|นาฬิกา|หกโมงครึ่ง|เวลา
+5	🕖		seven o’clock|0|7|7:00|clock|o’clock|seven	เจ็ดนาฬิกา|7:00|นาฬิกา|หนึ่งทุ่ม|เจ็ดโมง|เวลา
+5	🕢		seven-thirty|30|7|7:30|clock|seven|thirty	เจ็ดนาฬิกาครึ่ง|7:30|ทุ่มครึ่ง|นาฬิกา|เจ็ดโมงครึ่ง|เวลา
+5	🕗		eight o’clock|8|8:00|clock|eight|o’clock|time	แปดนาฬิกา|8:00|นาฬิกา|สองทุ่ม|เวลา|แปดโมง
+5	🕣		eight-thirty|30|8|8:30|clock|eight|thirty|time	แปดนาฬิกาครึ่ง|8:30|นาฬิกา|สองทุ่มครึ่ง|เวลา|แปดโมงครึ่ง
+5	🕘		nine o’clock|9|9:00|clock|nine|o’clock|time	เก้านาฬิกา|9|9:00|นาฬิกา|สามทุ่ม|เก้าโมง|เวลา
+5	🕤		nine-thirty|30|9|9:30|clock|nine|thirty|time	เก้านาฬิกาครึ่ง|9:30|นาฬิกา|สามทุ่มครึ่ง|เก้าโมงครึ่ง|เวลา
+5	🕙		ten o’clock|0|10|10:00|clock|o’clock|ten	สิบนาฬิกา|นาฬิกา
+5	🕥		ten-thirty|10|10:30|30|clock|ten|thirty|time	สิบนาฬิกาครึ่ง|10:30|นาฬิกา|สิบโมงครึ่ง|สี่ทุ่มครึ่ง|เวลา
+5	🕚		eleven o’clock|11|11:00|clock|eleven|o’clock|time	สิบเอ็ดนาฬิกา|11:00|นาฬิกา|สิบเอ็ดโมง|ห้าทุ่ม|เวลา
+5	🕦		eleven-thirty|11|11:30|30|clock|eleven|thirty|time	สิบเอ็ดนาฬิกาครึ่ง|11:30|นาฬิกา|สิบเอ็ดโมงครึ่ง|ห้าทุ่มครึ่ง|เวลา
+5	🌑		new moon|dark|moon|new|space	จันทร์ดับ|จันทร์มืด|มืด
+5	🌒		waxing crescent moon|crescent|dreams|moon|space|waxing	พระจันทร์เสี้ยวข้างขึ้น|ข้างขึ้น
+5	🌓		first quarter moon|first|moon|quarter|space	พระจันทร์ครึ่งซีกขวา|ครึ่งซีก|ดวงดาว|พระจันทร์|อวกาศ
+5	🌔		waxing gibbous moon|gibbous|moon|space|waxing	ข้างขึ้น|พระจันทร์เกือบเต็มดวง
+5	🌕		full moon|full|moon|space	พระจันทร์เต็มดวง|พระจันทร์|เต็มดวง
+5	🌖		waning gibbous moon|gibbous|moon|space|waning	ข้างแรม|ดวงจันทร์|ดาว|อวกาศ
+5	🌗		last quarter moon|last|moon|quarter|space	พระจันทร์ครึ่งซีกซ้าย|ครึ่งซีก|ดวงดาว|พระจันทร์|อวกาศ
+5	🌘		waning crescent moon|crescent|moon|space|waning	พระจันทร์เสี้ยวข้างแรม|ข้างแรม|พระจันทร์|เสี้ยว
+5	🌙		crescent moon|crescent|moon|ramadan|space	พระจันทร์เสี้ยว|พระจันทร์|เสี้ยว
+5	🌚		new moon face|face|moon|new|space	หน้าพระจันทร์ดับ|ดวงจันทร์|พระจันทร์ดับ|หน้าดำ|อวกาศ
+5	🌛		first quarter moon face|face|first|moon|quarter|space	หน้าพระจันทร์เสี้ยวขวา|ซีก|พระจันทร์|หน้า|อวกาศ|เสี้ยว
+5	🌜		last quarter moon face|dreams|face|last|moon|quarter	หน้าพระจันทร์เสี้ยวซ้าย|หน้าพระจันทร์
+5	🌡️		thermometer|weather	เครื่องวัดอุณหภูมิ|อุณหภูมิ|เครื่องวัด
+5	☀️		sun|bright|rays|space|sunny|weather	พระอาทิตย์|สว่าง|อากาศ|แสงแดด
+5	🌝		full moon face|bright|face|full|moon	หน้าพระจันทร์เต็มดวง|พระจันทร์|สว่าง|หน้า|อวกาศ|เต็มดวง
+5	🌞		sun with face|beach|bright|day|face|heat|shine|sun|sunny|sunshine|weather	หน้าพระอาทิตย์|พระอาทิตย์|สว่าง|อากาศ|ใบหน้า
+5	🪐		ringed planet|planet|ringed|saturn|saturnine	ดาวเคราะห์ที่มีวงแหวน|ดาวเสาร์|แซตเทิร์นนายน์
+5	⭐		star|astronomy|medium|stars|white	ดาวสีขาวขนาดกลาง|ดวงดาว
+5	🌟		glowing star|glittery|glow|glowing|night|shining|sparkle|star|win	ดาวส่องแสง|ดาว|ประกาย|ระยิบระยับ|แสง
+5	🌠		shooting star|falling|night|shooting|space|star	ดาวตก|ดาว
+5	🌌		milky way|milky|space|way	ทางช้างเผือก|ดาราจักร|อวกาศ
+5	☁️		cloud|weather	เมฆ|สภาพอากาศ|เมฆดำ
+5	⛅		sun behind cloud|behind|cloud|cloudy|sun|weather	ดวงอาทิตย์หลังเมฆ|ดวงอาทิตย์
+5	⛈️		cloud with lightning and rain|cloud|lightning|rain|thunder|thunderstorm	ฝนฟ้าคะนอง|ฝน|ฟ้าร้อง|สภาพอากาศ|เมฆ
+5	🌤️		sun behind small cloud|behind|cloud|sun|weather	เมฆน้อยบดบังพระอาทิตย์|พระอาทิตย์|สภาพอากาศ|เมฆ
+5	🌥️		sun behind large cloud|behind|cloud|sun|weather	เมฆก้อนใหญ่บังพระอาทิตย์|พระอาทิตย์|สภาพอากาศ|เมฆ
+5	🌦️		sun behind rain cloud|behind|cloud|rain|sun|weather	เมฆฝนบดบังพระอาทิตย์|ฝน|พระอาทิตย์|สภาพอากาศ|เมฆ
+5	🌧️		cloud with rain|cloud|rain|weather	เมฆฝน|ฝน|สภาพอากาศ|เมฆ
+5	🌨️		cloud with snow|cloud|cold|snow|weather	เมฆและหิมะ|สภาพอากาศ|หิมะ|เมฆ
+5	🌩️		cloud with lightning|cloud|lightning|weather	เมฆและฟ้าแลบ|ฟ้าแลบ|สภาพอากาศ|เมฆ
+5	🌪️		tornado|cloud|weather|whirlwind	พายุทอร์นาโด|พายุหมุน|อากาศ|เมฆ
+5	🌫️		fog|cloud|weather	หมอก|สภาพอากาศ|เมฆ
+5	🌬️		wind face|blow|cloud|face|wind	พ่นลม|ลมพัด|สภาพอากาศ|เมฆ
+5	🌀		cyclone|dizzy|hurricane|twister|typhoon|weather	ไซโคลน|พายุหมุน|ไต้ฝุ่น
+5	🌈		rainbow|gay|genderqueer|glbt|glbtq|lesbian|lgbt|lgbtq|lgbtqia|nature|pride|queer|rain|trans|transgender|weather	รุ้ง|คนข้ามเพศ|ธรรมชาติ|ฝน|สภาพอากาศ|สายรุ้ง|สีสัน|เกย์ไพรด์|แอลจีบีที
+5	🌂		closed umbrella|closed|clothing|rain|umbrella	ร่มหุบ|ฝน|ร่ม|เสื้อผ้า
+5	☂️		umbrella|clothing|rain	ร่ม|ฝน|สภาพอากาศ
+5	☔		umbrella with rain drops|clothing|drop|drops|rain|umbrella|weather	ร่มและหยดน้ำฝน|ฝน|ร่ม|สภาพอากาศ
+5	⛱️		umbrella on ground|ground|rain|sun|umbrella	ร่มปักดิน|ฝน|พระอาทิตย์|ร่ม|สภาพอากาศ
+5	⚡		high voltage|danger|electric|electricity|high|lightning|nature|thunder|thunderbolt|voltage|zap	ไฟฟ้าแรงสูง|สัญลักษณ์ไฟฟ้าแรงสูง
+5	❄️		snowflake|cold|snow|weather	เกล็ดหิมะ|สภาพอากาศ|หนาว|หิมะ
+5	☃️		snowman|cold|man|snow	สโนว์แมนและหิมะ|คน|ตุ๊กตา|สภาพอากาศ|สโนว์แมน|หนาว|หิมะ|เย็น
+5	⛄		snowman without snow|cold|man|snow|snowman	สโนว์แมน|สภาพอากาศ|หนาว|หิมะ
+5	☄️		comet|space	ดาวหาง|อวกาศ
+5	🪋		meteor|apocalypse|falling|fireball|gravity|rock|space|star	อุกกาบาต|ดาว|วันสิ้นโลก|สะเก็ดดาว|อวกาศ
+5	🔥		fire|af|burn|flame|hot|lit|litaf|tool	ไฟ|เปลวไฟ
+5	💧		droplet|cold|comic|drop|nature|sad|sweat|tear|water|weather	หยดน้ำ|เหงื่อ
+5	🌊		water wave|nature|ocean|surf|surfer|surfing|water|wave	คลื่น|คลื่นทะเล
+6	🎃		jack-o-lantern|celebration|halloween|jack|lantern|pumpkin	ฟักทองฮาโลวีน|ฟักทอง|ฮาโลวีน
+6	🎄		Christmas tree|Christmas|celebration|tree	ต้นคริสต์มาส|คริสต์มาส
+6	🎆		fireworks|boom|celebration|entertainment|yolo	พลุ|เฉลิมฉลอง
+6	🎇		sparkler|boom|celebration|fireworks|sparkle	ดอกไม้ไฟ|พลุ
+6	🧨		firecracker|dynamite|explosive|fire|fireworks|light|pop|popping|spark	ประทัด|ดอกไม้ไฟ|ประกาย|ระเบิด|ไดนาไมต์|ไฟ
+6	✨		sparkles|*|magic|sparkle|star	ประกายวิบวับ|*|ดาว|ดาววิบวับ
+6	🎈		balloon|birthday|celebrate|celebration	ลูกโป่ง|เฉลิมฉลอง
+6	🎉		party popper|awesome|birthday|celebrate|celebration|excited|hooray|party|popper|tada|woohoo	ปาร์ตี้|เฉลิมฉลอง
+6	🎊		confetti ball|ball|celebrate|celebration|confetti|party|woohoo	ลูกบอลใส่เศษกระดาษงานปาร์ตี้|บอล|ปาร์ตี้|พุ|ลูกปา|เฉลิมฉลอง
+6	🎋		tanabata tree|Japanese|banner|celebration|tanabata|tree	ต้นไม้ประดับคำอวยพร|คำอวยพร|ญี่ปุ่น|ต้นไม้|เฉลิมฉลอง
+6	🎍		pine decoration|Japanese|bamboo|celebration|decoration|pine|plant	ต้นสนประดับ|ญี่ปุ่น|ต้นไผ่|ปีใหม่
+6	🎎		Japanese dolls|Japanese|celebration|doll|dolls|festival	ตุ๊กตาญี่ปุ่น|ญี่ปุ่น|ตุ๊กตา|เฉลิมฉลอง|เทศกาล
+6	🎏		carp streamer|carp|celebration|streamer	ธงปลาคาร์พ|ธง|ปลาคาร์พ|เฉลิมฉลอง
+6	🎐		wind chime|bell|celebration|chime|wind	โมบายล์กระดิ่ง|โมบายล์
+6	🎑		moon viewing ceremony|celebration|ceremony|moon|viewing	ไหว้พระจันทร์|พระจันทร์|เฉลิมฉลอง
+6	🧧		red envelope|envelope|gift|good|hóngbāo|lai|luck|money|red|see	อั่งเปา|ของขวัญ|ซองแดง|ตรุษจีน|เงิน|แต๊ะเอีย|โชคลาภ
+6	🎀		ribbon|celebration	ริบบิ้น|การเฉลิมฉลอง|โบ|โบว์
+6	🎁		wrapped gift|birthday|bow|box|celebration|christmas|gift|present|surprise|wrapped	ของขวัญ|กล่อง|คริสต์มาส|ฉลอง|วันเกิด|เซอร์ไพรส์
+6	🎗️		reminder ribbon|celebration|reminder|ribbon	ริบบิ้นรำลึก|รณรงค์|รำลึก|ริบบิ้น
+6	🎟️		admission tickets|admission|ticket|tickets	ตั๋วเข้าชม|ตั๋ว|บัตร|เข้าชม
+6	🎫		ticket|admission|stub	ตั๋ว|บัตร|เข้าชม
+6	🎖️		military medal|award|celebration|medal|military	เหรียญกล้าหาญ|กองทัพ|ยกย่อง|เหรียญ
+6	🏆		trophy|champion|champs|prize|slay|sport|victory|win|winning	ถ้วยรางวัล|รางวัล
+6	🏅		sports medal|award|gold|medal|sports|winner	เหรียญรางวัล|กีฬา|ทอง|ผู้ชนะ|รางวัล|เหรียญ
+6	🥇		1st place medal|1st|first|gold|medal|place	เหรียญทอง|กีฬา|ชนะ|ทอง|ที่ 1|เหรียญรางวัล
+6	🥈		2nd place medal|2nd|medal|place|second|silver	เหรียญเงิน|กีฬา|ชนะ|ที่ 2|เงิน|เหรียญรางวัล
+6	🥉		3rd place medal|3rd|bronze|medal|place|third	เหรียญทองแดง|กีฬา|ชนะ|ทองแดง|ที่ 3|เหรียญรางวัล
+6	⚽		soccer ball|ball|football|futbol|soccer|sport	ลูกฟุตบอล|ฟุตบอล
+6	⚾		baseball|ball|sport	เบสบอล|บอล
+6	🥎		softball|ball|glove|sports|underarm	ซอฟต์บอล|กีฬา|ถุงมือ|ลูกบอล|อันเดอร์อาร์ม|เบสบอล
+6	🏀		basketball|ball|hoop|sport	บาสเกตบอล|กีฬา|บอล|ยัดห่วง
+6	🏐		volleyball|ball|game	วอลเลย์บอล|บอล|เกม
+6	🏈		american football|american|ball|bowl|football|sport|super	อเมริกันฟุตบอล|กีฬา|ลูกบอล
+6	🏉		rugby football|ball|football|rugby|sport	รักบี้|กีฬา|ลูกรักบี้
+6	🎾		tennis|ball|racquet|sport	เทนนิส|กีฬา|ลูกเทนนิส
+6	🥏		flying disc|disc|flying|ultimate	จานร่อน|จานบิน|แผ่นดิสก์|ไกลสุด
+6	🎳		bowling|ball|game|sport|strike	โบว์ลิ่ง|กีฬา
+6	🏏		cricket game|ball|bat|cricket|game	คริกเก็ต|บอล|เกม|ไม้
+6	🏑		field hockey|ball|field|game|hockey|stick	ฮอกกี้|บอล|สนาม|เกม|ไม้
+6	🏒		ice hockey|game|hockey|ice|puck|stick	ไม้ฮอกกี้|น้ำแข็ง|ลูกยาง|ฮอกกี้|เกม
+6	🥍		lacrosse|ball|goal|sports|stick	ลาครอส|ลูกบอล|โกล|ไม้
+6	🏓		ping pong|ball|bat|game|paddle|ping|pingpong|pong|table|tennis	ปิงปอง|ลูก|เกม|โต๊ะ|ไม้
+6	🏸		badminton|birdie|game|racquet|shuttlecock	แบดมินตัน|ลูกขนไก่|เกม|ไม้แบด
+6	🥊		boxing glove|boxing|glove	นวม|กีฬา|ชก|มวย
+6	🥋		martial arts uniform|arts|judo|karate|martial|taekwondo|uniform	ชุดยูโด|กีฬา|คาราเต้|ชุด|ยูโด|ศิลปะป้องกันตัว|เทควันโด
+6	🥅		goal net|goal|net	โกล|ตาข่าย|ประตู|ฟุตบอล|เน็ต
+6	⛳		flag in hole|flag|golf|hole|sport	ธงในหลุม|กอล์ฟ
+6	⛸️		ice skate|ice|skate|skating	สเก็ตน้ำแข็ง|น้ำแข็ง|สเก็ต
+6	🎣		fishing pole|entertainment|fish|fishing|pole|sport	ตกปลา|ปลา|เบ็ด
+6	🤿		diving mask|diving|mask|scuba|snorkeling	หน้ากากดำน้ำ|ดำน้ำ|น้ำลึก|ผิวน้ำ|สนอร์เกิล|หน้ากาก|อุปกรณ์
+6	🎽		running shirt|athletics|running|sash|shirt	เสื้อวิ่ง|วิ่ง
+6	🎿		skis|ski|snow|sport	สกี|กีฬา|หิมะ
+6	🛷		sled|luge|sledge|sleigh|snow|toboggan	เลื่อนหิมะ|เลื่อน|แคร่เลื่อน
+6	🥌		curling stone|curling|game|rock|stone	ลูกกลิ้งหิน|กีฬา|หิน|เกม|เคอร์ลิง
+6	🎯		bullseye|bull|dart|direct|entertainment|game|hit|target	กลางเป้า|ตรงเป้า|ปาเป้า|ลูกดอก
+6	🪀		yo-yo|fluctuate|toy	โยโย่|ของเล่น|ขึ้นๆ ลงๆ|ม้วนกลับ|ลูกดิ่ง|เด้งดึ๋ง
+6	🪁		kite|fly|soar	ว่าว|บิน|ลอยละล่อง|เล่นลม
+6	🔫		water pistol|gun|handgun|pistol|revolver|tool|water|weapon	ปืนฉีดน้ำ|ปืน|ปืนพก|ลูกโม่|อาวุธ
+6	🎱		pool 8 ball|8|8ball|ball|billiard|eight|game|pool	บิลเลียด|แปด
+6	🔮		crystal ball|ball|crystal|fairy|fairytale|fantasy|fortune|future|magic|tale|tool	ลูกแก้ววิเศษ|ดูดวง
+6	🪄		magic wand|magic|magician|wand|witch|wizard	ไม้กายสิทธิ์|คาถา|นักมายากล|ผู้วิเศษ|พ่อมด|เวทมนตร์|เสกคาถา|แม่มด
+6	🎮		video game|controller|entertainment|game|video	วิดีโอเกม|จอยสติ๊ก|เกม
+6	🕹️		joystick|game|video|videogame	จอยสติ๊ก|วิดีโอ|เกม
+6	🎰		slot machine|casino|gamble|gambling|game|machine|slot|slots	สล็อตแมชชีน|พนัน|สล็อต|เกม
+6	🎲		game die|dice|die|entertainment|game	ลูกเต๋า|ทอยลูกเต๋า
+6	🧩		puzzle piece|clue|interlocking|jigsaw|piece|puzzle	จิ๊กซอว์|คำใบ้|ชิ้นส่วน|ตัวต่อ|ทับซ้อน|ปริศนา|ไขปัญหา
+6	🧸		teddy bear|bear|plaything|plush|stuffed|teddy|toy	ตุ๊กตาหมี|ของเล่น|ตุ๊กตา|ผ้ากำมะหยี่|ยัดนุ่น|หมี|เท็ดดี้แบร์
+6	🪅		piñata|candy|celebrate|celebration|cinco|de|festive|mayo|party|pinada|pinata	ปิญญาตา|การเฉลิมฉลอง|ขนมหวาน|ฉลอง|ปาร์ตี้|ลูกกวาด|เทศกาล|เม็กซิกัน
+6	🪩		mirror ball|ball|dance|disco|glitter|mirror|party	ลูกบอลกระจก|ดิสโก้|ปาร์ตี้|เต้น|แสงแวววาว
+6	🪆		nesting dolls|babooshka|baboushka|babushka|doll|dolls|matryoshka|nesting|russia	ตุ๊กตาแม่ลูกดก|ซ้อนกัน|ตุ๊กตา|บาบุชก้า|มาโตรชกา|รัสเซีย|แม่ลูกดก
+6	♠️		spade suit|card|game|spade|suit	โพดำ|เกม|ไพ่
+6	♥️		heart suit|card|emotion|game|heart|hearts|suit	โพแดง|พนัน|หัวใจ|อารมณ์|เกม|ไพ่
+6	♦️		diamond suit|card|diamond|game|suit	ข้าวหลามตัด|เกม|ไพ่
+6	♣️		club suit|card|club|clubs|game|suit	ดอกจิก|เกม|ไพ่
+6	♟️		chess pawn|chess|dupe|expendable|pawn	หมากรุก|เกม|เบี้ย
+6	🃏		joker|card|game|wildcard	ไพ่โจ๊กเกอร์|เล่นไพ่|โจ๊กเกอร์
+6	🀄		mahjong red dragon|dragon|game|mahjong|red	ไพ่นกกระจอกมังกรแดง|นกกระจอก|มังกร|เกม|แดง|ไพ่|ไพ่นกกระจอก
+6	🎴		flower playing cards|Japanese|card|cards|flower|game|playing	ไพ่ดอกไม้|ญี่ปุ่น|ดอกไม้|พนัน|เกม|เล่น|ไพ่
+6	🎭		performing arts|actor|actress|art|arts|entertainment|mask|performing|theater|theatre|thespian	หน้ากาก|ศาสตร์การแสดง
+6	🖼️		framed picture|art|frame|framed|museum|painting|picture	รูปใส่กรอบ|กรอบรูป|พิพิธภัณฑ์|ภาพวาด|รูปภาพ|ศิลปะ
+6	🎨		artist palette|art|artist|artsy|arty|colorful|creative|entertainment|museum|painter|painting|palette	จานสีวาดรูป|จานสี|พิพิธภัณฑ์|ภาพวาด|ศิลปะ
+6	🧵		thread|needle|sewing|spool|string	ด้าย|ตัดเย็บ|หลอดด้าย|เข็ม|เย็บผ้า|เส้นด้าย
+6	🪡		sewing needle|embroidery|needle|sew|sewing|stitches|sutures|tailoring|thread	เข็มเย็บผ้า|ด้าย|ตัดเย็บ|เข็ม|เย็บ|เย็บปักถักร้อย|เย็บผ้า|เย็บแผล
+6	🧶		yarn|ball|crochet|knit	ไหมพรม|ก้อนไหมพรม|ด้าย|ถัก|โครเชต์|ไหม
+6	🪢		knot|cord|rope|tangled|tie|twine|twist	เงื่อน|บิด|ปม|ผูก|พัน|เกลียว|เชือก
+7	👓		glasses|clothing|eye|eyeglasses|eyewear	แว่นตา|ตา|แว่นสายตา
+7	🕶️		sunglasses|dark|eye|eyewear|glasses	แว่นกันแดด|ตา|แดด|แว่นตา
+7	🥽		goggles|dive|eye|protection|scuba|swimming|welding	แว่นตากันลม|ดำน้ำ|นิรภัย|ป้องกัน|ว่ายน้ำ|เชื่อม|แว่นตา
+7	🥼		lab coat|clothes|coat|doctor|dr|experiment|jacket|lab|scientist|white	เสื้อกาวน์|ทดลอง|นักวิทยาศาสตร์|สีขาว|หมอ|ห้องปฏิบัติการ|แจ็กเก็ต|แพทย์|แล็บ
+7	🦺		safety vest|emergency|safety|vest	เสื้อนิรภัย|ความปลอดภัย|จราจร|ฉุกเฉิน|นิรภัย|สะท้อนแสง|เกราะ|เสื้อกั๊ก
+7	👔		necktie|clothing|employed|serious|shirt|tie	เนคไท|เสื้อผ้า
+7	👕		t-shirt|blue|casual|clothes|clothing|collar|dressed|shirt|shopping|tshirt|weekend	เสื้อยืด|เสื้อผ้า
+7	👖		jeans|blue|casual|clothes|clothing|denim|dressed|pants|shopping|trousers|weekend	ยีนส์|กางเกง|กางเกงขายาว|เสื้อผ้า
+7	🧣		scarf|bundle|cold|neck|up	ผ้าพันคอ|มัด|หนาว|หวัด
+7	🧤		gloves|hand	ถุงมือ|มือ
+7	🧥		coat|brr|bundle|cold|jacket|up	เสื้อโค้ต|คลุม|หวัด|เสื้อกันหนาว|เสื้อโค้ท|แจ๊คเก็ต
+7	🧦		socks|stocking	ถุงเท้า|ถุงน่อง
+7	👗		dress|clothes|clothing|dressed|fancy|shopping	ชุดกระโปรง|ช้อปปิ้ง|เดรส|เสื้อผ้า|แฟนซี
+7	👘		kimono|clothing|comfortable	กิโมโน|เสื้อผ้า
+7	🥻		sari|clothing|dress	ชุดส่าหรี|ชุดกระโปรง|ส่าหรี|อินเดีย|เดรส|เสื้อผ้า
+7	🩱		one-piece swimsuit|bathing|one-piece|suit|swimsuit	ชุดว่ายน้ำวันพีซ|ชุดว่ายน้ำ|ชุดเล่นน้ำ
+7	🩲		briefs|bathing|one-piece|suit|swimsuit|underwear	กางเกงชั้นในชาย|กกน.|กางเกงใน|ชุดชั้นใน|วันพีซ|ว่ายน้ำ
+7	🩳		shorts|bathing|pants|suit|swimsuit|underwear	กางเกงขาสั้น|กางเกง|ชุดชั้นใน|บอกเซอร์|ว่ายน้ำ|เสื้อผ้า
+7	👙		bikini|bathing|beach|clothing|pool|suit|swim	บิกินี|ชุดชั้นใน|ว่ายน้ำ|เสื้อผ้า
+7	👚		woman’s clothes|blouse|clothes|clothing|collar|dress|dressed|lady|shirt|shopping|woman|woman’s	เสื้อผู้หญิง|ช้อปปิ้ง|ผู้หญิง|เชิ้ต|เสื้อผ้า|แต่งตัว
+7	🪭		folding hand fan|clack|clap|cool|cooling|dance|fan|flirt|flutter|folding|hand|hot|shy	พัดแบบพับได้|กระพือ|ขี้อาย|จีบ|พัด|พับ|มือ|ระบำ|ร้อน|เต้นรำ|เย็น
+7	👛		purse|clothes|clothing|coin|dress|fancy|handbag|shopping	กระเป๋าใส่เงิน|กระเป๋า|ช้อปปิ้ง|สตางค์|เงิน|เสื้อผ้า|เหรียญ
+7	👜		handbag|bag|clothes|clothing|dress|lady|purse|shopping	กระเป๋าถือ|กระเป๋า
+7	👝		clutch bag|bag|clothes|clothing|clutch|dress|handbag|pouch|purse	กระเป๋าใบเล็ก|กระเป๋า
+7	🛍️		shopping bags|bag|bags|hotel|shopping	ถุงช็อปปิ้ง|ช็อปปิ้ง|ถุง|หิ้ว|ห้าง|โรงแรม
+7	🎒		backpack|backpacking|bag|bookbag|education|rucksack|satchel|school	เป้นักเรียน|กระเป๋า|การศึกษา|สะพายหลัง|หนังสือ|โรงเรียน
+7	🩴		thong sandal|beach|flip|flop|sandal|sandals|shoe|thong|thongs|zōri	รองเท้าลำลอง|คีบ|ชายหาด|รองเท้าแตะ|ลำลอง|หนีบ|โซริ
+7	👞		man’s shoe|brown|clothes|clothing|feet|foot|kick|man|man’s|shoe|shoes|shopping	รองเท้าชาย|ผู้ชาย|รองเท้า|รองเท้าผู้ชาย
+7	👟		running shoe|athletic|clothes|clothing|fast|kick|running|shoe|shoes|shopping|sneaker|tennis	รองเท้ากีฬา|รองเท้า|รองเท้าผ้าใบ
+7	🥾		hiking boot|backpacking|boot|brown|camping|hiking|outdoors|shoe	รองเท้าปีนเขา|กลางแจ้ง|บู๊ท|ปีนเขา|รองเท้า|สีน้ำตาล|หนัง|เดิน|แคมป์|แบ็คแพ็ค
+7	🥿		flat shoe|ballet|comfy|flat|flats|shoe|slip-on|slipper	รองเท้าส้นเตี้ย|บัลเล่ต์|ผู้หญิง|รองเท้าคัทชู|สลิปเปอร์|ส้นเตี้ย|แบนราบ
+7	👠		high-heeled shoe|clothes|clothing|dress|fashion|heel|heels|high-heeled|shoe|shoes|shopping|stiletto|woman	รองเท้าส้นสูง|รองเท้า|รองเท้าผู้หญิง|ส้นสูง
+7	👡		woman’s sandal|clothing|sandal|shoe|woman|woman’s	รองเท้าแตะผู้หญิง|ผู้หญิง|รองเท้า|รองเท้าแตะ|เสื้อผ้า
+7	🩰		ballet shoes|ballet|dance|shoes	รองเท้าบัลเล่ต์|ชมพู|บัลเล่ต์|รองเท้า|เต้น
+7	👢		woman’s boot|boot|clothes|clothing|dress|shoe|shoes|shopping|woman|woman’s	รองเท้าบู๊ตผู้หญิง|ช็อปปิ้ง|ผู้หญิง|รองเท้าบู๊ต|ส้นสูง|เสื้อผ้า|แต่งตัว
+7	🪮		hair pick|Afro|comb|groom|hair|pick	หวีส้อม|ผม|ผิวดำ|ส้อม|หวี
+7	👑		crown|clothing|family|king|medieval|queen|royal|royalty|win	มงกุฎ|พระราชา|พระราชินี
+7	👒		woman’s hat|clothes|clothing|garden|hat|hats|party|woman|woman’s	หมวกผู้หญิง|ผู้หญิง|หมวก
+7	🎩		top hat|clothes|clothing|fancy|formal|hat|magic|top|tophat	หมวกสูง|หมวก
+7	🎓		graduation cap|cap|celebration|clothing|education|graduation|hat|scholar	หมวกรับปริญญา|รับปริญญา|หมวก
+7	🧢		billed cap|baseball|bent|billed|cap|dad|hat	หมวกแก๊ป|เบสบอล
+7	🪖		military helmet|army|helmet|military|soldier|war|warrior	หมวกทหาร|กองทัพ|ทหาร|นักรบ|นิรภัย|สงคราม|หมวกกันน็อค
+7	⛑️		rescue worker’s helmet|aid|cross|face|hat|helmet|rescue|worker’s	หมวกนิรภัยมีกากบาทขาว|กากบาท|ปลอดภัย|หมวกนิรภัย
+7	📿		prayer beads|beads|clothing|necklace|prayer|religion	ลูกประคำ|ลูกปัด|ศาสนา|สร้อย|สวดมนต์
+7	💄		lipstick|cosmetics|date|makeup	ลิปสติก|เครื่องสำอาง
+7	💍		ring|diamond|engaged|engagement|married|romance|shiny|sparkling|wedding	แหวน|ความรัก
+7	💎		gem stone|diamond|engagement|gem|jewel|money|romance|stone|wedding	อัญมณี|เพชร
+7	🔇		muted speaker|mute|muted|quiet|silent|sound|speaker	ไม่ใช้เสียง|ปิดเสียง|ลำโพง|ห้าม|เงียบ
+7	🔈		speaker low volume|low|soft|sound|speaker|volume	ลำโพงเสียงเบา|นุ่ม|ลำโพง|วอลลุ่ม|เบา|เสียง
+7	🔉		speaker medium volume|medium|sound|speaker|volume	ลำโพงเสียงปานกลาง|ปานกลาง|ลำโพง|วอลลุ่ม|เสียง
+7	🔊		speaker high volume|high|loud|music|sound|speaker|volume	ลำโพงเสียงดัง|ลำโพง|ลำโพงดัง
+7	📢		loudspeaker|address|communication|loud|public|sound	เครื่องขยายเสียง|ประกาศ|เสียงดัง
+7	📣		megaphone|cheering|sound	โทรโข่ง|ประกาศ|เชียร์
+7	📯		postal horn|horn|post|postal	แตรส่งสาร|สาร|แตร
+7	🔔		bell|break|church|sound	กระดิ่ง|ระฆัง|วัด|เสียง|โบสถ์
+7	🔕		bell with slash|bell|forbidden|mute|no|not|prohibited|quiet|silent|slash|sound	ไม่มีกระดิ่ง|กระดิ่ง|ห้าม|เงียบ|เสียง|ไม่
+7	🎼		musical score|music|musical|note|score	บรรทัดห้าเส้น|กุญแจซอล|โน้ตเพลง
+7	🎵		musical note|music|musical|note|sound	โน้ตดนตรี|ดนตรี|โน้ต
+7	🎶		musical notes|music|musical|note|notes|sound	โน้ตดนตรีหลายตัว|ดนตรี|เขบ็ต|เพลง|เสียง|โน้ต
+7	🎙️		studio microphone|mic|microphone|music|studio	ไมค์สตูดิโอ|สตูดิโอ|เพลง|ไมค์|ไมโครโฟน
+7	🎚️		level slider|level|music|slider	ที่ปรับระดับเสียง|ที่ปรับ|ระดับ|เพลง|เสียง
+7	🎛️		control knobs|control|knobs|music	ปุ่มควบคุมเสียง|ควบคุม|ปรับ|ปุ่ม|เพลง|เสียง
+7	🎤		microphone|karaoke|mic|music|sing|sound	ไมโครโฟน|คาราโอเกะ|สตูดิโอ|เพลง|ไมค์
+7	🎧		headphone|earbud|sound	หูฟัง|เฮดโฟน
+7	📻		radio|entertainment|tbt|video	วิทยุ|เพลง
+7	🎷		saxophone|instrument|music|sax	แซ็กโซโฟน|เครื่องดนตรี|แซ็ก
+7	🎺		trumpet|instrument|music	ทรัมเป็ต|เครื่องดนตรี
+7	🪊		trombone|brass|instrument|jazz|music|sad|slide	ทรอมโบน|ชัก|ทองเหลือง|เครื่องดนตรี|เพลง|เศร้า|แจ๊ส|แตรยาว
+7	🪗		accordion|box|concertina|instrument|music|squeeze|squeezebox	แอคคอร์เดียน|สควีซบ็อกซ์|หีบเพลง|เครื่องดนตรี
+7	🎸		guitar|instrument|music|strat	กีต้าร์|กีตาร์|กีตาร์ไฟฟ้า|เครื่องดนตรี
+7	🎹		musical keyboard|instrument|keyboard|music|musical|piano	เปียโน|คีย์บอร์ด|เครื่องดนตรี
+7	🎻		violin|instrument|music	ไวโอลิน|เครื่องดนตรี
+7	🪕		banjo|music|stringed	แบนโจ|ดนตรี|สตริง|เครื่องสาย|เพลง
+7	🥁		drum|drumsticks|music	กลอง|ดนตรี|ตี|รัว|เพลง|ไม้
+7	🪘		long drum|beat|conga|drum|instrument|long|rhythm	กลองยาว|คองกา|จังหวะ|ตี|เครื่องดนตรี
+7	🪇		maracas|cha|dance|instrument|music|party|percussion|rattle|shake|shaker	มาราคัส|ปาร์ตี้|ลูกแซค|เขย่า|เครื่องดนตรี|เคาะ|เพลง|แซก
+7	🪈		flute|band|fife|flautist|instrument|marching|music|orchestra|piccolo|pipe|recorder|woodwind	ขลุ่ย|ขลุ่ยไม้|ปี่|พิคโคโล|รีคอร์เดอร์|ออเคสตร้า|เครื่องดนตรี|เป่า|เพลง|ไพพ์
+7	🪉		harp|cupid|instrument|love|music|orchestra	ฮาร์ป|ดนตรี|พิณฝรั่ง|ออร์เคสตรา|เครื่องดนตรี|เครื่องสาย
+7	📱		mobile phone|cell|communication|mobile|phone|telephone	โทรศัพท์มือถือ|มือถือ|สื่อสาร|โทรศัพท์|ไร้สาย
+7	📲		mobile phone with arrow|arrow|build|call|cell|communication|mobile|phone|receive|telephone	โทรศัพท์มือถือพร้อมลูกศรชี้|มือถือ|ลูกศร|โทร|โทรศัพท์
+7	☎️		telephone|phone	โทรศัพท์|โทรศัพท์
+7	📞		telephone receiver|communication|phone|receiver|telephone|voip	หูโทรศัพท์|เครื่องรับ|โทรศัพท์
+7	📟		pager|communication	เพจเจอร์|วิทยุติดตามตัว|สื่อสาร
+7	📠		fax machine|communication|fax|machine	แฟกซ์|เครื่องแฟกซ์
+7	🔋		battery|battery	แบตเตอรี่|ถ่าน
+7	🪫		low battery|battery|drained|electronic|energy|low|power	แบตเตอรี่ต่ำ|ชาร์จไฟ|ถ่าน|พลังงาน|อิเล็กทรอนิกส์|แบตหมด
+7	🔌		electric plug|electric|electricity|plug	ปลั๊กไฟ|ปลั๊ก|ไฟฟ้า
+7	💻		laptop|computer|office|pc|personal	แล็ปท็อป|คอมพิวเตอร์|พีซี
+7	🖥️		desktop computer|computer|desktop|monitor	คอมพิวเตอร์เดสก์ท็อป|คอมพิวเตอร์|ตั้งโต๊ะ|เดสก์ท็อป
+7	🖨️		printer|computer	เครื่องพิมพ์|คอมพิวเตอร์
+7	⌨️		keyboard|computer	แป้นพิมพ์|คอมพิวเตอร์
+7	🖱️		computer mouse|computer|mouse	เมาส์|คอมพิวเตอร์
+7	🖲️		trackball|computer	แทร็กบอล|คอมพิวเตอร์
+7	💽		computer disk|computer|disk|minidisk|optical	แผ่นดิสก์|คอมพิวเตอร์|ซีดี|ออปติคอล|แสง
+7	💾		floppy disk|computer|disk|floppy	ฟลอปปี้ดิสก์|คอมพิวเตอร์|แผ่นบันทึก
+7	💿		optical disk|CD|blu-ray|computer|disk|dvd|optical	บลูเรย์|ซีดี|ดีวีดี
+7	📀		dvd|Blu-ray|DVD|cd|computer|disk|optical	ดีวีดี|คอมพิวเตอร์|ซีดี|ดิสก์|บลูเรย์|ออปติคอล|แสง
+7	🧮		abacus|calculation|calculator	ลูกคิด|คำนวณ|เครื่องคิดเลข
+7	🎥		movie camera|bollywood|camera|cinema|film|hollywood|movie|record	กล้องถ่ายภาพยนตร์|บอลลีวูด|บันทึก|ฟิล์ม|หนัง|ฮอลลีวูด
+7	🎞️		film frames|cinema|film|frames|movie	เฟรมภาพยนตร์|ภาพยนตร์|หนัง|เฟรม
+7	📽️		film projector|cinema|film|movie|projector|video	เครื่องฉายหนัง|ภาพยนตร์|วิดีโอ|หนัง|เครื่องฉาย
+7	🎬		clapper board|action|board|clapper|movie	สเลท|คัท|ถ่ายหนัง|ภาพยนตร์|แอคชั่น
+7	📺		television|tv|video	ทีวี|โทรทัศน์
+7	📷		camera|photo|selfie|snap|tbt|trip|video	กล้อง|วิดีโอ
+7	📸		camera with flash|camera|flash|video	กล้องเปิดแฟลช|กล้อง|วิดีโอ|แฟลช
+7	📹		video camera|camcorder|camera|tbt|video	กล้องวิดีโอ|กล้อง|วิดีโอ
+7	📼		videocassette|old|school|tape|vcr|vhs|video	วิดีโอเทป|วิทยุ|เทป|เพลง
+7	🔍		magnifying glass tilted left|glass|lab|left|left-pointing|magnifying|science|search|tilted|tool	แว่นขยายเอียงซ้าย|ขยาย|ค้นหา|เครื่องมือ|แว่น
+7	🔎		magnifying glass tilted right|contact|glass|lab|magnifying|right|right-pointing|science|search|tilted|tool	แว่นขยายเอียงขวา|ค้นหา|ติดต่อ|วิทยาศาสตร์|เครื่องมือ|เอียง|แล็บ|แว่นขยาย
+7	🕯️		candle|light	เทียน|แสง
+7	💡		light bulb|bulb|comic|electric|idea|light	หลอดไฟ|ปิ๊งไอเดีย
+7	🔦		flashlight|electric|light|tool|torch	ไฟฉาย|เครื่องมือ|แสง|ไฟฟ้า
+7	🏮		red paper lantern|bar|lantern|light|paper|red|restaurant	โคมไฟแดง|กระดาษ|ญี่ปุ่น|ตะเกียง|บาร์|ร้านอาหาร|สีแดง|แสงไฟ|โคมไฟ
+7	🪔		diya lamp|diya|lamp|light|oil	ตะเกียงดิยา|ดิยา|ตะเกียง|น้ำมัน|อินเดีย|แสงไฟ
+7	📔		notebook with decorative cover|book|cover|decorated|decorative|education|notebook|school|writing	สมุดโน้ตมีลาย|สมุดโน้ต
+7	📕		closed book|book|closed|education	หนังสือปิด|หนังสือ
+7	📖		open book|book|education|fantasy|knowledge|library|novels|open|reading	หนังสือเปิด|หนังสือ
+7	📗		green book|book|education|fantasy|green|library|reading	หนังสือสีเขียว|หนังสือ
+7	📘		blue book|blue|book|education|fantasy|library|reading	หนังสือสีน้ำเงิน|หนังสือ
+7	📙		orange book|book|education|fantasy|library|orange|reading	หนังสือสีส้ม|หนังสือ
+7	📚		books|book|education|fantasy|knowledge|library|novels|reading|school|study	หนังสือ|จด
+7	📓		notebook|notebook	สมุดโน้ต|จด|บันทึก
+7	📒		ledger|notebook	สมุดโน้ตเจาะรูข้าง|บัญชี|สมุด|หนังสือ|โน้ต
+7	📃		page with curl|curl|document|page|paper	เอกสารม้วนปลาย|กระดาษ|จด|บันทึก|ม้วน|หน้า|เพจ|เอกสาร
+7	📜		scroll|paper	ม้วนกระดาษ|กระดาษ
+7	📄		page facing up|document|facing|page|paper|up	เอกสาร|กระดาษ|หน้า
+7	📰		newspaper|communication|news|paper	หนังสือพิมพ์|ข่าวสาร
+7	🗞️		rolled-up newspaper|news|newspaper|paper|rolled|rolled-up	ม้วนหนังสือพิมพ์|กระดาษ|ข่าว|ม้วน|หนังสือพิมพ์
+7	📑		bookmark tabs|bookmark|mark|marker|tabs	แถบคั่นหน้า|คั่นหน้า|เครื่องหมาย|แท็บ
+7	🔖		bookmark|mark	ที่คั่นหนังสือ|คั่น|หนังสือ|เครื่องหมาย
+7	🏷️		label|tag	ป้าย|ป้าย
+7	🪙		coin|dollar|euro|gold|metal|money|rich|silver|treasure	เหรียญ|ดอลลาร์|ทอง|บาท|ยูโร|รวย|สมบัติ|เงิน|โลหะ
+7	💰		money bag|bag|bank|bet|billion|cash|cost|dollar|gold|million|money|moneybag|paid|paying|pot|rich|win	ถุงเงิน|เงิน
+7	🪎		treasure chest|gem|gold|jewels|loot|money|prize|silver|valuables|wealth	หีบสมบัติ|ของมีค่า|ความมั่งคั่ง|ทอง|รางวัล|สมบัติ|อัญมณี|เงิน|เพชรพลอย
+7	💴		yen banknote|bank|banknote|bill|currency|money|note|yen	ธนบัตรเยน|ธนบัตร|เงิน|เยน|แบงค์|แลกเปลี่ยน
+7	💵		dollar banknote|bank|banknote|bill|currency|dollar|money|note	ธนบัตรดอลลาร์|ดอลลาร์|เงิน
+7	💶		euro banknote|100|bank|banknote|bill|currency|euro|money|note|rich	ธนบัตรยูโร|ธนบัตร|ยูโร|รวย|เงิน|แบงค์|แลกเปลี่ยน
+7	💷		pound banknote|bank|banknote|bill|billion|cash|currency|money|note|pound|pounds	ธนบัตรปอนด์|ธนบัตร|ปอนด์|รวย|ล้าน|เงิน|แบงค์|แลกเปลี่ยน
+7	💸		money with wings|bank|banknote|bill|billion|cash|dollar|fly|million|money|note|pay|wings	เงินบิน|เงินมีปีก
+7	💳		credit card|bank|card|cash|charge|credit|money|pay	บัตรเครดิต|บัตร
+7	🧾		receipt|accounting|bookkeeping|evidence|invoice|proof	ใบเสร็จ|บัญชี|บิล|รับเงิน|หลักฐาน|แจ้งหนี้
+7	💹		chart increasing with yen|bank|chart|currency|graph|growth|increasing|market|money|rise|trend|upward|yen	ตลาดขึ้น|กราฟ|ธนาคาร|สกุลเงิน|หุ้น|อัตราแลกเปลี่ยน|เยน|แนวโน้ม
+7	✉️		envelope|e-mail|email|letter	ซองจดหมาย|จดหมาย|อีเมล
+7	📧		e-mail|email|letter|mail	อีเมล|การสื่อสาร|จดหมาย
+7	📨		incoming envelope|delivering|e-mail|email|envelope|incoming|letter|mail|receive|sent	จดหมายเข้า|การสื่อสาร|จดหมาย
+7	📩		envelope with arrow|arrow|communication|down|e-mail|email|envelope|letter|mail|outgoing|send|sent	จดหมายออก|การสื่อสาร|จดหมาย
+7	📤		outbox tray|box|email|letter|mail|outbox|sent|tray	กล่องขาออก|จดหมายออก
+7	📥		inbox tray|box|email|inbox|letter|mail|receive|tray|zero	กล่องขาเข้า|จดหมายเข้า
+7	📦		package|box|communication|delivery|parcel|shipping	พัสดุ|กล่อง
+7	📫		closed mailbox with raised flag|closed|communication|flag|mail|mailbox|postbox|raised	กล่องจดหมายปิดยกธง|กล่องจดหมาย
+7	📪		closed mailbox with lowered flag|closed|flag|lowered|mail|mailbox|postbox	กล่องจดหมายปิดคว่ำธง|กล่องจดหมาย
+7	📬		open mailbox with raised flag|flag|mail|mailbox|open|postbox|raised	กล่องจดหมายมีจดหมาย|กล่องจดหมาย|จดหมาย|เปิด
+7	📭		open mailbox with lowered flag|flag|lowered|mail|mailbox|open|postbox	กล่องจดหมายว่าง|กล่องจดหมาย
+7	📮		postbox|mail|mailbox	ตู้ไปรษณีย์|กล่องจดหมาย
+7	🗳️		ballot box with ballot|ballot|box	หีบบัตรลงคะแนน|บัตร|ลงคะแนน|หีบ
+7	✏️		pencil|pencil	ดินสอ|ดินสอ
+7	✒️		black nib|black|nib|pen	ปลายปากกาสีดำ|ปลายปากกา|ปากกา|สีดำ
+7	🖋️		fountain pen|fountain|pen	ปากกาหมึกซึม|ปากกา|หมึกซึม
+7	🖊️		pen|ballpoint	ปากกา|ลูกลื่น|หมึก
+7	🖌️		paintbrush|painting	แปรงทาสี|ภาพวาด|สี
+7	🖍️		crayon|crayon	ดินสอสี|วาดเขียน|สี
+7	📝		memo|communication|media|notes|pencil	จดบันทึก|ดินสอ|บันทึก
+7	🪌		eraser|correction|delete|drawing|erase|error|mistake|remove|rub|undo|writing	ยางลบ|ถู|ผิดพลาด|ลบ|วาด|เขียน|แก้|แก้ไข
+7	💼		briefcase|office	กระเป๋าเอกสาร|กระเป๋า|เอกสาร
+7	📁		file folder|file|folder	แฟ้มเอกสาร|เอกสาร|แฟ้ม|โฟลเดอร์|ไฟล์
+7	📂		open file folder|file|folder|open	เปิดเอกสาร|เปิด|เอกสาร|แฟ้ม|โฟลเดอร์|ไฟล์
+7	🗂️		card index dividers|card|dividers|index	ที่คั่นบัตรรายการ|ดัชนี|ที่คั่น|บรรณารักษ์|บัตร|รายการ|แฟ้ม
+7	📅		calendar|date	ปฏิทิน|17|วันที่
+7	📆		tear-off calendar|calendar|tear-off	ปฏิทินแบบฉีกออก|17|ฉีก|ปฏิทิน|วันที่
+7	🗒️		spiral notepad|note|notepad|pad|spiral	สมุดโน้ตสันห่วง|จด|ฉีก|สมุด|สันห่วง|โน้ต
+7	🗓️		spiral calendar|calendar|pad|spiral	ปฏิทินสันห่วง|ปฏิทิน|ห่วง
+7	📇		card index|card|index|old|rolodex|school	ที่ใส่บัตร|ดัชนี|บัตร
+7	📈		chart increasing|chart|data|graph|growth|increasing|right|trend|up|upward	แนวโน้มขึ้น|กราฟ|ขาขึ้น|ข้อมูล|หุ้น|เติบโต|เพิ่ม|แนวโน้ม|แผนภูมิ
+7	📉		chart decreasing|chart|data|decreasing|down|downward|graph|negative|trend	แนวโน้มลง|ขาลง
+7	📊		bar chart|bar|chart|data|graph	กราฟแท่ง|ชาร์ต
+7	📋		clipboard|do|list|notes	คลิปบอร์ด|คลิปบอร์ด
+7	📌		pushpin|collage|pin	หมุดปัก|หมุด
+7	📍		round pushpin|location|map|pin|pushpin|round	หมุดหัวกลม|หมุด
+7	📎		paperclip|paperclip	คลิปหนีบกระดาษ|คลิป
+7	🖇️		linked paperclips|link|linked|paperclip|paperclips	คลิปหนีบกระดาษคู่|กระดาษ|คลิป|ลิงก์|หนีบ|เชื่อมโยง
+7	📏		straight ruler|angle|edge|math|ruler|straight|straightedge	ไม้บรรทัดตรง|ไม้บรรทัด
+7	📐		triangular ruler|angle|math|rule|ruler|set|slide|triangle|triangular	ไม้บรรทัดสามเหลี่ยม|ไม้บรรทัด
+7	✂️		scissors|cut|cutting|paper|tool	กรรไกร|เครื่องมือ
+7	🗃️		card file box|box|card|file	กล่องใส่แฟ้ม|กระดาษ|กล่อง|เอกสาร|แฟ้ม
+7	🗄️		file cabinet|cabinet|file|filing|paper	ตู้เอกสาร|ตู้|เอกสาร|แฟ้ม
+7	🗑️		wastebasket|can|garbage|trash|waste	ตะกร้าขยะ|ขยะ|ตะกร้า
+7	🔒		locked|closed|lock|private	ล็อคปิด|กุญแจ|ปิด|ล็อก|ล็อค|ส่วนตัว
+7	🔓		unlocked|cracked|lock|open|unlock	ล็อคเปิด|กุญแจ|ปลดล็อค|เปิด
+7	🔏		locked with pen|ink|lock|locked|nib|pen|privacy	ล็อคด้วยปากกา|จะงอย|ปากกา|ล็อก|ล็อค|ส่วนตัว|หมึก
+7	🔐		locked with key|bike|closed|key|lock|locked|secure	ล็อคด้วยกุญแจ|กุญแจ|จักรยาน|ปลอดภัย|ปิด|ล็อก|ล็อค
+7	🔑		key|keys|lock|major|password|unlock	กุญแจ|คีย์|รหัสผ่าน|ล็อก|ล็อค
+7	🗝️		old key|clue|key|lock|old	กุญแจเก่า|กุญแจ|ล็อค|เก่า
+7	🪍		net with handle|catch|collect|mesh|trap	กระชอนถุงตาข่าย|กรอง|จับ|ดัก|ตัก|ตาข่าย
+7	🔨		hammer|home|improvement|repairs|tool	ค้อน|เครื่องมือ
+7	🪓		axe|ax|chop|hatchet|split|wood	ขวาน|ผ่าฟืน|ฟัน|สับ|ไม้
+7	⛏️		pick|hammer|mining|tool	จอบ|เครื่องมือ|เหมือง
+7	⚒️		hammer and pick|hammer|pick|tool	ค้อนและจอบ|ค้อน|จอบ|เครื่องมือ
+7	🛠️		hammer and wrench|hammer|spanner|tool|wrench	ค้อนและประแจ|ค้อน|ประแจ|เครื่องมือ
+7	🗡️		dagger|knife|weapon	ดาบสั้น|ดาบ|อาวุธ
+7	⚔️		crossed swords|crossed|swords|weapon	ดาบไขว้|ดาว|อาวุธ|ไขว้
+7	💣		bomb|boom|comic|dangerous|explosion|hot	ระเบิด|การ์ตูน|ตูม|บูม|ร้อน|อันตราย
+7	🪃		boomerang|rebound|repercussion|weapon	บูมเมอแรง|การเด้งกลับ|สะท้อนกลับ|ออสเตรเลีย|อะบอริจิน|อาวุธ
+7	🏹		bow and arrow|Sagittarius|archer|archery|arrow|bow|tool|weapon|zodiac	ธนูและลูกศร|ธนู|ราศี|ลูกศร|อาวุธ
+7	🛡️		shield|weapon	โล่|ป้องกัน|อาวุธ
+7	🪚		carpentry saw|carpenter|carpentry|cut|lumber|saw|tool|trim	เลื่อย|ช่างไม้|ตัด|เครื่องมือ|เล็ม
+7	🔧		wrench|home|improvement|spanner|tool	ประแจ|เครื่องมือ
+7	🪛		screwdriver|flathead|handy|screw|tool	ไขควง|ซ่อม|ปากแบน|สกรู|เครื่องมือ
+7	🔩		nut and bolt|bolt|home|improvement|nut|tool	สลักและน็อต|น็อต|สลักเกลียว|เครื่องมือ
+7	⚙️		gear|cog|cogwheel|tool	เฟือง|เครื่องมือ
+7	🗜️		clamp|compress|tool|vice	เครื่องบีบอัด|บีบอัด|หนีบ|เครื่องมือ
+7	⚖️		balance scale|Libra|balance|justice|scale|scales|tool|weight|zodiac	ตราชั่ง|ตุลย์|น้ำหนัก|ยุติธรรม|ราศี|สมดุล|เครื่องมือ
+7	🦯		white cane|accessibility|blind|cane|probing|white	ไม้เท้านำทาง|การเข้าถึง|คนตาบอด|ช่วยเหลือ|นำทาง|ไม้เท้า
+7	🔗		link|links	สัญลักษณ์การลิงก์|ลิงก์
+7	⛓️‍💥		broken chain|break|breaking|broken|chain|cuffs|freedom	โซ่ขาด|กุญแจมือ|ตรวน|หัก|อิสรภาพ|แตก
+7	⛓️		chains|chain	โซ่|โซ่
+7	🪝		hook|catch|crook|curve|ensnare|point|selling	ตะขอ|งอ|จับ|ตกปลา|เบ็ด|โค้ง
+7	🧰		toolbox|box|chest|mechanic|red|tool	กล่องเครื่องมือ|กล่อง|ช่าง|ประแจ|หีบ|เครื่องมือ|แดง
+7	🧲		magnet|attraction|horseshoe|magnetic|negative|positive|shape|u	แม่เหล็ก|กีบ|ดึงดูด|ตัวยู|เกือกม้า|โค้ง
+7	🪜		ladder|climb|rung|step	บันไดปีน|ก้าว|ขั้น|บันได|ปีน|ไต่
+7	🪏		shovel|bury|dig|garden|hole|plant|scoop|snow|spade	พลั่ว|ขุด|ตัก|หลุม|เสียม
+7	⚗️		alembic|chemistry|tool	อุปกรณ์กลั่น|วิทยาศาสตร์|สารเคมี|เครื่องมือ
+7	🧪		test tube|chemist|chemistry|experiment|lab|science|test|tube	หลอดทดลอง|ทดลอง|วิทยาศาสตร์|หลอด|ห้องปฏิบัติการ|เคมี|แล็บ
+7	🧫		petri dish|bacteria|biologist|biology|culture|dish|lab|petri	จานเพาะเชื้อ|จาน|นักชีววิทยา|ห้องปฏิบัติการ|เพาะเชื้อ|แบคทีเรีย|แล็บ
+7	🧬		dna|biologist|evolution|gene|genetics|life	ดีเอ็นเอ|ชีวิต|นักชีววิทยา|พันธุศาสตร์|ยีน|วิวัฒนาการ
+7	🔬		microscope|experiment|lab|science|tool	กล้องจุลทรรศน์|ทดลอง|วิทยาศาสตร์|เครื่องมือ|แล็บ
+7	🔭		telescope|contact|extraterrestrial|science|tool	กล้องโทรทรรศน์|เครื่องมือ
+7	📡		satellite antenna|aliens|antenna|contact|dish|satellite|science	จานดาวเทียม|จาน|ดาวเทียม|เสาอากาศ
+7	💉		syringe|doctor|flu|medicine|needle|shot|sick|tool|vaccination	กระบอกฉีดยา|ฉีดยา|เข็มฉีดยา
+7	🩸		drop of blood|bleed|blood|donation|drop|injury|medicine|menstruation	หยดเลือด|บริจาคเลือด|บาดเจ็บ|ประจำเดือน|ยา|หยด|เมนส์|แผล
+7	💊		pill|doctor|drugs|medicated|medicine|pills|sick|vitamin	ยาเม็ด|ป่วย|ยา|หมอ|เม็ด|แคปซูล|ไวตามิน
+7	🩹		adhesive bandage|adhesive|bandage	พลาสเตอร์ปิดแผล|ติด|พลาสเตอร์|แปะ|แผล
+7	🩼		crutch|aid|cane|disability|help|hurt|injured|mobility|stick	ไม้เท้าค้ำยัน|ขา|ช่วยเหลือ|บาดเจ็บ|ป่วย|พิการ|อุบัติเหตุ|ไม้เท้า
+7	🩺		stethoscope|doctor|heart|medicine	เครื่องฟังตรวจ|ยา|หมอ|หัวใจ|หูฟัง|แพทย์
+7	🩻		x-ray|bones|doctor|medical|skeleton|skull|xray	เอ็กซ์เรย์|กระดูก|ซี่โครง|ปอด|หมอ|แพทย์
+7	🚪		door|back|closet|front	ประตู|ประตู
+7	🛗		elevator|accessibility|hoist|lift	ลิฟต์|การช่วยการเข้าถึง|รอก
+7	🪞		mirror|makeup|reflection|reflector|speculum	กระจก|สะท้อน|เครื่องถ่างตรวจ|เงา|แต่งหน้า
+7	🪟		window|air|frame|fresh|opening|transparent|view	หน้าต่าง|กรอบ|การเปิด|ภาพทิวทัศน์|อากาศบริสุทธิ์|โปร่งใส
+7	🛏️		bed|hotel|sleep	เตียง|หลับ|โรงแรม
+7	🛋️		couch and lamp|couch|hotel|lamp	โซฟากับโคมไฟ|โคมไฟ|โซฟา|โรงแรม
+7	🪑		chair|seat|sit	เก้าอี้|ที่นั่ง|ไม้
+7	🚽		toilet|bathroom	โถส้วม|ห้องน้ำ
+7	🪠		plunger|cup|force|plumber|poop|suction|toilet	ที่ปั๊มชักโครก|ชักโครก|ช่างประปา|ดูดส้วม|ท่อน้ำทิ้ง|ปั๊ม|ส้วม|ห้องน้ำ|แรง
+7	🚿		shower|water	ฝักบัว|น้ำ
+7	🛁		bathtub|bath	อ่างอาบน้ำ|อาบน้ำ|อ่าง
+7	🪤		mouse trap|bait|cheese|lure|mouse|mousetrap|snare|trap	กับดักหนู|กับดัก|ชีส|ล่อ|หนู|เหยื่อ
+7	🪒		razor|sharp|shave	ใบมีดโกน|คม|โกนหนวด|ใบมีด
+7	🧴		lotion bottle|bottle|lotion|moisturizer|shampoo|sunscreen	ขวดโลชั่น|ขวด|ครีมกันแดด|บำรุงผิว|มอยเจอร์ไรเซอร์|แชมพู|โลชั่น
+7	🧷		safety pin|diaper|pin|punk|rock|safety	เข็มกลัดซ่อนปลาย|ความปลอดภัย|ผ้าอ้อม|พั้งค์|ร็อค|เข็มกลัด
+7	🧹		broom|cleaning|sweeping|witch	ไม้กวาด|กวาดบ้าน|ทำความสะอาด|แม่มด
+7	🧺		basket|farming|laundry|picnic	ตะกร้า|ซักผ้า|ทำฟาร์ม|ปิคนิก
+7	🧻		roll of paper|paper|roll|toilet|towels	กระดาษชำระ|ทิชชู่|ม้วน|ห้องน้ำ
+7	🪣		bucket|cask|pail|vat	ถัง|ถังขนาดใหญ่|ถังน้ำ|ภาชนะใส่น้ำขนาดใหญ่
+7	🧼		soap|bar|bathing|clean|cleaning|lather|soapdish	สบู่|ก้อน|ทำความสะอาด|ฟอง|ล้าง|อาบน้ำ
+7	🫧		bubbles|bubble|burp|clean|floating|pearl|soap|underwater	ฟอง|ลอย|สบู่|สะอาด|อากาศ|เรอ|ใต้น้ำ|ไข่มุก
+7	🪥		toothbrush|bathroom|brush|clean|dental|hygiene|teeth|toiletry	แปรงสีฟัน|ฟัน|สะอาด|สุขอนามัย|ห้องน้ำ|อาบ|แปรง
+7	🧽		sponge|absorbing|cleaning|porous|soak	ฟองน้ำ|ดูดซึม|ทำความสะอาด|รูพรุน|ล้างจาน|อาบน้ำ
+7	🧯		fire extinguisher|extinguish|extinguisher|fire|quench	ที่ดับเพลิง|ดับไฟ|ถังดับเพลิง|เคมี|แรงดัน|ไหม้
+7	🛒		shopping cart|cart|shopping|trolley	รถเข็น|จ่าย|ช็อปปิ้ง|ซื้อ|ตะกร้า
+7	🚬		cigarette|smoking	ป้ายสูบบุหรี่|ควัน|บุหรี่|ปอด|มะเร็ง|สูบ
+7	⚰️		coffin|dead|death|vampire	โลงศพ|ความตาย
+7	🪦		headstone|cemetery|dead|grave|graveyard|memorial|rip|tomb|tombstone	แผ่นหินจารึก|ตาย|ป่าช้า|ป้ายสุสาน|สู่สุคติ|หลุมศพ|เสียชีวิต
+7	⚱️		funeral urn|ashes|death|funeral|urn	โกศกระดูก|กระดูก|ความตาย|งานศพ|โกศ
+7	🧿		nazar amulet|amulet|bead|blue|charm|evil-eye|nazar|talisman	เครื่องราง|ของขลัง|นัยน์ตาปีศาจ|ยันต์|ลูกปัด|สีน้ำเงิน|สีฟ้า
+7	🪬		hamsa|Fatima|Mary|Miriam|amulet|fortune|guide|hand|palm|protect|protection	มือฮัมซา|การปกป้อง|พระแม่มารีย์|ฟาติมา|มิเรียม|มือ|หมอดู|เครื่องราง|โชคชะตา|โชคลาภ
+7	🗿		moai|face|moyai|statue|stoneface|travel	รูปปั้นโมไอ|รูปปั้น|หน้า|โมไอ
+7	🪧		placard|card|demonstration|notice|picket|plaque|protest|sign	ป้ายประกาศ|การ์ด|ถือป้าย|ประกาศ|ประท้วง|รั้ว|สาธิต|เครื่องหมาย
+7	🪪		identification card|ID|card|credentials|document|identification|license|security	บัตรประชาชน|ข้อมูล|ความปลอดภัย|บัตรประจำตัว|เอกสาร|ใบขับขี่|ใบอนุญาต|ไอดี
+8	🏧		ATM sign|ATM|automated|bank|cash|money|sign|teller	เอทีเอ็ม|ธนาคาร|ฝาก-ถอน|อัตโนมัติ|เครื่องกดเงิน|เงิน
+8	🚮		litter in bin sign|bin|litter|litterbin|sign	ทิ้งขยะให้ลงถัง|ป้ายถังขยะ
+8	🚰		potable water|drinking|potable|water	น้ำดื่ม|ก๊อก|ก๊อกน้ำ
+8	♿		wheelchair symbol|access|handicap|symbol|wheelchair	รถเข็นผู้ป่วย|คนพิการ
+8	🚹		men’s room|WC|bathroom|lavatory|man|men’s|restroom|room|toilet	ห้องน้ำชาย|ผู้ชาย|สุขภัณฑ์|สุขา|ห้องชาย|ห้องน้ำ
+8	🚺		women’s room|WC|bathroom|lavatory|restroom|room|toilet|woman|women’s	ห้องน้ำหญิง|ผู้หญิง|สัญลักษณ์ผู้หญิง|สุขภัณฑ์|สุขา|ห้องน้ำ|ห้องหญิง
+8	🚻		restroom|WC|bathroom|lavatory|toilet	ห้องน้ำ|สุขภัณฑ์
+8	🚼		baby symbol|baby|changing|symbol	ป้ายทารก|ที่เปลี่ยนผ้าอ้อมเด็ก
+8	🚾		water closet|WC|bathroom|closet|lavatory|restroom|toilet|water	ป้ายห้องน้ำ|ห้องน้ำ
+8	🛂		passport control|control|passport	ตรวจพาสปอร์ต|พาสปอร์ต
+8	🛃		customs|packing	ศุลกากร|ภาษี
+8	🛄		baggage claim|arrived|baggage|bags|case|checked|claim|journey|packing|plane|ready|travel|trip	รับสัมภาระ|กระเป๋า|ท่องเที่ยว|สัมภาระ|เดินทาง|โหลด
+8	🛅		left luggage|baggage|case|left|locker|luggage	บริการฝากกระเป๋า|กระเป๋า|รับฝาก|ล็อกเกอร์
+8	⚠️		warning|caution	ป้ายระวัง|ป้าย|ระวัง
+8	🚸		children crossing|child|children|crossing|pedestrian|traffic	เด็กๆ ข้ามถนน|การจราจร|ข้าม|คน|ถนน|ป้าย|เดินเท้า|เด็ก|โรงเรียน
+8	⛔		no entry|do|entry|fail|forbidden|no|not|pass|prohibited|traffic	ป้ายห้ามเข้า|การจราจร|ป้าย|หยุด|หวงห้าม|ห้ามเข้า
+8	🚫		prohibited|entry|forbidden|no|not|smoke	ป้ายหวงห้าม|ห้ามเข้า
+8	🚳		no bicycles|bicycle|bicycles|bike|forbidden|no|not|prohibited	ห้ามจักรยาน|จราจร|จักรยาน|ทางเท้า|ห้าม
+8	🚭		no smoking|forbidden|no|not|prohibited|smoke|smoking	ป้ายห้ามสูบบุหรี่|ห้ามสูบบุหรี่
+8	🚯		no littering|forbidden|litter|littering|no|not|prohibited	ห้ามทิ้งขยะ|ป้ายห้ามทิ้งขยะ
+8	🚱		non-potable water|dry|non-drinking|non-potable|prohibited|water	ห้ามดื่มน้ำ|ดื่ม|น้ำ|ห้าม
+8	🚷		no pedestrians|forbidden|no|not|pedestrian|pedestrians|prohibited	ห้ามคนเดินเท้า|คนเดินเท้า|ห้าม|ห้ามเดิน|ไม่มีคนเดินเท้า
+8	📵		no mobile phones|cell|forbidden|mobile|no|not|phone|phones|prohibited|telephone	ห้ามใช้โทรศัพท์|มือถือ|ห้าม|ห้ามมือถือ|ห้ามโทรศัพท์|โทรศัพท์
+8	🔞		no one under eighteen|18|age|eighteen|forbidden|no|not|one|prohibited|restriction|underage	ห้ามอายุต่ำกว่า 18 ปี|18|สิบแปด|ห้าม|อายุ|อายุไม่ถึง
+8	☢️		radioactive|sign	กัมมันตรังสี|กัมมันตภาพรังสี|พิษ|สารเคมี
+8	☣️		biohazard|sign	เชื้อโรคอันตราย|อันตราย|เชื้อโรค
+8	⬆️		up arrow|arrow|cardinal|direction|north|up	ลูกศรชี้ขึ้น|ทิศทาง|ลูกศร|เหนือ
+8	↗️		up-right arrow|arrow|direction|intercardinal|northeast|up-right	ลูกศรชี้มุมขวาบน|ตะวันออกเฉียงเหนือ|ทิศทาง|มุมขวาบน|ลูกศร
+8	➡️		right arrow|arrow|cardinal|direction|east|right	ลูกศรชี้ไปทางขวา|ตะวันออก|ทิศทาง|ลูกศร
+8	↘️		down-right arrow|arrow|direction|down-right|intercardinal|southeast	ลูกศรชี้มุมขวาล่าง|ตะวันออกเฉียงใต้|ทิศทาง|ลูกศร
+8	⬇️		down arrow|arrow|cardinal|direction|down|south	ลูกศรชี้ลง|ทิศทาง|ลง|ลูกศร|ใต้
+8	↙️		down-left arrow|arrow|direction|down-left|intercardinal|southwest	ลูกศรชี้มุุมซ้ายล่าง|ชี้ลง|ตะวันตกเฉียงใต้|ทิศทาง|มุมซ้ายล่าง|ลูกศร
+8	⬅️		left arrow|arrow|cardinal|direction|left|west	ลูกศรชี้ไปทางซ้าย|ตะวันตก|ทิศทาง|ลูกศร
+8	↖️		up-left arrow|arrow|direction|intercardinal|northwest|up-left	ลูกศรชี้มุมซ้ายบน|ตะวันตกเฉียงเหนือ|ทิศทาง|ลูกศร
+8	↕️		up-down arrow|arrow|up-down	ลูกศรชี้ขึ้นลง|ขี้น|ลง|ลูกศร
+8	↔️		left-right arrow|arrow|left-right	ลูกศรชี้ซ้ายขวา|ขวา|ซ้าย|ลูกศร
+8	↩️		right arrow curving left|arrow|curving|left|right	ลูกศรวนซ้าย|ซ้าย|ลูกศร|วน
+8	↪️		left arrow curving right|arrow|curving|left|right	ลูกศรวนขวา|ขวา|ลูกศร|วน
+8	⤴️		right arrow curving up|arrow|curving|right|up	ลูกศรโค้งขึ้น|ขี้น|ลูกศร
+8	⤵️		right arrow curving down|arrow|curving|down|right	ลูกศรโค้งลง|ลง|ลูกศร
+8	🔃		clockwise vertical arrows|arrow|arrows|clockwise|refresh|reload|vertical	สัญลักษณ์โหลดซ้ำ|ซ้ำ|ตามเข็มนาฬิกา|ลูกศร|โหลด
+8	🔄		counterclockwise arrows button|again|anticlockwise|arrow|arrows|button|counterclockwise|deja|refresh|rewindershins|vu	ลูกศรทวนเข็มนาฬิกา|ทวนเข็มนาฬิกา|ลูกศร
+8	🔙		BACK arrow|BACK|arrow	กลับ|ลูกศร|ลูกศรกลับ
+8	🔚		END arrow|END|arrow	สิ้นสุด|ลูกศร|ลูกศรสิ้นสุด
+8	🔛		ON! arrow|ON!|arrow|mark	เปิด|ลูกศร
+8	🔜		SOON arrow|SOON|arrow|brb|omw	สัญลักษณ์เร็วๆ นี้|ขวา|ลูกศร|สัญลักษณ์|เร็วๆ นี้
+8	🔝		TOP arrow|TOP|arrow|homie|up	สัญลักษณ์บน|ชี้ขึ้น|บนสุด|ลูกศร|สัญลักษณ์
+8	🛐		place of worship|place|pray|religion|worship	ที่บูชา|บูชา|ศาสนา|สักการะ
+8	⚛️		atom symbol|atheist|atom|symbol	อะตอม|อเทวนิยม
+8	🕉️		om|Hindu|religion	เครื่องหมายโอม|ศาสนา|ฮินดู
+8	✡️		star of David|David|Jew|Jewish|judaism|religion|star	สตาร์ออฟเดวิด|ดาว|ดาวิด|ยิว|ยูดาย|ศาสนา
+8	☸️		wheel of dharma|Buddhist|dharma|religion|wheel	ธรรมจักร|จักร|ธรรมะ|พุทธ|ศาสนา
+8	☯️		yin yang|difficult|lives|religion|tao|taoist|total|yang|yin|yinyang	หยินหยาง|ลัทธิ|เต๋า
+8	✝️		latin cross|Christian|christ|cross|latin|religion	ไม้กางเขนละติน|คริสต์|ศาสนา|ไม้กางเขน
+8	☦️		orthodox cross|Christian|cross|orthodox|religion	ไม้กางเขนออร์โธดอกซ์|คริสต์|ศาสนา|ไม้กางเขน
+8	☪️		star and crescent|Muslim|crescent|islam|ramadan|religion|star	พระจันทร์เสี้ยวและดาว|มุสลิม|ศาสนา|อิสลาม
+8	☮️		peace symbol|healing|peace|peaceful|symbol	เครื่องหมายสันติภาพ|สันติ|สันติภาพ|สันติสุข
+8	🕎		menorah|candelabrum|candlestick|hanukkah|jewish|judaism|religion	เชิงเทียน 7 กิ่ง|ศาสนา|เชิงเทียน|เทียน
+8	🔯		dotted six-pointed star|dotted|fortune|jewish|judaism|six-pointed|star	ดาว 6 แฉก|จุด|ดาว|ศาสนายิว|แฉก|โชคชะตา
+8	🪯		khanda|Deg|Fateh|Khalsa|Khanda|Sikh|Sikhism|Tegh|religion	ขัณฑา|ขาลสา|ซิกข์|ฟาเตห|ศาสนา|อินเดีย|เกศ|เตฆห
+8	♈		Aries|horoscope|ram|zodiac	ราศีเมษ|จักรราศี
+8	♉		Taurus|bull|horoscope|ox|zodiac	ราศีพฤษภ|จักรราศี
+8	♊		Gemini|horoscope|twins|zodiac	ราศีเมถุน|จักรราศี
+8	♋		Cancer|crab|horoscope|zodiac	ราศีกรกฎ|จักรราศี
+8	♌		Leo|horoscope|lion|zodiac	ราศีสิงห์|จักรราศี
+8	♍		Virgo|horoscope|zodiac	ราศีกันย์|จักรราศี
+8	♎		Libra|balance|horoscope|justice|scales|zodiac	ราศีตุลย์|จักรราศี
+8	♏		Scorpio|Scorpius|horoscope|scorpion|zodiac	ราศีพิจิก|จักรราศี
+8	♐		Sagittarius|archer|horoscope|zodiac	ราศีธนู|จักรราศี
+8	♑		Capricorn|goat|horoscope|zodiac	ราศีมังกร|จักรราศี
+8	♒		Aquarius|bearer|horoscope|water|zodiac	ราศีกุมภ์|จักรราศี
+8	♓		Pisces|fish|horoscope|zodiac	ราศีมีน|จักรราศี
+8	⛎		Ophiuchus|bearer|serpent|snake|zodiac	กลุ่มดาวคนแบกงู|จักรราศี
+8	🔀		shuffle tracks button|arrow|button|crossed|shuffle|tracks	ลูกศรไขว้|ลูกศร|ไขว้
+8	🔁		repeat button|arrow|button|clockwise|repeat	เล่นซ้ำ|ซ้ำ|ตามเข็มนาฬิกา|ลูกศร|ลูกศรตามเข็มนาฬิกา
+8	🔂		repeat single button|arrow|button|clockwise|once|repeat|single	เล่นซ้ำเพลงเดียว|ครั้งเดียว|ตามเข็มนาฬิกา|ปุ่ม|ลูกศร|หนึ่ง|เล่นซ้ำ
+8	▶️		play button|arrow|button|play|right|triangle	เล่น|ขวา|ลูกศร|สามเหลี่ยม
+8	⏩		fast-forward button|arrow|button|double|fast|fast-forward|forward	เร่งไปข้างหน้า|2 เท่า|ลูกศร|เร็ว
+8	⏭️		next track button|arrow|button|next|scene|track|triangle	เล่นแทร็กถัดไป|ฉาก|ถัดไป|ลูกศร|สามเหลี่ยม|แทร็ก
+8	⏯️		play or pause button|arrow|button|pause|play|right|triangle	เล่นหรือหยุดชั่วคราว|ขวา|ลูกศร|สามเหลี่ยม|หยุดชั่วคราว|เล่น
+8	◀️		reverse button|arrow|button|left|reverse|triangle	ย้อนกลับ|ซ้าย|ลูกศร|สามเหลี่ยม
+8	⏪		fast reverse button|arrow|button|double|fast|reverse|rewind	ถอยกลับ|กรอกลับ|ขวา|ลูกศร|สามเหลี่ยม
+8	⏮️		last track button|arrow|button|last|previous|scene|track|triangle	ปุ่มแทร็กก่อนหน้า|ก่อนหน้า|ฉาก|ลูกศร|สามเหลี่ยม|แทร็ก
+8	🔼		upwards button|arrow|button|red|up|upwards	ปุ่มสามเหลี่ยมขึ้น|ปุ่ม|ลูกศร|สีแดง
+8	⏫		fast up button|arrow|button|double|fast|up	ลูกศรขึ้น|ชั้น|ชี้ขึ้น|ปุ่ม|ลูกศร|สองเท่า|สัญลักษณ์|เร็ว
+8	🔽		downwards button|arrow|button|down|downwards|red	ปุ่มสามเหลี่ยมลง|ปุ่ม|ลง|ลูกศร|สามเหลี่ยมลง|สีแดง
+8	⏬		fast down button|arrow|button|double|down|fast	ลูกศรลง|ปุ่ม|ลง|ลูกศร
+8	⏸️		pause button|bar|button|double|pause|vertical	ปุ่มหยุุดชั่วคราว|ปุ่ม|หยุดชั่วคราว|แนวตั้ง
+8	⏹️		stop button|button|square|stop	ปุ่มหยุด|สี่เหลี่ยม|หยุด
+8	⏺️		record button|button|circle|record	ปุ่มอัด|บันทึก|ปุ่ม|วงกลม|อัด
+8	⏏️		eject button|button|eject	ปุ่มดีดออก|ดีดออก|ปฏิเสธ|ปุ่ม|อีเจ็กต์
+8	🎦		cinema|camera|film|movie	โรงภาพยนตร์|หนัง|โรงหนัง
+8	🔅		dim button|brightness|button|dim|low	แสงสว่างน้อย|ความสว่าง
+8	🔆		bright button|bright|brightness|button|light	แสงสว่างมาก|ความสว่าง
+8	📶		antenna bars|antenna|bar|bars|cell|communication|mobile|phone|signal|telephone	สัญญาณมือถือ|มือถือ|สัญญาณ|โทรศัพท์
+8	🛜		wireless|broadband|computer|connectivity|hotspot|internet|network|router|smartphone|wi-fi|wifi|wlan	ไร้สาย|การเชื่อมต่อ|คอมพิวเตอร์|บรอดแบนด์|สมาร์ทโฟน|อินเทอร์เน็ต|ฮอตสปอต|เครือข่าย|เน็ต|เราเตอร์
+8	📳		vibration mode|cell|communication|mobile|mode|phone|telephone|vibration	โหมดสั่น|โทรศัพท์มือถือ
+8	📴		mobile phone off|cell|mobile|off|phone|telephone	ปิดมือถือ|ปิด|ปิดเครื่อง|มือถือ|โทรศัพท์
+8	♀️		female sign|female|sign|woman	สัญลักษณ์เพศหญิง|ผู้หญิง
+8	♂️		male sign|male|man|sign	สัญลักษณ์เพศชาย|ผู้ชาย
+8	⚧️		transgender symbol|symbol|transgender	สัญลักษณ์คนข้ามเพศ|คนข้ามเพศ
+8	✖️		multiply|cancel|multiplication|sign|x|×	คูณ|x|×|การคูณ|ยกเลิก|เครื่องหมาย|เครื่องหมายคูณ
+8	➕		plus|+	บวก|+|คณิต|เครื่องหมาย|เครื่องหมายบวก
+8	➖		minus|-|heavy|math|sign|−	ลบ|-|คณิต|เครื่องหมาย|เครื่องหมายลบ|−
+8	➗		divide|division|heavy|math|sign|÷	หาร|÷|คณิต|เครื่องหมาย|เครื่องหมายหาร
+8	🟰		heavy equals sign|answer|equal|equality|equals|heavy|math|sign	เครื่องหมายเท่ากับตัวหนา|คณิต|ความเท่าเทียม|คำตอบ|ตัวหนา|เครื่องหมาย|เท่ากับ
+8	♾️		infinity|forever|unbounded|universal	ไม่มีที่สิ้นสุด|ตลอดกาล|ตลอดไป|ไม่มีขอบเขต
+8	‼️		double exclamation mark|!|!!|bangbang|double|exclamation|mark|punctuation	เครื่องหมายอัศเจรีย์คู่|!|!!|ตกใจ|ปังปัง|วรรคตอน|อัศเจรีย์|อัศเจรีย์คู่|เครื่องหมาย
+8	⁉️		exclamation question mark|!|!?|?|exclamation|interrobang|mark|punctuation|question	เครื่องหมายอัศเจรีย์และคำถาม|!|!?|?|คำถาม|ตกใจ|วรรคตอน|อัศเจรีย์|อัศเจรีย์และคำถาม|เครื่องหมาย
+8	❓		red question mark|?|mark|punctuation|question|red	เครื่องหมายคำถาม|?|คำถาม|เครื่องหมาย|เครื่องหมายวรรคตอน
+8	❔		white question mark|?|mark|outlined|punctuation|question|white	เครื่องหมายคำถามสีขาว|?|คำถาม|เครื่องหมาย|เครื่องหมายวรรคตอน
+8	❕		white exclamation mark|!|bang|exclamation|mark|outlined|punctuation|white	เครื่องหมายอัศเจรีย์สีขาว|!|ตกใจ|วรรคตอน|สีขาว|อัศเจรีย์|เครื่องหมาย
+8	❗		red exclamation mark|!|bang|exclamation|mark|punctuation|red	เครื่องหมายอัศเจรีย์สีแดง|!|ตกใจ|วรรคตอน|สีแดง|อัศเจรีย์|เครื่องหมาย
+8	〰️		wavy dash|dash|punctuation|wavy	เส้นคลื่น|คลื่น|เครื่องหมาย|เส้น
+8	💱		currency exchange|bank|currency|exchange|money	การแลกเปลี่ยนเงิน|ธนาคาร|สกุลเงิน|เงิน|แลกเปลี่ยน
+8	💲		heavy dollar sign|billion|cash|charge|currency|dollar|heavy|million|money|pay|sign	สัญลักษณ์ดอลลาร์|จ่าย|ดอลลาร์|ล้าน|สกุลเงิน|สัญลักษณ์|เงิน|เงินสด
+8	⚕️		medical symbol|aesculapius|medical|medicine|staff|symbol	เครื่องหมายการแพทย์|การแพทย์|คทางูไขว้|แอสคูลาปิอุส|ไม้เท้า
+8	♻️		recycling symbol|recycle|recycling|symbol	สัญลักษณ์รีไซเคิล|ป้าย|รีไซเคิล|สัญลักษณ์
+8	⚜️		fleur-de-lis|knights	สัญลักษณ์ดอกลิลลี่|ดอกไม้|ลิลลี่|สัญลักษณ์|อัศวิน|ไอริส
+8	🔱		trident emblem|anchor|emblem|poseidon|ship|tool|trident	ฉมวก|ตรา|สมอ|สามง่าม|เครื่องมือ|เรือ
+8	📛		name badge|badge|name	ป้ายชื่อ|ชื่อ|ป้าย
+8	🔰		Japanese symbol for beginner|Japanese|beginner|chevron|green|leaf|symbol|tool|yellow	สัญลักษณ์มือใหม่หัดขับ|ญี่ปุ่น|บั้ง|มือใหม่|สัญลักษณ์|หัดขับ|เขียว|เครื่องมือ|เหลือง|ใบไม้
+8	⭕		hollow red circle|circle|heavy|hollow|large|o|red	วงกลมกลวงสีแดง|กลวง|วงกลม|สีแดง|ใหญ่
+8	✅		check mark button|button|check|checked|checkmark|complete|completed|done|fixed|mark|tick|✓	ปุ่มเครื่องหมายถูก|กา|ติ๊ก|ถูก|ถูกต้อง|ปุ่ม|เครื่องหมาย|เช็ค|เรียบร้อย|เสร็จแล้ว|✓
+8	☑️		check box with check|ballot|box|check|checked|done|off|tick|✓	กล่องกาเครื่องหมายมีเครื่องหมายถูก|กล่อง|กา|ถูก|ถูกต้อง|เครื่องหมาย|เช็ค|เรียบร้อย|เลือก|เสร็จแล้ว|✓
+8	✔️		check mark|check|checked|checkmark|done|heavy|mark|tick|✓	เครื่องหมายถูก|ติ๊ก|ถูก|หนา|เครื่องหมาย|เช็ค|เลือก|เสร็จแล้ว|✓
+8	❌		cross mark|cancel|cross|mark|multiplication|multiply|x|×	เครื่องหมายกากบาท|กากบาท|คูณ|ยกเลิก|เครื่องหมาย
+8	❎		cross mark button|button|cross|mark|multiplication|multiply|square|x|×	ปุ่มเครื่องหมายกากบาท|x|×|กากบาท|สี่เหลี่ยม|เครื่องหมาย
+8	➰		curly loop|curl|curly|loop	ห่วง|วง
+8	➿		double curly loop|curl|curly|double|loop	ห่วง 2 รู|ห่วง|เส้นโค้ง
+8	〽️		part alternation mark|alternation|mark|part	เครื่องหมายเปลี่ยนท่อน|ท่อน|เครื่องหมาย
+8	✳️		eight-spoked asterisk|*|asterisk|eight-spoked	ดอกจัน 8 ซี่|*|ดอกจัน|เครื่องหมาย|แปดซี่|แปดแฉก
+8	✴️		eight-pointed star|*|eight-pointed|star	ดาว 8 แฉก|*|ดาว
+8	❇️		sparkle|*	เปล่งประกาย|*|ประกาย
+8	©️		copyright|C	ลิขสิทธิ์|สงวน|สัญลักษณ์|เครื่องหมาย
+8	®️		registered|R	จดทะเบียน|สัญลักษณ์|เครื่องหมาย
+8	™️		trade mark|TM|mark|trade|trademark	เครื่องหมายการค้า|ป้ายเครื่องหมายการค้า
+8	🫟		splatter|drip|holi|ink|liquid|mess|paint|spill|stain	กระเด็น|กระเซ็น|ของเหลว|รอย|สี|หก|หมึก|หยด|เลอะ
+8	#️⃣		keycap: #|keycap	ปุ่มกดเลข: #|ปุ่มกดเลข
+8	*️⃣		keycap: *|keycap	ปุ่มกดเลข: *|ปุ่มกดเลข
+8	0️⃣		keycap: 0|0|keycap|zero	ปุ่มกดเลข: 0|0|ปุ่มกดเลข|ศูนย์
+8	1️⃣		keycap: 1|1|keycap|one	ปุ่มกดเลข: 1|1|ปุ่มกดเลข|หนึ่ง
+8	2️⃣		keycap: 2|2|keycap|two	ปุ่มกดเลข: 2|2|ปุ่มกดเลข|สอง
+8	3️⃣		keycap: 3|3|keycap|three	ปุ่มกดเลข: 3|3|ปุ่มกดเลข|สาม
+8	4️⃣		keycap: 4|4|four|keycap	ปุ่มกดเลข: 4|4|ปุ่มกดเลข|สี่
+8	5️⃣		keycap: 5|5|five|keycap	ปุ่มกดเลข: 5|5|ปุ่มกดเลข|ห้า
+8	6️⃣		keycap: 6|6|keycap|six	ปุ่มกดเลข: 6|6|ปุ่มกดเลข|หก
+8	7️⃣		keycap: 7|7|keycap|seven	ปุ่มกดเลข: 7|7|ปุ่มกดเลข|เจ็ด
+8	8️⃣		keycap: 8|8|eight|keycap	ปุ่มกดเลข: 8|8|ปุ่มกดเลข|แปด
+8	9️⃣		keycap: 9|9|keycap|nine	ปุ่มกดเลข: 9|9|ปุ่มกดเลข|เก้า
+8	🔟		keycap: 10|keycap	ปุ่มกดเลข: 10|ปุ่มกดเลข
+8	🔠		input latin uppercase|ABCD|input|latin|letters|uppercase	อักษรตัวพิมพ์ใหญ่|ภาษาอังกฤษ|อักษรตัวใหญ่
+8	🔡		input latin lowercase|abcd|input|latin|letters|lowercase	อักษรตัวพิมพ์เล็ก|ภาษาอังกฤษ|อักษรตัวเล็ก
+8	🔢		input numbers|1234|input|numbers	หมายเลข|1234|ตัวเลข
+8	🔣		input symbols|%|&|input|symbols|♪|〒	สัญลักษณ์|เครื่องหมาย
+8	🔤		input latin letters|abc|alphabet|input|latin|letters	ตัวอักษรภาษาอังกฤษ|ตัวอักษร|อักษรละติน|เอบีซี
+8	🅰️		A button (blood type)|blood|button|type	เลือดกรุ๊ปเอ|กรุ๊ปเลือด|กรุ๊ปเอ
+8	🆎		AB button (blood type)|AB|blood|button|type	เลือดกรุ๊ปเอบี|กรุ๊ปเลือด|กรุ๊ปเลือดเอบี|กรุ๊ปเอบี
+8	🅱️		B button (blood type)|B|blood|button|type	เลือดกรุ๊ปบี|กรุ๊ปบี|ชนิด|ปุ่ม|เลือด
+8	🆑		CL button|CL|button	ลบข้อมูล|สัญลักษณ์ลบ
+8	🆒		COOL button|COOL|button	เย็น|สัญลักษณ์ความเย็น
+8	🆓		FREE button|FREE|button	ฟรี|สัญลักษณ์ฟรี|ไม่มีค่าใช้จ่าย
+8	ℹ️		information|I	แหล่งข้อมูล|ข้อมูล|ที่มา|แหล่ง
+8	🆔		ID button|ID|button|identity	หมายเลขประจำตัว|รหัสประจำตัว|สัญลักษณ์หมายเลขประจำตัว
+8	Ⓜ️		circled M|M|circle|circled	ตัวเอ็มในวงกลม|ตัวเอ็ม|ละติน|วงกลม|อักษร|อังกฤษ|โรมัน
+8	🆕		NEW button|NEW|button	ใหม่|สัญลักษณ์ใหม่
+8	🆖		NG button|NG|button	ปุ่มเอ็นจี|ปุ่ม|ละติน|สัญลักษณ์|อักษร|อังกฤษ|เอ็นจี|โรมัน
+8	🅾️		O button (blood type)|O|blood|button|type	เลือดกรุ๊ปโอ|กรุ๊ปเลือด|กรุ๊ปโอ
+8	🆗		OK button|OK|button|okay	โอเค|ตกลง|สัญลักษณ์โอเค
+8	🅿️		P button|P|button|parking	ที่จอดรถ|จอดรถ
+8	🆘		SOS button|SOS|button|help	ช่วยด้วย|ขอความช่วยเหลือ|สัญลักษณ์ขอความช่วยเหลือ
+8	🆙		UP! button|UP|UP!|button|mark	ขึ้น|สัญลักษณ์ขึ้น
+8	🆚		VS button|VS|button|versus	ต่อสู้กับ|สัญลักษณ์ต่อสู้กับ
+8	🈁		Japanese “here” button|Japanese|button|here|katakana	ภาษาญี่ปุ่นคำว่า “ที่นี่”|คะตะกะนะ|ที่นี่|ปุ่ม|ภาษาญี่ปุ่น
+8	🈂️		Japanese “service charge” button|Japanese|button|charge|katakana|service	ภาษาญี่ปุ่นคำว่า “ค่าบริการ”|คะตะกะนะ|ค่าบริการ|ภาษาญี่ปุ่นคำว่าซะ
+8	🈷️		Japanese “monthly amount” button|Japanese|amount|button|ideograph|monthly	ภาษาญี่ปุ่นคำว่า “จำนวนต่อเดือน”|จำนวน|ตัวอักษรจีน|ปุ่ม|พระจันทร์|ภาษาญี่ปุ่น|รายเดือน
+8	🈶		Japanese “not free of charge” button|Japanese|button|charge|free|ideograph|not	ภาษาญี่ปุ่นคำว่า “คิดค่าใช้จ่าย”|ค่าใช้จ่าย|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่นมี
+8	🈯		Japanese “reserved” button|Japanese|button|ideograph|reserved	ภาษาญี่ปุ่นคำว่า “จองแล้ว”|จองแล้ว|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่นชี้นิ้ว
+8	🉐		Japanese “bargain” button|Japanese|bargain|button|ideograph	ภาษาญี่ปุ่นคำว่า “ราคาถูก”|ตัวอักษรจีน|ต่อรอง|ปุ่ม|ภาษาญี่ปุ่นประโยชน์|ราคาถูก
+8	🈹		Japanese “discount” button|Japanese|button|discount|ideograph	ภาษาญี่ปุ่นคำว่า “ส่วนลด”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่นหาร|ส่วนลด
+8	🈚		Japanese “free of charge” button|Japanese|button|charge|free|ideograph	ภาษาญี่ปุ่นคำว่า “ไม่มี”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่นไม่มี|ไม่คิดเงิน
+8	🈲		Japanese “prohibited” button|Japanese|button|ideograph|prohibited	ภาษาญี่ปุ่นคำว่า “ห้าม”|ตัวอักษรจีน|ต้องห้าม|ปุ่ม|ภาษาญี่ปุ่น
+8	🉑		Japanese “acceptable” button|Japanese|acceptable|button|ideograph	ภาษาญี่ปุ่นคำว่า “ยอมรับได้”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|ยอมรับได้
+8	🈸		Japanese “application” button|Japanese|application|button|ideograph	ภาษาญี่ปุ่นคำว่า “ใบสมัคร”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|ใช้|ใบสมัคร
+8	🈴		Japanese “passing grade” button|Japanese|button|grade|ideograph|passing	ภาษาญี่ปุ่นคำว่า “ผ่าน”|ตัวอักษรจีน|ปุ่ม|ผ่าน|ภาษาญี่ปุ่น|เกรด
+8	🈳		Japanese “vacancy” button|Japanese|button|ideograph|vacancy	ภาษาจีนว่างเปล่า|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|ว่างเปล่า
+8	㊗️		Japanese “congratulations” button|Japanese|button|congratulations|ideograph	ภาษาญี่ปุ่นคำว่า “แสดงความยินดี”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|แสดงความยินดี
+8	㊙️		Japanese “secret” button|Japanese|button|ideograph|secret	ภาษาญี่ปุ่นคำว่า “ความลับ”|ความลับ|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น
+8	🈺		Japanese “open for business” button|Japanese|business|button|ideograph|open	ภาษาญี่ปุ่นคำว่า “เปิดทำการ”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|เปิดทำการ
+8	🈵		Japanese “no vacancy” button|Japanese|button|ideograph|no|vacancy	ภาษาญี่ปุ่นคำว่า “เต็ม”|ตัวอักษรจีน|ปุ่ม|ภาษาญี่ปุ่น|สมบูรณ์|เต็ม|ไม่ว่าง
+8	🔴		red circle|circle|geometric|red	วงกลมสีแดง|วงกลม|แดง
+8	🟠		orange circle|circle|orange	วงกลมสีส้ม|วงกลม|สีส้ม
+8	🟡		yellow circle|circle|yellow	วงกลมสีเหลือง|จันทร์|บอล|วงกลม|อาทิตย์|ไฟเหลือง
+8	🟢		green circle|circle|green	วงกลมสีเขียว|วงกลม|สีเขียว|ไฟเขียว
+8	🔵		blue circle|blue|circle|geometric	วงกลมสีน้ำเงิน|น้ำเงิน|วงกลม
+8	🟣		purple circle|circle|purple	วงกลมสีม่วง|วงกลม|สีม่วง
+8	🟤		brown circle|brown|circle	วงกลมสีน้ำตาล|วงกลม|สีน้ำตาล
+8	⚫		black circle|black|circle|geometric	วงกลมสีดำ|วงกลม|สีดำ
+8	⚪		white circle|circle|geometric|white	วงกลมสีขาว|วงกลม|สีขาว
+8	🟥		red square|card|penalty|red|square	สี่เหลี่ยมสีแดง|จัตุรัส|สีแดง|สี่เหลี่ยม|โทษ|ใบแดง
+8	🟧		orange square|orange|square	สี่เหลี่ยมสีส้ม|จัตุรัส|สีส้ม|สี่เหลี่ยม
+8	🟨		yellow square|card|penalty|square|yellow	สี่เหลี่ยมสีเหลือง|จัตุรัส|สีเหลือง|สี่เหลี่ยม|โทษ|ใบเหลือง
+8	🟩		green square|green|square	สี่เหลี่ยมสีเขียว|จัตุรัส|สีเขียว|สี่เหลี่ยม
+8	🟦		blue square|blue|square	สี่เหลี่ยมสีน้ำเงิน|จัตุรัส|สีน้ำเงิน|สี่เหลี่ยม
+8	🟪		purple square|purple|square	สี่เหลี่ยมสีม่วง|จัตุรัส|สีม่วง|สี่เหลี่ยม
+8	🟫		brown square|brown|square	สี่เหลี่ยมสีน้ำตาล|จัตุรัส|สีน้ำตาล|สี่เหลี่ยม
+8	⬛		black large square|black|geometric|large|square	สี่เหลี่ยมใหญ่สีดำ|สี่เหลี่ยม|เรขาคณิต
+8	⬜		white large square|geometric|large|square|white	สี่เหลี่ยมใหญ่สีขาว|สี่เหลี่ยม|เรขาคณิต
+8	◼️		black medium square|black|geometric|medium|square	สี่เหลี่ยมขนาดกลางสีดำ|จัตุรัส|สีดำ|สี่เหลี่ยม|เรขาคณิต
+8	◻️		white medium square|geometric|medium|square|white	สี่เหลี่ยมขนาดกลางสีขาว|สี่เหลี่ยม|เรขาคณิต
+8	◾		black medium-small square|black|geometric|medium-small|square	สี่เหลี่ยมเล็กปานกลางสีดำ|สี่เหลี่ยม|เรขาคณิต
+8	◽		white medium-small square|geometric|medium-small|square|white	สี่เหลี่ยมเล็กปานกลางสีขาว|สี่เหลี่ยม|เรขาคณิต
+8	▪️		black small square|black|geometric|small|square	สี่เหลี่ยมเล็กสีดำ|สี่เหลี่ยม|เรขาคณิต
+8	▫️		white small square|geometric|small|square|white	สี่เหลี่ยมเล็กสีขาว|สี่เหลี่ยม|เรขาคณิต
+8	🔶		large orange diamond|diamond|geometric|large|orange	เพชรใหญ่สีส้ม|สี่เหลี่ยม|เรขาคณิต
+8	🔷		large blue diamond|blue|diamond|geometric|large	เพชรใหญ่สีน้ำเงิน|สี่เหลี่ยม|เรขาคณิต
+8	🔸		small orange diamond|diamond|geometric|orange|small	เพชรเล็กสีส้ม|สีส้ม|เพชร|เรขาคณิต
+8	🔹		small blue diamond|blue|diamond|geometric|small	เพชรเล็กสีน้ำเงิน|สีน้ำเงิน|เพชร|เรขาคณิต
+8	🔺		red triangle pointed up|geometric|pointed|red|triangle|up	สามเหลี่ยมหงายสีแดง|ชี้ขึ้น|สามเหลี่ยม|สีแดง|หงาย|เรขาคณิต
+8	🔻		red triangle pointed down|down|geometric|pointed|red|triangle	สามเหลี่ยมคว่ำสีแดง|คว่ำ|ชี้ลง|สามเหลี่ยม|สีแดง|เรขาคณิต
+8	💠		diamond with a dot|comic|diamond|dot|geometric	ข้าวหลามตัดมีจุดตรงกลาง|ข้าวหลามตัด|เพชร|เรขาคณิต
+8	🔘		radio button|button|geometric|radio	ปุ่มวิทยุ|ปุ่ม|วิทยุ|เรขาคณิต
+8	🔳		white square button|button|geometric|outlined|square|white	ปุ่มสี่เหลี่ยมขอบขาว|ปุ่ม|ปุ่มสี่เหลี่ยมสีขาว|สี่เหลี่ยม
+8	🔲		black square button|black|button|geometric|square	ปุ่มสี่เหลี่ยมขอบดำ|ปุ่ม|ปุ่มสี่เหลี่ยมสีดำ|สี่เหลี่ยม
+9	🏁		chequered flag|checkered|chequered|finish|flag|flags|game|race|racing|sport|win	ธงตราหมากรุก|กีฬา|ชนะ|ตารางหมากรุก|ธง|เส้นชัย|แข่งรถ
+9	🚩		triangular flag|construction|flag|golf|post|triangular	ธงปักตำแหน่ง|ธง|ธงสามเหลี่ยม|ธงแดง
+9	🎌		crossed flags|Japanese|celebration|cross|crossed|flags	ธงไขว้|การฉลอง|ญี่ปุ่น|ธง|ไขว้
+9	🏴		black flag|black|flag|waving	ธงดำ|ธง
+9	🏳️		white flag|flag|waving|white	ธงขาว|ธง
+9	🏳️‍🌈		rainbow flag|bisexual|flag|gay|genderqueer|glbt|glbtq|lesbian|lgbt|lgbtq|lgbtqia|pride|queer|rainbow|trans|transgender	ธงสีรุ้ง|ธง|สายรุ้ง
+9	🏳️‍⚧️		transgender flag|blue|flag|light|pink|transgender|white	ธงคนข้ามเพศ|คนข้ามเพศ|ธง|สีขาว|สีชมพู|สีฟ้า
+9	🏴‍☠️		pirate flag|Jolly|Roger|flag|pirate|plunder|treasure	ธงโจรสลัด|ขุมทรัพย์|จอลลีโรเจอร์|ปล้น|โจรสลัด
+9	🇦🇨		flag: Ascension Island|AC|flag	ธง: เกาะแอสเซนชัน|AC|ธง
+9	🇦🇩		flag: Andorra|AD|flag	ธง: อันดอร์รา|AD|ธง
+9	🇦🇪		flag: United Arab Emirates|AE|flag	ธง: สหรัฐอาหรับเอมิเรตส์|AE|ธง
+9	🇦🇫		flag: Afghanistan|AF|flag	ธง: อัฟกานิสถาน|AF|ธง
+9	🇦🇬		flag: Antigua & Barbuda|AG|flag	ธง: แอนติกาและบาร์บูดา|AG|ธง
+9	🇦🇮		flag: Anguilla|AI|flag	ธง: แองกวิลลา|AI|ธง
+9	🇦🇱		flag: Albania|AL|flag	ธง: แอลเบเนีย|AL|ธง
+9	🇦🇲		flag: Armenia|AM|flag	ธง: อาร์เมเนีย|AM|ธง
+9	🇦🇴		flag: Angola|AO|flag	ธง: แองโกลา|AO|ธง
+9	🇦🇶		flag: Antarctica|AQ|flag	ธง: แอนตาร์กติกา|AQ|ธง
+9	🇦🇷		flag: Argentina|AR|flag	ธง: อาร์เจนตินา|AR|ธง
+9	🇦🇸		flag: American Samoa|AS|flag	ธง: อเมริกันซามัว|AS|ธง
+9	🇦🇹		flag: Austria|AT|flag	ธง: ออสเตรีย|AT|ธง
+9	🇦🇺		flag: Australia|AU|flag	ธง: ออสเตรเลีย|AU|ธง
+9	🇦🇼		flag: Aruba|AW|flag	ธง: อารูบา|AW|ธง
+9	🇦🇽		flag: Åland Islands|AX|flag	ธง: หมู่เกาะโอลันด์|AX|ธง
+9	🇦🇿		flag: Azerbaijan|AZ|flag	ธง: อาเซอร์ไบจาน|AZ|ธง
+9	🇧🇦		flag: Bosnia & Herzegovina|BA|flag	ธง: บอสเนียและเฮอร์เซโกวีนา|BA|ธง
+9	🇧🇧		flag: Barbados|BB|flag	ธง: บาร์เบโดส|BB|ธง
+9	🇧🇩		flag: Bangladesh|BD|flag	ธง: บังกลาเทศ|BD|ธง
+9	🇧🇪		flag: Belgium|BE|flag	ธง: เบลเยียม|BE|ธง
+9	🇧🇫		flag: Burkina Faso|BF|flag	ธง: บูร์กินาฟาโซ|BF|ธง
+9	🇧🇬		flag: Bulgaria|BG|flag	ธง: บัลแกเรีย|BG|ธง
+9	🇧🇭		flag: Bahrain|BH|flag	ธง: บาห์เรน|BH|ธง
+9	🇧🇮		flag: Burundi|BI|flag	ธง: บุรุนดี|BI|ธง
+9	🇧🇯		flag: Benin|BJ|flag	ธง: เบนิน|BJ|ธง
+9	🇧🇱		flag: St. Barthélemy|BL|flag	ธง: เซนต์บาร์เธเลมี|BL|ธง
+9	🇧🇲		flag: Bermuda|BM|flag	ธง: เบอร์มิวดา|BM|ธง
+9	🇧🇳		flag: Brunei|BN|flag	ธง: บรูไน|BN|ธง
+9	🇧🇴		flag: Bolivia|BO|flag	ธง: โบลิเวีย|BO|ธง
+9	🇧🇶		flag: Caribbean Netherlands|BQ|flag	ธง: เนเธอร์แลนด์แคริบเบียน|BQ|ธง
+9	🇧🇷		flag: Brazil|BR|flag	ธง: บราซิล|BR|ธง
+9	🇧🇸		flag: Bahamas|BS|flag	ธง: บาฮามาส|BS|ธง
+9	🇧🇹		flag: Bhutan|BT|flag	ธง: ภูฏาน|BT|ธง
+9	🇧🇻		flag: Bouvet Island|BV|flag	ธง: เกาะบูเว|BV|ธง
+9	🇧🇼		flag: Botswana|BW|flag	ธง: บอตสวานา|BW|ธง
+9	🇧🇾		flag: Belarus|BY|flag	ธง: เบลารุส|BY|ธง
+9	🇧🇿		flag: Belize|BZ|flag	ธง: เบลีซ|BZ|ธง
+9	🇨🇦		flag: Canada|CA|flag	ธง: แคนาดา|CA|ธง
+9	🇨🇨		flag: Cocos (Keeling) Islands|CC|flag	ธง: หมู่เกาะโคโคส (คีลิง)|CC|ธง
+9	🇨🇩		flag: Congo - Kinshasa|CD|flag	ธง: คองโก - กินชาซา|CD|ธง
+9	🇨🇫		flag: Central African Republic|CF|flag	ธง: สาธารณรัฐแอฟริกากลาง|CF|ธง
+9	🇨🇬		flag: Congo - Brazzaville|CG|flag	ธง: คองโก - บราซซาวิล|CG|ธง
+9	🇨🇭		flag: Switzerland|CH|flag	ธง: สวิตเซอร์แลนด์|CH|ธง
+9	🇨🇮		flag: Côte d’Ivoire|CI|flag	ธง: โกตดิวัวร์|CI|ธง
+9	🇨🇰		flag: Cook Islands|CK|flag	ธง: หมู่เกาะคุก|CK|ธง
+9	🇨🇱		flag: Chile|CL|flag	ธง: ชิลี|CL|ธง
+9	🇨🇲		flag: Cameroon|CM|flag	ธง: แคเมอรูน|CM|ธง
+9	🇨🇳		flag: China|CN|flag	ธง: จีน|CN|ธง
+9	🇨🇴		flag: Colombia|CO|flag	ธง: โคลอมเบีย|CO|ธง
+9	🇨🇵		flag: Clipperton Island|CP|flag	ธง: เกาะคลิปเปอร์ตัน|CP|ธง
+9	🇨🇶		flag: Sark|CQ|flag	ธง: ซาร์ก|CQ|ธง
+9	🇨🇷		flag: Costa Rica|CR|flag	ธง: คอสตาริกา|CR|ธง
+9	🇨🇺		flag: Cuba|CU|flag	ธง: คิวบา|CU|ธง
+9	🇨🇻		flag: Cape Verde|CV|flag	ธง: เคปเวิร์ด|CV|ธง
+9	🇨🇼		flag: Curaçao|CW|flag	ธง: คูราเซา|CW|ธง
+9	🇨🇽		flag: Christmas Island|CX|flag	ธง: เกาะคริสต์มาส|CX|ธง
+9	🇨🇾		flag: Cyprus|CY|flag	ธง: ไซปรัส|CY|ธง
+9	🇨🇿		flag: Czechia|CZ|flag	ธง: เช็ก|CZ|ธง
+9	🇩🇪		flag: Germany|DE|flag	ธง: เยอรมนี|DE|ธง
+9	🇩🇬		flag: Diego Garcia|DG|flag	ธง: ดิเอโกการ์เซีย|DG|ธง
+9	🇩🇯		flag: Djibouti|DJ|flag	ธง: จิบูตี|DJ|ธง
+9	🇩🇰		flag: Denmark|DK|flag	ธง: เดนมาร์ก|DK|ธง
+9	🇩🇲		flag: Dominica|DM|flag	ธง: โดมินิกา|DM|ธง
+9	🇩🇴		flag: Dominican Republic|DO|flag	ธง: สาธารณรัฐโดมินิกัน|DO|ธง
+9	🇩🇿		flag: Algeria|DZ|flag	ธง: แอลจีเรีย|DZ|ธง
+9	🇪🇦		flag: Ceuta & Melilla|EA|flag	ธง: เซวตาและเมลียา|EA|ธง
+9	🇪🇨		flag: Ecuador|EC|flag	ธง: เอกวาดอร์|EC|ธง
+9	🇪🇪		flag: Estonia|EE|flag	ธง: เอสโตเนีย|EE|ธง
+9	🇪🇬		flag: Egypt|EG|flag	ธง: อียิปต์|EG|ธง
+9	🇪🇭		flag: Western Sahara|EH|flag	ธง: ซาฮาราตะวันตก|EH|ธง
+9	🇪🇷		flag: Eritrea|ER|flag	ธง: เอริเทรีย|ER|ธง
+9	🇪🇸		flag: Spain|ES|flag	ธง: สเปน|ES|ธง
+9	🇪🇹		flag: Ethiopia|ET|flag	ธง: เอธิโอเปีย|ET|ธง
+9	🇪🇺		flag: European Union|EU|flag	ธง: สหภาพยุโรป|EU|ธง
+9	🇫🇮		flag: Finland|FI|flag	ธง: ฟินแลนด์|FI|ธง
+9	🇫🇯		flag: Fiji|FJ|flag	ธง: ฟิจิ|FJ|ธง
+9	🇫🇰		flag: Falkland Islands|FK|flag	ธง: หมู่เกาะฟอล์กแลนด์|FK|ธง
+9	🇫🇲		flag: Micronesia|FM|flag	ธง: ไมโครนีเซีย|FM|ธง
+9	🇫🇴		flag: Faroe Islands|FO|flag	ธง: หมู่เกาะแฟโร|FO|ธง
+9	🇫🇷		flag: France|FR|flag	ธง: ฝรั่งเศส|FR|ธง
+9	🇬🇦		flag: Gabon|GA|flag	ธง: กาบอง|GA|ธง
+9	🇬🇧		flag: United Kingdom|GB|flag	ธง: สหราชอาณาจักร|GB|ธง
+9	🇬🇩		flag: Grenada|GD|flag	ธง: เกรเนดา|GD|ธง
+9	🇬🇪		flag: Georgia|GE|flag	ธง: จอร์เจีย|GE|ธง
+9	🇬🇫		flag: French Guiana|GF|flag	ธง: เฟรนช์เกียนา|GF|ธง
+9	🇬🇬		flag: Guernsey|GG|flag	ธง: เกิร์นซีย์|GG|ธง
+9	🇬🇭		flag: Ghana|GH|flag	ธง: กานา|GH|ธง
+9	🇬🇮		flag: Gibraltar|GI|flag	ธง: ยิบรอลตาร์|GI|ธง
+9	🇬🇱		flag: Greenland|GL|flag	ธง: กรีนแลนด์|GL|ธง
+9	🇬🇲		flag: Gambia|GM|flag	ธง: แกมเบีย|GM|ธง
+9	🇬🇳		flag: Guinea|GN|flag	ธง: กินี|GN|ธง
+9	🇬🇵		flag: Guadeloupe|GP|flag	ธง: กวาเดอลูป|GP|ธง
+9	🇬🇶		flag: Equatorial Guinea|GQ|flag	ธง: อิเควทอเรียลกินี|GQ|ธง
+9	🇬🇷		flag: Greece|GR|flag	ธง: กรีซ|GR|ธง
+9	🇬🇸		flag: South Georgia & South Sandwich Islands|GS|flag	ธง: เกาะเซาท์จอร์เจียและหมู่เกาะเซาท์แซนด์วิช|GS|ธง
+9	🇬🇹		flag: Guatemala|GT|flag	ธง: กัวเตมาลา|GT|ธง
+9	🇬🇺		flag: Guam|GU|flag	ธง: กวม|GU|ธง
+9	🇬🇼		flag: Guinea-Bissau|GW|flag	ธง: กินี-บิสเซา|GW|ธง
+9	🇬🇾		flag: Guyana|GY|flag	ธง: กายอานา|GY|ธง
+9	🇭🇰		flag: Hong Kong SAR China|HK|flag	ธง: เขตปกครองพิเศษฮ่องกงแห่งสาธารณรัฐประชาชนจีน|HK|ธง
+9	🇭🇲		flag: Heard Island & McDonald Islands|HM|flag	ธง: เกาะเฮิร์ดและหมู่เกาะแมกดอนัลด์|HM|ธง
+9	🇭🇳		flag: Honduras|HN|flag	ธง: ฮอนดูรัส|HN|ธง
+9	🇭🇷		flag: Croatia|HR|flag	ธง: โครเอเชีย|HR|ธง
+9	🇭🇹		flag: Haiti|HT|flag	ธง: เฮติ|HT|ธง
+9	🇭🇺		flag: Hungary|HU|flag	ธง: ฮังการี|HU|ธง
+9	🇮🇨		flag: Canary Islands|IC|flag	ธง: หมู่เกาะคานารี|IC|ธง
+9	🇮🇩		flag: Indonesia|ID|flag	ธง: อินโดนีเซีย|ID|ธง
+9	🇮🇪		flag: Ireland|IE|flag	ธง: ไอร์แลนด์|IE|ธง
+9	🇮🇱		flag: Israel|IL|flag	ธง: อิสราเอล|IL|ธง
+9	🇮🇲		flag: Isle of Man|IM|flag	ธง: เกาะแมน|IM|ธง
+9	🇮🇳		flag: India|IN|flag	ธง: อินเดีย|IN|ธง
+9	🇮🇴		flag: British Indian Ocean Territory|IO|flag	ธง: บริติชอินเดียนโอเชียนเทร์ริทอรี|IO|ธง
+9	🇮🇶		flag: Iraq|IQ|flag	ธง: อิรัก|IQ|ธง
+9	🇮🇷		flag: Iran|IR|flag	ธง: อิหร่าน|IR|ธง
+9	🇮🇸		flag: Iceland|IS|flag	ธง: ไอซ์แลนด์|IS|ธง
+9	🇮🇹		flag: Italy|IT|flag	ธง: อิตาลี|IT|ธง
+9	🇯🇪		flag: Jersey|JE|flag	ธง: เจอร์ซีย์|JE|ธง
+9	🇯🇲		flag: Jamaica|JM|flag	ธง: จาเมกา|JM|ธง
+9	🇯🇴		flag: Jordan|JO|flag	ธง: จอร์แดน|JO|ธง
+9	🇯🇵		flag: Japan|JP|flag	ธง: ญี่ปุ่น|JP|ธง
+9	🇰🇪		flag: Kenya|KE|flag	ธง: เคนยา|KE|ธง
+9	🇰🇬		flag: Kyrgyzstan|KG|flag	ธง: คีร์กีซสถาน|KG|ธง
+9	🇰🇭		flag: Cambodia|KH|flag	ธง: กัมพูชา|KH|ธง
+9	🇰🇮		flag: Kiribati|KI|flag	ธง: คิริบาส|KI|ธง
+9	🇰🇲		flag: Comoros|KM|flag	ธง: คอโมโรส|KM|ธง
+9	🇰🇳		flag: St. Kitts & Nevis|KN|flag	ธง: เซนต์คิตส์และเนวิส|KN|ธง
+9	🇰🇵		flag: North Korea|KP|flag	ธง: เกาหลีเหนือ|KP|ธง
+9	🇰🇷		flag: South Korea|KR|flag	ธง: เกาหลีใต้|KR|ธง
+9	🇰🇼		flag: Kuwait|KW|flag	ธง: คูเวต|KW|ธง
+9	🇰🇾		flag: Cayman Islands|KY|flag	ธง: หมู่เกาะเคย์แมน|KY|ธง
+9	🇰🇿		flag: Kazakhstan|KZ|flag	ธง: คาซัคสถาน|KZ|ธง
+9	🇱🇦		flag: Laos|LA|flag	ธง: ลาว|LA|ธง
+9	🇱🇧		flag: Lebanon|LB|flag	ธง: เลบานอน|LB|ธง
+9	🇱🇨		flag: St. Lucia|LC|flag	ธง: เซนต์ลูเซีย|LC|ธง
+9	🇱🇮		flag: Liechtenstein|LI|flag	ธง: ลิกเตนสไตน์|LI|ธง
+9	🇱🇰		flag: Sri Lanka|LK|flag	ธง: ศรีลังกา|LK|ธง
+9	🇱🇷		flag: Liberia|LR|flag	ธง: ไลบีเรีย|LR|ธง
+9	🇱🇸		flag: Lesotho|LS|flag	ธง: เลโซโท|LS|ธง
+9	🇱🇹		flag: Lithuania|LT|flag	ธง: ลิทัวเนีย|LT|ธง
+9	🇱🇺		flag: Luxembourg|LU|flag	ธง: ลักเซมเบิร์ก|LU|ธง
+9	🇱🇻		flag: Latvia|LV|flag	ธง: ลัตเวีย|LV|ธง
+9	🇱🇾		flag: Libya|LY|flag	ธง: ลิเบีย|LY|ธง
+9	🇲🇦		flag: Morocco|MA|flag	ธง: โมร็อกโก|MA|ธง
+9	🇲🇨		flag: Monaco|MC|flag	ธง: โมนาโก|MC|ธง
+9	🇲🇩		flag: Moldova|MD|flag	ธง: มอลโดวา|MD|ธง
+9	🇲🇪		flag: Montenegro|ME|flag	ธง: มอนเตเนโกร|ME|ธง
+9	🇲🇫		flag: St. Martin|MF|flag	ธง: เซนต์มาร์ติน|MF|ธง
+9	🇲🇬		flag: Madagascar|MG|flag	ธง: มาดากัสการ์|MG|ธง
+9	🇲🇭		flag: Marshall Islands|MH|flag	ธง: หมู่เกาะมาร์แชลล์|MH|ธง
+9	🇲🇰		flag: North Macedonia|MK|flag	ธง: มาซิโดเนียเหนือ|MK|ธง
+9	🇲🇱		flag: Mali|ML|flag	ธง: มาลี|ML|ธง
+9	🇲🇲		flag: Myanmar (Burma)|MM|flag	ธง: เมียนมา (พม่า)|MM|ธง
+9	🇲🇳		flag: Mongolia|MN|flag	ธง: มองโกเลีย|MN|ธง
+9	🇲🇴		flag: Macao SAR China|MO|flag	ธง: เขตปกครองพิเศษมาเก๊าแห่งสาธารณรัฐประชาชนจีน|MO|ธง
+9	🇲🇵		flag: Northern Mariana Islands|MP|flag	ธง: หมู่เกาะนอร์เทิร์นมาเรียนา|MP|ธง
+9	🇲🇶		flag: Martinique|MQ|flag	ธง: มาร์ตินีก|MQ|ธง
+9	🇲🇷		flag: Mauritania|MR|flag	ธง: มอริเตเนีย|MR|ธง
+9	🇲🇸		flag: Montserrat|MS|flag	ธง: มอนต์เซอร์รัต|MS|ธง
+9	🇲🇹		flag: Malta|MT|flag	ธง: มอลตา|MT|ธง
+9	🇲🇺		flag: Mauritius|MU|flag	ธง: มอริเชียส|MU|ธง
+9	🇲🇻		flag: Maldives|MV|flag	ธง: มัลดีฟส์|MV|ธง
+9	🇲🇼		flag: Malawi|MW|flag	ธง: มาลาวี|MW|ธง
+9	🇲🇽		flag: Mexico|MX|flag	ธง: เม็กซิโก|MX|ธง
+9	🇲🇾		flag: Malaysia|MY|flag	ธง: มาเลเซีย|MY|ธง
+9	🇲🇿		flag: Mozambique|MZ|flag	ธง: โมซัมบิก|MZ|ธง
+9	🇳🇦		flag: Namibia|NA|flag	ธง: นามิเบีย|NA|ธง
+9	🇳🇨		flag: New Caledonia|NC|flag	ธง: นิวแคลิโดเนีย|NC|ธง
+9	🇳🇪		flag: Niger|NE|flag	ธง: ไนเจอร์|NE|ธง
+9	🇳🇫		flag: Norfolk Island|NF|flag	ธง: เกาะนอร์ฟอล์ก|NF|ธง
+9	🇳🇬		flag: Nigeria|NG|flag	ธง: ไนจีเรีย|NG|ธง
+9	🇳🇮		flag: Nicaragua|NI|flag	ธง: นิการากัว|NI|ธง
+9	🇳🇱		flag: Netherlands|NL|flag	ธง: เนเธอร์แลนด์|NL|ธง
+9	🇳🇴		flag: Norway|NO|flag	ธง: นอร์เวย์|NO|ธง
+9	🇳🇵		flag: Nepal|NP|flag	ธง: เนปาล|NP|ธง
+9	🇳🇷		flag: Nauru|NR|flag	ธง: นาอูรู|NR|ธง
+9	🇳🇺		flag: Niue|NU|flag	ธง: นีอูเอ|NU|ธง
+9	🇳🇿		flag: New Zealand|NZ|flag	ธง: นิวซีแลนด์|NZ|ธง
+9	🇴🇲		flag: Oman|OM|flag	ธง: โอมาน|OM|ธง
+9	🇵🇦		flag: Panama|PA|flag	ธง: ปานามา|PA|ธง
+9	🇵🇪		flag: Peru|PE|flag	ธง: เปรู|PE|ธง
+9	🇵🇫		flag: French Polynesia|PF|flag	ธง: เฟรนช์โปลินีเซีย|PF|ธง
+9	🇵🇬		flag: Papua New Guinea|PG|flag	ธง: ปาปัวนิวกินี|PG|ธง
+9	🇵🇭		flag: Philippines|PH|flag	ธง: ฟิลิปปินส์|PH|ธง
+9	🇵🇰		flag: Pakistan|PK|flag	ธง: ปากีสถาน|PK|ธง
+9	🇵🇱		flag: Poland|PL|flag	ธง: โปแลนด์|PL|ธง
+9	🇵🇲		flag: St. Pierre & Miquelon|PM|flag	ธง: แซงปีแยร์และมีเกอลง|PM|ธง
+9	🇵🇳		flag: Pitcairn Islands|PN|flag	ธง: หมู่เกาะพิตแคร์น|PN|ธง
+9	🇵🇷		flag: Puerto Rico|PR|flag	ธง: เปอร์โตริโก|PR|ธง
+9	🇵🇸		flag: Palestinian Territories|PS|flag	ธง: ดินแดนปาเลสไตน์|PS|ธง
+9	🇵🇹		flag: Portugal|PT|flag	ธง: โปรตุเกส|PT|ธง
+9	🇵🇼		flag: Palau|PW|flag	ธง: ปาเลา|PW|ธง
+9	🇵🇾		flag: Paraguay|PY|flag	ธง: ปารากวัย|PY|ธง
+9	🇶🇦		flag: Qatar|QA|flag	ธง: กาตาร์|QA|ธง
+9	🇷🇪		flag: Réunion|RE|flag	ธง: เรอูนียง|RE|ธง
+9	🇷🇴		flag: Romania|RO|flag	ธง: โรมาเนีย|RO|ธง
+9	🇷🇸		flag: Serbia|RS|flag	ธง: เซอร์เบีย|RS|ธง
+9	🇷🇺		flag: Russia|RU|flag	ธง: รัสเซีย|RU|ธง
+9	🇷🇼		flag: Rwanda|RW|flag	ธง: รวันดา|RW|ธง
+9	🇸🇦		flag: Saudi Arabia|SA|flag	ธง: ซาอุดีอาระเบีย|SA|ธง
+9	🇸🇧		flag: Solomon Islands|SB|flag	ธง: หมู่เกาะโซโลมอน|SB|ธง
+9	🇸🇨		flag: Seychelles|SC|flag	ธง: เซเชลส์|SC|ธง
+9	🇸🇩		flag: Sudan|SD|flag	ธง: ซูดาน|SD|ธง
+9	🇸🇪		flag: Sweden|SE|flag	ธง: สวีเดน|SE|ธง
+9	🇸🇬		flag: Singapore|SG|flag	ธง: สิงคโปร์|SG|ธง
+9	🇸🇭		flag: St. Helena, Ascension & Tristan da Cunha|SH|flag	ธง: เซนต์เฮเลนา|SH|ธง
+9	🇸🇮		flag: Slovenia|SI|flag	ธง: สโลวีเนีย|SI|ธง
+9	🇸🇯		flag: Svalbard & Jan Mayen|SJ|flag	ธง: สฟาลบาร์และยานไมเอน|SJ|ธง
+9	🇸🇰		flag: Slovakia|SK|flag	ธง: สโลวะเกีย|SK|ธง
+9	🇸🇱		flag: Sierra Leone|SL|flag	ธง: เซียร์ราลีโอน|SL|ธง
+9	🇸🇲		flag: San Marino|SM|flag	ธง: ซานมาริโน|SM|ธง
+9	🇸🇳		flag: Senegal|SN|flag	ธง: เซเนกัล|SN|ธง
+9	🇸🇴		flag: Somalia|SO|flag	ธง: โซมาเลีย|SO|ธง
+9	🇸🇷		flag: Suriname|SR|flag	ธง: ซูรินาเม|SR|ธง
+9	🇸🇸		flag: South Sudan|SS|flag	ธง: ซูดานใต้|SS|ธง
+9	🇸🇹		flag: São Tomé & Príncipe|ST|flag	ธง: เซาตูเมและปรินซิปี|ST|ธง
+9	🇸🇻		flag: El Salvador|SV|flag	ธง: เอลซัลวาดอร์|SV|ธง
+9	🇸🇽		flag: Sint Maarten|SX|flag	ธง: ซินต์มาร์เทน|SX|ธง
+9	🇸🇾		flag: Syria|SY|flag	ธง: ซีเรีย|SY|ธง
+9	🇸🇿		flag: Eswatini|SZ|flag	ธง: เอสวาตีนี|SZ|ธง
+9	🇹🇦		flag: Tristan da Cunha|TA|flag	ธง: ทริสตันดาคูนา|TA|ธง
+9	🇹🇨		flag: Turks & Caicos Islands|TC|flag	ธง: หมู่เกาะเติกส์และหมู่เกาะเคคอส|TC|ธง
+9	🇹🇩		flag: Chad|TD|flag	ธง: ชาด|TD|ธง
+9	🇹🇫		flag: French Southern and Antarctic Lands|TF|flag	ธง: เฟรนช์เซาเทิร์นเทร์ริทอรีส์|TF|ธง
+9	🇹🇬		flag: Togo|TG|flag	ธง: โตโก|TG|ธง
+9	🇹🇭		flag: Thailand|TH|flag	ธง: ไทย|TH|ธง
+9	🇹🇯		flag: Tajikistan|TJ|flag	ธง: ทาจิกิสถาน|TJ|ธง
+9	🇹🇰		flag: Tokelau|TK|flag	ธง: โตเกเลา|TK|ธง
+9	🇹🇱		flag: Timor-Leste|TL|flag	ธง: ติมอร์-เลสเต|TL|ธง
+9	🇹🇲		flag: Turkmenistan|TM|flag	ธง: เติร์กเมนิสถาน|TM|ธง
+9	🇹🇳		flag: Tunisia|TN|flag	ธง: ตูนิเซีย|TN|ธง
+9	🇹🇴		flag: Tonga|TO|flag	ธง: ตองกา|TO|ธง
+9	🇹🇷		flag: Türkiye|TR|flag	ธง: ตุรกี|TR|ธง
+9	🇹🇹		flag: Trinidad & Tobago|TT|flag	ธง: ตรินิแดดและโตเบโก|TT|ธง
+9	🇹🇻		flag: Tuvalu|TV|flag	ธง: ตูวาลู|TV|ธง
+9	🇹🇼		flag: Taiwan|TW|flag	ธง: ไต้หวัน|TW|ธง
+9	🇹🇿		flag: Tanzania|TZ|flag	ธง: แทนซาเนีย|TZ|ธง
+9	🇺🇦		flag: Ukraine|UA|flag	ธง: ยูเครน|UA|ธง
+9	🇺🇬		flag: Uganda|UG|flag	ธง: ยูกันดา|UG|ธง
+9	🇺🇲		flag: U.S. Outlying Islands|UM|flag	ธง: หมู่เกาะรอบนอกของสหรัฐอเมริกา|UM|ธง
+9	🇺🇳		flag: United Nations|UN|flag	ธง: สหประชาชาติ|UN|ธง
+9	🇺🇸		flag: United States|US|flag	ธง: สหรัฐอเมริกา|US|ธง
+9	🇺🇾		flag: Uruguay|UY|flag	ธง: อุรุกวัย|UY|ธง
+9	🇺🇿		flag: Uzbekistan|UZ|flag	ธง: อุซเบกิสถาน|UZ|ธง
+9	🇻🇦		flag: Vatican City|VA|flag	ธง: นครวาติกัน|VA|ธง
+9	🇻🇨		flag: St. Vincent & Grenadines|VC|flag	ธง: เซนต์วินเซนต์และเกรนาดีนส์|VC|ธง
+9	🇻🇪		flag: Venezuela|VE|flag	ธง: เวเนซุเอลา|VE|ธง
+9	🇻🇬		flag: British Virgin Islands|VG|flag	ธง: หมู่เกาะบริติชเวอร์จิน|VG|ธง
+9	🇻🇮		flag: U.S. Virgin Islands|VI|flag	ธง: หมู่เกาะเวอร์จินของสหรัฐอเมริกา|VI|ธง
+9	🇻🇳		flag: Vietnam|VN|flag	ธง: เวียดนาม|VN|ธง
+9	🇻🇺		flag: Vanuatu|VU|flag	ธง: วานูอาตู|VU|ธง
+9	🇼🇫		flag: Wallis & Futuna|WF|flag	ธง: วาลลิสและฟุตูนา|WF|ธง
+9	🇼🇸		flag: Samoa|WS|flag	ธง: ซามัว|WS|ธง
+9	🇽🇰		flag: Kosovo|XK|flag	ธง: โคโซโว|XK|ธง
+9	🇾🇪		flag: Yemen|YE|flag	ธง: เยเมน|YE|ธง
+9	🇾🇹		flag: Mayotte|YT|flag	ธง: มายอต|YT|ธง
+9	🇿🇦		flag: South Africa|ZA|flag	ธง: แอฟริกาใต้|ZA|ธง
+9	🇿🇲		flag: Zambia|ZM|flag	ธง: แซมเบีย|ZM|ธง
+9	🇿🇼		flag: Zimbabwe|ZW|flag	ธง: ซิมบับเว|ZW|ธง
+9	🏴󠁧󠁢󠁥󠁮󠁧󠁿		flag: England|flag|gbeng	ธง: อังกฤษ|gbeng|ธง
+9	🏴󠁧󠁢󠁳󠁣󠁴󠁿		flag: Scotland|flag|gbsct	ธง: สกอตแลนด์|gbsct|ธง
+9	🏴󠁧󠁢󠁷󠁬󠁳󠁿		flag: Wales|flag|gbwls	ธง: เวลส์|gbwls|ธง
