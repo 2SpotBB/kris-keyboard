@@ -34,6 +34,8 @@ object KeyIcons {
         "M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z",
     )
     val Enter = icon("enter", "M19 6v5a3 3 0 0 1-3 3H5", "M8.5 10.5L5 14l3.5 3.5")
+    val Mic = icon("mic", "M8.5 6a3.5 3.5 0 0 1 7 0v5a3.5 3.5 0 0 1 -7 0z", "M5 11a7 7 0 0 0 14 0", "M12 18v3")
+    val Keyboard = icon("keyboard", "M3 6h18v12H3z", "M7 10h.01M11 10h.01M15 10h.01M8 14h8")
     val Smile = icon(
         "smile",
         "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0",

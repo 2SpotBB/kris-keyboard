@@ -98,6 +98,11 @@ class VoiceControllerTest {
         assertEquals(2, sent.size)
     }
 
+    @Test fun dismissMessageKeepsRetryChip() {
+        dictate(TranscribeResult.Failed("x")); vc.dismissMessage()
+        assertEquals(VoiceState.Idle, vc.state.value); assertEquals(VoiceChip.RETRY, vc.chip.value)
+    }
+
     @Test fun badKeyShowsSettingsMessageNoRetry() {
         dictate(TranscribeResult.BadKey)
         val e = vc.state.value as VoiceState.Error

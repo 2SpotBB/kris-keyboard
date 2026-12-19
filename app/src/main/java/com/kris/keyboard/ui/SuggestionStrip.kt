@@ -1,0 +1,71 @@
+package com.kris.keyboard.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kris.keyboard.voice.VoiceChip
+
+/** Row above the keys: chips or a notice on the left, the mic on the right. */
+@Composable
+fun SuggestionStrip(
+    chip: VoiceChip?,
+    notice: String?,
+    showMic: Boolean,
+    colors: KeyboardColors,
+    onMic: () -> Unit,
+    onUndo: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    Row(Modifier.fillMaxSize().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        when (chip) {
+            VoiceChip.UNDO -> Chip("Undo", "chip:undo", colors, onUndo)
+            VoiceChip.RETRY -> Chip("Retry", "chip:retry", colors, onRetry)
+            null -> Unit
+        }
+        if (notice != null) {
+            Text(
+                notice, color = colors.hint, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 8.dp).weight(1f),
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
+        if (showMic) {
+            Box(
+                Modifier.size(44.dp).background(colors.letterKey, CircleShape).testTag("mic")
+                    .semantics { role = Role.Button; contentDescription = "Dictate" }
+                    .clickable(onClick = onMic),
+                contentAlignment = Alignment.Center,
+            ) { Icon(KeyIcons.Mic, null, tint = colors.text, modifier = Modifier.size(22.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun Chip(label: String, tag: String, colors: KeyboardColors, onClick: () -> Unit) {
+    Box(
+        Modifier.testTag(tag).background(colors.functionKey, RoundedCornerShape(17.dp))
+            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
+    ) { Text(label, color = colors.text, fontSize = 14.sp) }
+}
+

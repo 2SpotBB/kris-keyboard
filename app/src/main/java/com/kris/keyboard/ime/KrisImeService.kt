@@ -19,7 +19,29 @@ import androidx.savedstate.SavedStateRegistry
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.SystemClock
+import androidx.lifecycle.lifecycleScope
+import com.kris.keyboard.layout.KeyAction
 import com.kris.keyboard.layout.Layouts
+import com.kris.keyboard.settings.AndroidKeystoreProvider
+import com.kris.keyboard.settings.SecureKeyStore
+import com.kris.keyboard.settings.SettingsActivity
+import com.kris.keyboard.ui.SuggestionStrip
+import com.kris.keyboard.ui.VoicePanel
+import com.kris.keyboard.voice.FileClipStore
+import com.kris.keyboard.voice.GeminiClient
+import com.kris.keyboard.voice.MicRecorder
+import com.kris.keyboard.voice.TranscribeResult
+import com.kris.keyboard.voice.VoiceController
+import com.kris.keyboard.voice.VoiceState
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 import com.kris.keyboard.settings.Prefs
 import com.kris.keyboard.ui.KeyboardView
 import com.kris.keyboard.ui.ThemeMode
@@ -46,7 +68,47 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private var keyboardView: View? = null
 
     private val prefs by lazy { Prefs.of(this) }
+    private val keyStore by lazy { SecureKeyStore(prefs, AndroidKeystoreProvider()) }
     private var vibrate = true
+    private val notice = MutableStateFlow<String?>(null)
+    private val http by lazy {
+        OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).callTimeout(30, TimeUnit.SECONDS).build()
+    }
+    private val gemini by lazy { GeminiClient(http) }
+    private val voice by lazy {
+        VoiceController(
+            scope = lifecycleScope,
+            out = output,
+            recorder = MicRecorder(),
+            transcribe = { wav ->
+                val key = keyStore.load()
+                if (key == null) TranscribeResult.BadKey
+                else gemini.transcribe(
+                    wav, key, prefs.model.first(), prefs.cleanUpSpeech.first(), prefs.vocabulary.first(),
+                )
+            },
+            clips = FileClipStore(cacheDir),
+            now = { SystemClock.elapsedRealtime() },
+        )
+    }
+
+    private fun onMic() {
+        notice.value = null
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return
+        }
+        lifecycleScope.launch {
+            if (keyStore.load() == null) notice.value = "Add your Gemini key in Settings"
+            else voice.start()
+        }
+    }
+
+    private fun onKey(action: KeyAction) {
+        notice.value = null
+        voice.dismissMessage()
+        controller.onKey(action)
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -70,14 +132,35 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val keyHeightDp by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
                 val vib by prefs.vibrate.collectAsState(true)
                 vibrate = vib
+                val voiceState by voice.state.collectAsState()
+                val chip by voice.chip.collectAsState()
+                val note by notice.collectAsState()
+                val colors = keyboardColors(theme)
+                val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
                 KeyboardView(
                     layout = Layouts.get(state.layout),
                     state = state,
-                    colors = keyboardColors(theme),
+                    colors = colors,
                     keyHeight = keyHeightDp.dp,
-                    strip = {},
-                    onKey = controller::onKey,
+                    strip = {
+                        SuggestionStrip(
+                            chip = chip,
+                            notice = note ?: (voiceState as? VoiceState.Error)?.message,
+                            showMic = state.field != FieldKind.PASSWORD && state.field != FieldKind.PIN && !listening,
+                            colors = colors,
+                            onMic = ::onMic,
+                            onUndo = voice::undo,
+                            onRetry = voice::retry,
+                        )
+                    },
+                    onKey = ::onKey,
                     onHaptic = ::haptic,
+                    overlay = if (listening) { h ->
+                        VoicePanel(
+                            state = voiceState, colors = colors, height = h,
+                            onStop = voice::stop, onCancel = voice::cancel, onKeyboard = voice::cancel,
+                        )
+                    } else null,
                 )
             }
         }
@@ -104,6 +187,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     override fun onFinishInputView(finishingInput: Boolean) {
         super.onFinishInputView(finishingInput)
+        voice.cancel()
+        notice.value = null
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
     }
 

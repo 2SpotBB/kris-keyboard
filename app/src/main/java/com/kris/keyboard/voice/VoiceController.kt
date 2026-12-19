@@ -89,6 +89,11 @@ class VoiceController(
         if (_chip.value == VoiceChip.RETRY) _chip.value = null
     }
 
+    /** Clears an error message from the strip; a Retry chip stays. */
+    fun dismissMessage() {
+        if (_state.value is VoiceState.Error) _state.value = VoiceState.Idle
+    }
+
     fun undo() {
         val inserted = lastInserted
         if (_chip.value == VoiceChip.UNDO && inserted != null &&

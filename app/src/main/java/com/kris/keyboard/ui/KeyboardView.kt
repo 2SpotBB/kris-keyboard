@@ -34,6 +34,7 @@ fun KeyboardView(
     strip: @Composable () -> Unit,
     onKey: (KeyAction) -> Unit,
     onHaptic: () -> Unit,
+    overlay: (@Composable (Dp) -> Unit)? = null,
 ) {
     val rollover = remember { Rollover() }
     Column(
@@ -46,6 +47,10 @@ fun KeyboardView(
     ) {
         Box(Modifier.fillMaxWidth().height(48.dp)) {
             if (layout.id == LayoutId.NUMPAD) NumpadStrip(colors, onKey, onHaptic) else strip()
+        }
+        if (overlay != null) {
+            overlay(keyHeight * layout.rows.size + 9.dp * (layout.rows.size - 1))
+            return@Column
         }
         layout.rows.forEachIndexed { rowIndex, row ->
             Row(
