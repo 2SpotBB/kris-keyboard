@@ -1,5 +1,6 @@
 package com.kris.keyboard.ime
 
+import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 
@@ -7,7 +8,14 @@ import android.view.inputmethod.InputConnection
 class InputConnectionOutput(
     private val ic: () -> InputConnection?,
     private val editorInfo: () -> EditorInfo?,
+    private val selection: () -> Boolean? = { null },
 ) : TextOutput {
+
+    override fun sendBackspace() {
+        val c = ic() ?: return
+        c.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DEL))
+        c.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_DEL))
+    }
 
     override fun commit(text: String) {
         ic()?.commitText(text, 1)
@@ -19,7 +27,7 @@ class InputConnectionOutput(
 
     override fun deleteSelection(): Boolean {
         val c = ic() ?: return false
-        if (c.getSelectedText(0).isNullOrEmpty()) return false
+        if (!hasSelection()) return false
         return c.commitText("", 1)
     }
 
@@ -37,5 +45,9 @@ class InputConnectionOutput(
 
     override fun textBeforeCursor(max: Int): String = ic()?.getTextBeforeCursor(max, 0)?.toString() ?: ""
 
-    override fun hasSelection(): Boolean = !ic()?.getSelectedText(0).isNullOrEmpty()
+    /** Prefers the selection the service tracks from cursor updates; asks the app only when unknown. */
+    override fun hasSelection(): Boolean {
+        val c = ic() ?: return false
+        return selection() ?: !c.getSelectedText(0).isNullOrEmpty()
+    }
 }

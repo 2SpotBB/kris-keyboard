@@ -7,6 +7,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
@@ -69,6 +72,58 @@ class KeyboardViewTest {
         rule.mainClock.autoAdvance = true
         rule.waitForIdle()
         assertTrue("got ${actions.size}", actions.count { it == KeyAction.Delete } >= 10)
+    }
+
+    @Test fun tapThatDriftsOffKeyStillTypesLetter() {
+        show()
+        rule.onNodeWithTag("key:ค").performTouchInput { down(center); moveBy(androidx.compose.ui.geometry.Offset(0f, -height * 0.8f)); up() }
+        rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text("ค")), actions)
+    }
+
+    @Test fun deleteRepeatStopsWhenKeyboardGoesAway() {
+        var shown by androidx.compose.runtime.mutableStateOf(true)
+        rule.setContent {
+            if (shown) KeyboardView(
+                Layouts.get(LayoutId.TH), KeyboardState(LayoutId.TH, Lang.TH, ShiftState.OFF, FieldKind.TEXT),
+                KeyboardColors.Dark, 46.dp, {}, { actions += it }, {},
+            )
+        }
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("key:Delete").performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(600)
+        shown = false
+        rule.mainClock.advanceTimeBy(100)
+        val atRemoval = actions.size
+        rule.mainClock.advanceTimeBy(2000)
+        assertEquals(atRemoval, actions.size)
+    }
+
+    @Test fun deleteRepeatStopsWhenLayoutChangesUnderFinger() {
+        var id by androidx.compose.runtime.mutableStateOf(LayoutId.EN)
+        rule.setContent {
+            KeyboardView(
+                Layouts.get(id), KeyboardState(id, Lang.EN, ShiftState.OFF, FieldKind.TEXT),
+                KeyboardColors.Dark, 46.dp, {}, { actions += it }, {},
+            )
+        }
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithTag("key:Delete").performTouchInput { down(center) }
+        rule.mainClock.advanceTimeBy(600)
+        id = LayoutId.TH
+        rule.mainClock.advanceTimeBy(100)
+        val atSwitch = actions.count { it == KeyAction.Delete }
+        rule.mainClock.advanceTimeBy(2000)
+        assertEquals(atSwitch, actions.count { it == KeyAction.Delete })
+    }
+
+    @Test fun overlappingTapsKeepPressOrder() {
+        show()
+        val a = rule.onNodeWithTag("key:ก").fetchSemanticsNode().boundsInRoot.center
+        val b = rule.onNodeWithTag("key:ข").fetchSemanticsNode().boundsInRoot.center
+        rule.onRoot().performTouchInput { down(0, a); down(1, b); up(1); up(0) }
+        rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text("ก"), KeyAction.Text("ข")), actions)
     }
 
     @Test fun shiftKeyShowsOnState() {

@@ -88,6 +88,11 @@ class KeyboardControllerTest {
         val k = KeyboardController(o, { 0L }); k.onStartInput(FieldKind.TEXT, false)
         k.onKey(Delete); assertEquals("ok", o.toString())
     }
+    @Test fun deleteSendsKeyEventWhenAppGivesNoText() {
+        val o = object : FakeTextOutput("abc") { override fun before(max: Int) = "" }
+        val k = KeyboardController(o, { 0L }); k.onStartInput(FieldKind.TEXT, false)
+        k.onKey(Delete); assertEquals(1, o.backspaces)
+    }
     @Test fun symbolsAndBack() {
         c.onStartInput(FieldKind.TEXT, false)
         c.onKey(ToSymbols); assertEquals(LayoutId.NUMPAD, c.state.value.layout)

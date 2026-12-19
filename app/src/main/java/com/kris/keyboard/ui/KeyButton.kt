@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,7 +43,11 @@ import com.kris.keyboard.ime.ShiftState
 import com.kris.keyboard.layout.KeyAction
 import com.kris.keyboard.layout.KeySpec
 import com.kris.keyboard.layout.KeyStyle
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
+import androidx.compose.ui.input.pointer.PointerId
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -53,6 +56,33 @@ internal const val REPEAT_START_MS = 400L
 internal const val REPEAT_MS = 60L
 internal const val REPEAT_FAST_MS = 30L
 internal const val REPEAT_FAST_AFTER_MS = 1000L
+
+/** A key's pending action; fires at most once. */
+class Committer(private val action: () -> Unit) {
+    var fired = false
+    fun fire() {
+        if (!fired) { fired = true; action() }
+    }
+}
+
+/** Rollover: pressing a new key commits the previous key still held, so fast typing keeps press order. */
+class Rollover {
+    private var pending: Committer? = null
+    fun press(next: Committer?) {
+        pending?.fire()
+        pending = next
+    }
+    fun release(c: Committer) {
+        if (pending === c) pending = null
+    }
+}
+
+private suspend fun AwaitPointerEventScope.awaitRelease(id: PointerId) {
+    while (true) {
+        val change = awaitPointerEvent().changes.firstOrNull { it.id == id } ?: return
+        if (!change.pressed) return
+    }
+}
 
 /** What a key shows: the layout's label, adjusted for language and state. */
 data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF)
@@ -65,12 +95,12 @@ fun KeyButton(
     modifier: Modifier = Modifier,
     onKey: (KeyAction) -> Unit,
     onHaptic: () -> Unit,
+    rollover: Rollover = remember { Rollover() },
 ) {
     if (spec.style == KeyStyle.Blank) {
         Box(modifier.testTag("blank"))
         return
     }
-    val scope = rememberCoroutineScope()
     val currentOnKey by rememberUpdatedState(onKey)
     var popupOpen by remember { mutableStateOf(false) }
     var popupIndex by remember { mutableIntStateOf(0) }
@@ -105,48 +135,72 @@ fun KeyButton(
             }
             .background(bg, shape)
             .pointerInput(spec) {
-                awaitEachGesture {
-                    val down = awaitFirstDown()
-                    onHaptic()
-                    if (spec.action == KeyAction.Delete) {
-                        currentOnKey(KeyAction.Delete)
-                        val job: Job = scope.launch {
-                            delay(REPEAT_START_MS)
-                            var held = REPEAT_START_MS
-                            while (true) {
-                                currentOnKey(KeyAction.Delete)
-                                val step = if (held >= REPEAT_FAST_AFTER_MS) REPEAT_FAST_MS else REPEAT_MS
-                                delay(step)
-                                held += step
+                coroutineScope {
+                    val gestureScope = this
+                    awaitEachGesture {
+                        val down = awaitFirstDown()
+                        onHaptic()
+                        if (spec.action == KeyAction.Delete) {
+                            rollover.press(null)
+                            currentOnKey(KeyAction.Delete)
+                            val job: Job = gestureScope.launch {
+                                delay(REPEAT_START_MS)
+                                var held = REPEAT_START_MS
+                                while (true) {
+                                    currentOnKey(KeyAction.Delete)
+                                    val step = if (held >= REPEAT_FAST_AFTER_MS) REPEAT_FAST_MS else REPEAT_MS
+                                    delay(step)
+                                    held += step
+                                }
                             }
+                            try {
+                                waitForUpOrCancellation()
+                            } finally {
+                                job.cancel()
+                            }
+                            return@awaitEachGesture
                         }
-                        waitForUpOrCancellation()
-                        job.cancel()
-                        return@awaitEachGesture
-                    }
-                    val quickUp = withTimeoutOrNull(LONG_PRESS_MS) { waitForUpOrCancellation() }
-                    if (quickUp != null) {
-                        currentOnKey(spec.action)
-                        return@awaitEachGesture
-                    }
-                    if (spec.longPress.isEmpty()) {
-                        if (waitForUpOrCancellation() != null) currentOnKey(spec.action)
-                        return@awaitEachGesture
-                    }
-                    popupIndex = 0
-                    popupOpen = true
-                    val slot = size.width.toFloat().coerceAtLeast(1f)
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                        val dx = change.position.x - down.position.x
-                        popupIndex = (dx / slot).toInt().coerceIn(0, spec.longPress.lastIndex)
-                        if (!change.pressed) {
-                            currentOnKey(KeyAction.Text(spec.longPress[popupIndex]))
-                            break
+                        val commit = Committer { currentOnKey(spec.action) }
+                        rollover.press(commit)
+                        try {
+                            var timedOut = false
+                            val up = try {
+                                withTimeout(LONG_PRESS_MS) { waitForUpOrCancellation() }
+                            } catch (e: PointerEventTimeoutCancellationException) {
+                                timedOut = true
+                                null
+                            }
+                            if (!timedOut) {
+                                // Released, or the finger drifted off the key: either way it was a tap.
+                                if (up == null) awaitRelease(down.id)
+                                commit.fire()
+                                return@awaitEachGesture
+                            }
+                            if (commit.fired) return@awaitEachGesture
+                            if (spec.longPress.isEmpty()) {
+                                awaitRelease(down.id)
+                                commit.fire()
+                                return@awaitEachGesture
+                            }
+                            commit.fired = true
+                            popupIndex = 0
+                            popupOpen = true
+                            val slot = size.width.toFloat().coerceAtLeast(1f)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                val dx = change.position.x - down.position.x
+                                popupIndex = (dx / slot).toInt().coerceIn(0, spec.longPress.lastIndex)
+                                if (!change.pressed) {
+                                    currentOnKey(KeyAction.Text(spec.longPress[popupIndex]))
+                                    break
+                                }
+                            }
+                        } finally {
+                            popupOpen = false
+                            rollover.release(commit)
                         }
                     }
-                    popupOpen = false
                 }
             },
         contentAlignment = Alignment.Center,

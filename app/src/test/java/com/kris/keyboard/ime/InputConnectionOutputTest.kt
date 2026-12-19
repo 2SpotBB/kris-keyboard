@@ -16,7 +16,8 @@ import org.robolectric.annotation.Config
 private class FakeConnection : InputConnectionWrapper(null, false) {
     val text = StringBuilder()
     var action = -1
-    override fun commitText(t: CharSequence, pos: Int): Boolean { text.append(t); return true }
+    val commits = mutableListOf<String>()
+    override fun commitText(t: CharSequence, pos: Int): Boolean { commits += t.toString(); text.append(t); return true }
     override fun deleteSurroundingText(before: Int, after: Int): Boolean {
         text.delete((text.length - before).coerceAtLeast(0), text.length); return true
     }
@@ -54,6 +55,12 @@ class InputConnectionOutputTest {
     @Test fun enterInMultiLineCommitsNewline() {
         info.imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_ENTER_ACTION
         out.sendEnter(); assertEquals("\n", ic.text.toString())
+    }
+
+    @Test fun selectionFromCursorUpdatesIsUsedWhenAppHidesSelectedText() {
+        val o = InputConnectionOutput({ ic }, { info }, { true })
+        assertEquals(true, o.hasSelection()); assertEquals(true, o.deleteSelection())
+        assertEquals(listOf(""), ic.commits)
     }
 
     @Test fun deleteCharsRemovesBeforeCursor() {

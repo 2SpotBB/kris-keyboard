@@ -35,7 +35,13 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     override val viewModelStore: ViewModelStore get() = store
     override val savedStateRegistry: SavedStateRegistry get() = savedState.savedStateRegistry
 
-    private val output = InputConnectionOutput({ currentInputConnection }, { currentInputEditorInfo })
+    private var selStart = -1
+    private var selEnd = -1
+    private val output = InputConnectionOutput(
+        { currentInputConnection },
+        { currentInputEditorInfo },
+        { if (selStart < 0 || selEnd < 0) null else selStart != selEnd },
+    )
     private val controller = KeyboardController(output, { System.currentTimeMillis() })
     private var keyboardView: View? = null
 
@@ -81,8 +87,19 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        selStart = info.initialSelStart
+        selEnd = info.initialSelEnd
         controller.onStartInput(fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty())
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    }
+
+    override fun onUpdateSelection(
+        oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int,
+        candidatesStart: Int, candidatesEnd: Int,
+    ) {
+        super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        selStart = newSelStart
+        selEnd = newSelEnd
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {

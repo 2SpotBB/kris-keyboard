@@ -1,11 +1,12 @@
 package com.kris.keyboard.ime
 
 /** Text field stand-in: [text] with an optional selection [selStart, selEnd). */
-class FakeTextOutput(initial: String = "") : TextOutput {
+open class FakeTextOutput(initial: String = "") : TextOutput {
     val text = StringBuilder(initial)
     var selStart = initial.length
     var selEnd = initial.length
     var enters = 0
+    var backspaces = 0
 
     override fun commit(text: String) {
         this.text.replace(selStart, selEnd, text)
@@ -21,7 +22,9 @@ class FakeTextOutput(initial: String = "") : TextOutput {
         return true
     }
     override fun sendEnter() { enters++ }
-    override fun textBeforeCursor(max: Int): String = text.substring((selStart - max).coerceAtLeast(0), selStart)
+    override fun sendBackspace() { backspaces++ }
+    open fun before(max: Int): String = text.substring((selStart - max).coerceAtLeast(0), selStart)
+    override fun textBeforeCursor(max: Int): String = before(max)
     override fun hasSelection() = selStart != selEnd
     override fun toString() = text.toString()
 }

@@ -30,6 +30,11 @@ class SecureKeyStoreTest {
         assertFalse(raw.contains("AIza"))
     }
 
+    @Test fun saveReportsFailureInsteadOfCrashing() = scope.runTest {
+        val broken = SecureKeyStore(prefs, object : KeyProvider { override fun key() = throw java.security.KeyStoreException("no keystore") })
+        assertEquals(false, broken.save("x"))
+    }
+
     @Test fun clearRemovesKey() = scope.runTest {
         store.save("x"); store.clear(); assertNull(store.load())
     }

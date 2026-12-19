@@ -98,6 +98,7 @@ class SettingsActivity : ComponentActivity() {
         var savedKeyTail by remember { mutableStateOf<String?>(null) }
         LaunchedEffect(Unit) { savedKeyTail = keyStore.load()?.takeLast(4) }
         var keyInput by remember { mutableStateOf("") }
+        var keyError by remember { mutableStateOf(false) }
 
         val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
         val keyHeight by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
@@ -141,6 +142,7 @@ class SettingsActivity : ComponentActivity() {
 
             Section("Voice · Gemini") {
                 Text(if (savedKeyTail != null) "API key saved (…$savedKeyTail)" else "No API key yet", fontSize = 14.sp)
+                if (keyError) Text("Couldn't save the key. Please try again.", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                 OutlinedTextField(
                     value = keyInput,
                     onValueChange = { keyInput = it },
@@ -153,7 +155,9 @@ class SettingsActivity : ComponentActivity() {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = keyInput.isNotBlank(), onClick = {
                         val k = keyInput.trim()
-                        scope.launch { keyStore.save(k); savedKeyTail = k.takeLast(4); keyInput = "" }
+                        scope.launch {
+                            if (keyStore.save(k)) { savedKeyTail = k.takeLast(4); keyInput = ""; keyError = false } else keyError = true
+                        }
                     }) { Text("Save key") }
                     if (savedKeyTail != null) TextButton(onClick = {
                         scope.launch { keyStore.clear(); savedKeyTail = null }

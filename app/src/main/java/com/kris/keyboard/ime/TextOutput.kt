@@ -7,6 +7,8 @@ interface TextOutput {
     /** Deletes the current selection; returns false when nothing was selected. */
     fun deleteSelection(): Boolean
     fun sendEnter()
+    /** Sends a Delete key event, for apps that do not share their text. */
+    fun sendBackspace()
     fun textBeforeCursor(max: Int): String
     fun hasSelection(): Boolean
 }

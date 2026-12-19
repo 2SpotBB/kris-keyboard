@@ -47,7 +47,8 @@ class KeyboardController(
             KeyAction.Space -> onSpace(s)
             KeyAction.Delete -> {
                 if (!(out.hasSelection() && out.deleteSelection())) {
-                    out.deleteChars(TextEdits.charsToDelete(out.textBeforeCursor(16)))
+                    val before = out.textBeforeCursor(16)
+                    if (before.isEmpty()) out.sendBackspace() else out.deleteChars(TextEdits.charsToDelete(before))
                 }
                 lastSpaceAt = Long.MIN_VALUE / 2
             }

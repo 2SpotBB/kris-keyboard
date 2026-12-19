@@ -36,10 +36,14 @@ class AndroidKeystoreProvider : KeyProvider {
 /** Stores the Gemini API key as Base64(12-byte IV + AES-GCM ciphertext). */
 class SecureKeyStore(private val prefs: Prefs, private val keys: KeyProvider) {
 
-    suspend fun save(apiKey: String) {
-        val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, keys.key()) }
-        val sealed = cipher.iv + cipher.doFinal(apiKey.trim().toByteArray(Charsets.UTF_8))
+    /** Returns false instead of throwing when the Keystore refuses (the key is then not saved). */
+    suspend fun save(apiKey: String): Boolean {
+        val sealed = runCatching {
+            val cipher = Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, keys.key()) }
+            cipher.iv + cipher.doFinal(apiKey.trim().toByteArray(Charsets.UTF_8))
+        }.getOrElse { return false }
         prefs.setEncryptedApiKey(Base64.getEncoder().encodeToString(sealed))
+        return true
     }
 
     suspend fun load(): String? {

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
@@ -34,6 +35,7 @@ fun KeyboardView(
     onKey: (KeyAction) -> Unit,
     onHaptic: () -> Unit,
 ) {
+    val rollover = remember { Rollover() }
     Column(
         Modifier
             .fillMaxWidth()
@@ -60,6 +62,7 @@ fun KeyboardView(
                         modifier = Modifier.weight(spec.width).fillMaxHeight(),
                         onKey = onKey,
                         onHaptic = onHaptic,
+                        rollover = rollover,
                     )
                 }
                 if (inset > 0f) Spacer(Modifier.weight(inset))
