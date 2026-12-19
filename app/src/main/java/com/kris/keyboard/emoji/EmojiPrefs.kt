@@ -23,6 +23,8 @@ class EmojiPrefs(private val file: File?) {
 
     @Synchronized fun tone(base: String): String? = tones[base]
 
+    @Synchronized fun allTones(): Map<String, String> = HashMap(tones)
+
     /** Remembers [toned] for [base]; picking the plain emoji forgets the tone. */
     @Synchronized fun setTone(base: String, toned: String) {
         if (toned == base) tones.remove(base) else tones[base] = toned

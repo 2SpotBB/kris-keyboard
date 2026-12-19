@@ -61,7 +61,7 @@ class EmojiPanelTest {
         assertEquals(6, rule.onAllNodesWithTag("tone").fetchSemanticsNodes().size)
         rule.onNodeWithText("👋🏽").performClick(); rule.waitForIdle()
         assertEquals(listOf("👋" to "👋🏽"), tones)
-        assertEquals(listOf("👋🏽"), typed)
+        assertEquals(emptyList<String>(), typed)   // the tone pick types it; no double emoji
         rule.onAllNodesWithTag("tone").assertCountEquals0()
     }
 
@@ -69,6 +69,15 @@ class EmojiPanelTest {
         show(toneOf = { if (it == "👋") "👋🏾" else null })
         rule.onNodeWithText("👋🏾").performClick(); rule.waitForIdle()
         assertEquals(listOf("👋🏾"), typed)
+    }
+
+    @Test fun gridRedrawsWhenARememberedToneChanges() {
+        val tonesState = androidx.compose.runtime.mutableStateMapOf("👋" to "👋🏽")
+        show(toneOf = { tonesState[it] })
+        rule.onNodeWithText("👋🏽").assertExists()
+        tonesState["👋"] = "👋🏿"; rule.waitForIdle()
+        rule.onNodeWithText("👋🏿").performClick(); rule.waitForIdle()
+        assertEquals(listOf("👋🏿"), typed)
     }
 
     @Test fun deleteTab() {

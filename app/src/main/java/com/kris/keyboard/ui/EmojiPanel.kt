@@ -169,7 +169,7 @@ fun EmojiPanel(
                         (listOf(item.base) + item.tones).forEach { t ->
                             Box(
                                 Modifier.size(48.dp).testTag("tone").clickable {
-                                    onTone(item.base, t); onEmoji(t); toneFor = null
+                                    onTone(item.base, t); toneFor = null
                                 },
                                 contentAlignment = Alignment.Center,
                             ) { Text(t, fontSize = 28.sp) }

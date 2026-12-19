@@ -55,6 +55,7 @@ import com.kris.keyboard.suggest.FixState
 import com.kris.keyboard.suggest.GeminiFixClient
 import com.kris.keyboard.suggest.Suggestions
 import com.kris.keyboard.ui.FixCard
+import com.kris.keyboard.emoji.EmojiSession
 import com.kris.keyboard.ui.EmojiSearchBar
 import com.kris.keyboard.ui.EmojiTopBar
 import com.kris.keyboard.ui.EmojiPanel
@@ -113,45 +114,16 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     }
 
     // --- Emoji ---
-    private enum class EmojiMode { OFF, PANEL, SEARCH }
-    private val emojiMode = MutableStateFlow(EmojiMode.OFF)
     private val emojiData = MutableStateFlow<com.kris.keyboard.emoji.EmojiData?>(null)
-    private val emojiPrefs by lazy { com.kris.keyboard.emoji.EmojiPrefs.get(this) }
-    private val recents = MutableStateFlow<List<String>>(emptyList())
-    private val searchBuffer = com.kris.keyboard.emoji.SearchBuffer()
-    private val searchController = KeyboardController(searchBuffer, { System.currentTimeMillis() })
+    private val emoji by lazy {
+        com.kris.keyboard.emoji.EmojiSession(com.kris.keyboard.emoji.EmojiPrefs.get(this)) { e ->
+            haptic(); controller.insert(e); refreshSuggestions()
+        }
+    }
 
     private fun openEmoji() {
         fixer.dismiss()
-        recents.value = emojiPrefs.recents()
-        emojiMode.value = EmojiMode.PANEL
-    }
-
-    private fun closeEmoji() {
-        emojiMode.value = EmojiMode.OFF
-        searchBuffer.clear()
-    }
-
-    private fun openSearch() {
-        searchBuffer.clear()
-        searchController.onStartInput(FieldKind.EMAIL, startOfField = false)  // no auto-capitals in a search
-        if (searchController.state.value.lang != controller.state.value.lang) searchController.onKey(KeyAction.SwitchLanguage)
-        emojiMode.value = EmojiMode.SEARCH
-    }
-
-    private fun typeEmoji(e: String) {
-        haptic()
-        controller.insert(e)
-        emojiPrefs.used(e)
-        if (emojiMode.value == EmojiMode.PANEL) recents.value = emojiPrefs.recents()
-        refreshSuggestions()
-    }
-
-    private fun onSearchKey(action: KeyAction) {
-        when (action) {
-            KeyAction.Emoji, KeyAction.Mic, KeyAction.Enter -> Unit
-            else -> searchController.onKey(action)
-        }
+        emoji.open()
     }
 
     private fun openSettings() {
@@ -160,7 +132,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     private fun onMic() {
         notice.value = null
-        closeEmoji()
+        emoji.close()
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
@@ -219,7 +191,11 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         savedState.performRestore(null)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
         lifecycleScope.launch {
-            emojiData.value = withContext(Dispatchers.IO) { com.kris.keyboard.emoji.EmojiData.load(this@KrisImeService) }
+            emojiData.value = withContext(Dispatchers.IO) {
+                // A broken asset must never take the keyboard down: fall back to an empty panel.
+                runCatching { com.kris.keyboard.emoji.EmojiData.load(this@KrisImeService) }
+                    .getOrElse { com.kris.keyboard.emoji.EmojiData(emptyList()) }
+            }
         }
         lifecycleScope.launch {
             val assist = withContext(Dispatchers.IO) { AssistHolder.load(this@KrisImeService) }
@@ -260,12 +236,13 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val textField = state.field == FieldKind.TEXT
                 val colors = keyboardColors(theme)
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
-                val mode by emojiMode.collectAsState()
-                val emoji by emojiData.collectAsState()
-                if (mode == EmojiMode.SEARCH && !listening) {
-                    val sState by searchController.state.collectAsState()
-                    val query by searchBuffer.query.collectAsState()
-                    val results = remember(query, emoji) { emoji?.search(query).orEmpty() }
+                val mode by emoji.mode.collectAsState()
+                val data by emojiData.collectAsState()
+                val tones by emoji.tones.collectAsState()
+                if (mode == EmojiSession.Mode.SEARCH && !listening) {
+                    val sState by emoji.searchKeys.state.collectAsState()
+                    val query by emoji.query.collectAsState()
+                    val results = remember(query, data, tones) { emoji.results(data) }
                     val sLang = if (sState.layout == LayoutId.TH || sState.layout == LayoutId.TH_SHIFT) Lang.TH else Lang.EN
                     val sHeight by remember(sLang) { prefs.keyHeightDp(sLang) }.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
                     val sLetter by remember(sLang) { prefs.letterSizeSp(sLang) }.collectAsState(Prefs.DEFAULT_LETTER_SIZE)
@@ -276,29 +253,31 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         keyHeight = sHeight.dp,
                         letterSize = sLetter.sp,
                         strip = {
-                            EmojiSearchBar(query, results, colors, onEmoji = ::typeEmoji, onBack = { emojiMode.value = EmojiMode.PANEL })
+                            EmojiSearchBar(query, results, colors, onEmoji = emoji::type, onBack = emoji::backToPanel)
                         },
-                        onKey = ::onSearchKey,
+                        onKey = emoji::onSearchKey,
                         onHaptic = ::haptic,
                     )
                     return@setContent
                 }
-                if (mode == EmojiMode.PANEL && !listening) {
-                    val recent by recents.collectAsState()
+                if (mode == EmojiSession.Mode.PANEL && !listening) {
+                    val recent by emoji.shownRecents.collectAsState()
                     KeyboardView(
                         layout = Layouts.get(state.layout),
                         state = state,
                         colors = colors,
                         keyHeight = keyHeightDp.dp,
                         letterSize = letterSp.sp,
-                        strip = { EmojiTopBar(colors, onSearch = ::openSearch, onAbc = ::closeEmoji) },
+                        strip = {
+                            EmojiTopBar(colors, onSearch = { emoji.openSearch(controller.state.value.lang) }, onAbc = emoji::close)
+                        },
                         onKey = ::onKey,
                         onHaptic = ::haptic,
                         overlay = { h ->
                             EmojiPanel(
-                                data = emoji, recents = recent, toneOf = emojiPrefs::tone, colors = colors, height = h,
-                                onEmoji = ::typeEmoji,
-                                onTone = emojiPrefs::setTone,
+                                data = data, recents = recent, toneOf = { tones[it] }, colors = colors, height = h,
+                                onEmoji = emoji::type,
+                                onTone = emoji::pickTone,
                                 onDelete = { haptic(); controller.onKey(KeyAction.Delete); refreshSuggestions() },
                             )
                         },
@@ -348,7 +327,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        if (!restarting) closeEmoji()
+        if (!restarting) emoji.close()
         selStart = info.initialSelStart
         selEnd = info.initialSelEnd
         controller.onStartInput(fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty())
@@ -370,7 +349,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         super.onFinishInputView(finishingInput)
         voice.cancel()
         fixer.dismiss()
-        closeEmoji()
+        emoji.close()
         notice.value = null
         lifecycleScope.launch(Dispatchers.IO) { AssistHolder.userWords(this@KrisImeService).save() }
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
