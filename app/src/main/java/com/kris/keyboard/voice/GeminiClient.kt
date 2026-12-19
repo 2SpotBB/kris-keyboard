@@ -1,0 +1,143 @@
+package com.kris.keyboard.voice
+
+import java.io.IOException
+import java.util.Base64
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
+import org.json.JSONObject
+
+sealed interface TranscribeResult {
+    data class Text(val text: String) : TranscribeResult
+    data object Empty : TranscribeResult
+    data object BadKey : TranscribeResult
+    data class Failed(val message: String) : TranscribeResult
+}
+
+/** Sends a WAV clip to Gemini's transcription model. Inline first; Files API if inline is refused. */
+class GeminiClient(
+    private val http: OkHttpClient,
+    baseUrl: String = "https://generativelanguage.googleapis.com/",
+) {
+    private val base = baseUrl.trimEnd('/') + "/"
+    @Volatile private var inlineRefused = false
+
+    suspend fun transcribe(
+        wav: ByteArray,
+        apiKey: String,
+        model: String,
+        smart: Boolean,
+        vocabulary: List<String>,
+    ): TranscribeResult = withContext(Dispatchers.IO) {
+        var attempt = 0
+        while (true) {
+            attempt++
+            val outcome = try {
+                once(wav, apiKey, model, smart, vocabulary)
+            } catch (e: IOException) {
+                Outcome.Retryable(e.message ?: "network error")
+            } catch (e: org.json.JSONException) {
+                Outcome.Done(TranscribeResult.Failed("Unexpected reply from Gemini"))
+            }
+            when (outcome) {
+                is Outcome.Done -> return@withContext outcome.result
+                is Outcome.Retryable ->
+                    if (attempt >= 2) return@withContext TranscribeResult.Failed("Couldn't reach Gemini: ${outcome.reason}")
+            }
+        }
+        @Suppress("UNREACHABLE_CODE")
+        TranscribeResult.Failed("unreachable")
+    }
+
+    private sealed interface Outcome {
+        data class Done(val result: TranscribeResult) : Outcome
+        data class Retryable(val reason: String) : Outcome
+    }
+
+    private fun once(wav: ByteArray, key: String, model: String, smart: Boolean, vocab: List<String>): Outcome {
+        if (!inlineRefused) {
+            val inline = JSONObject().put("inlineData", JSONObject()
+                .put("mimeType", MIME).put("data", Base64.getEncoder().encodeToString(wav)))
+            val r = generate(key, model, inline, smart, vocab)
+            if (r !is Outcome.Done || r.result != INLINE_REFUSED) return r
+            inlineRefused = true
+        }
+        val uri = upload(wav, key) ?: return Outcome.Retryable("upload failed")
+        val filePart = JSONObject().put("fileData", JSONObject().put("mimeType", MIME).put("fileUri", uri))
+        val r = generate(key, model, filePart, smart, vocab)
+        return if (r is Outcome.Done && r.result == INLINE_REFUSED) {
+            Outcome.Done(TranscribeResult.Failed("Gemini refused the request"))
+        } else r
+    }
+
+    private fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>): Outcome {
+        val cfg = JSONObject().put("mode", if (smart) "SMART" else "VERBATIM")
+        if (vocab.isNotEmpty()) cfg.put("customVocabulary", JSONArray(vocab))
+        val body = JSONObject()
+            .put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(part))))
+            .put("generationConfig", JSONObject().put("audioTranscriptionConfig", cfg))
+        val req = Request.Builder()
+            .url("${base}v1beta/models/$model:generateContent")
+            .header("x-goog-api-key", key)
+            .post(body.toString().toRequestBody(JSON))
+            .build()
+        http.newCall(req).execute().use { resp ->
+            return when {
+                resp.code == 401 || resp.code == 403 -> Outcome.Done(TranscribeResult.BadKey)
+                resp.code == 400 -> Outcome.Done(INLINE_REFUSED)
+                resp.code >= 500 || resp.code == 429 -> Outcome.Retryable("HTTP ${resp.code}")
+                !resp.isSuccessful -> Outcome.Done(TranscribeResult.Failed("Gemini error ${resp.code}"))
+                else -> Outcome.Done(parse(resp.body?.string().orEmpty()))
+            }
+        }
+    }
+
+    private fun parse(json: String): TranscribeResult {
+        val candidates = JSONObject(json).optJSONArray("candidates") ?: return TranscribeResult.Empty
+        if (candidates.length() == 0) return TranscribeResult.Empty
+        val parts = candidates.getJSONObject(0).optJSONObject("content")?.optJSONArray("parts")
+            ?: return TranscribeResult.Empty
+        val text = buildString {
+            for (i in 0 until parts.length()) append(parts.getJSONObject(i).optString("text"))
+        }.trim()
+        return if (text.isEmpty()) TranscribeResult.Empty else TranscribeResult.Text(text)
+    }
+
+    /** Files API resumable upload; returns the file URI. */
+    private fun upload(wav: ByteArray, key: String): String? {
+        val start = Request.Builder()
+            .url("${base}upload/v1beta/files")
+            .header("x-goog-api-key", key)
+            .header("X-Goog-Upload-Protocol", "resumable")
+            .header("X-Goog-Upload-Command", "start")
+            .header("X-Goog-Upload-Header-Content-Length", wav.size.toString())
+            .header("X-Goog-Upload-Header-Content-Type", MIME)
+            .post(JSONObject().put("file", JSONObject().put("display_name", "kkb-clip")).toString().toRequestBody(JSON))
+            .build()
+        val session = http.newCall(start).execute().use { r ->
+            if (r.code == 401 || r.code == 403) throw IOException("upload not allowed")
+            r.header("x-goog-upload-url")
+        } ?: return null
+        val put = Request.Builder()
+            .url(session)
+            .header("x-goog-api-key", key)
+            .header("X-Goog-Upload-Offset", "0")
+            .header("X-Goog-Upload-Command", "upload, finalize")
+            .post(wav.toRequestBody(MIME.toMediaType()))
+            .build()
+        return http.newCall(put).execute().use { r ->
+            if (!r.isSuccessful) null
+            else JSONObject(r.body?.string().orEmpty()).optJSONObject("file")?.optString("uri")?.ifEmpty { null }
+        }
+    }
+
+    private companion object {
+        const val MIME = "audio/wav"
+        val JSON = "application/json".toMediaType()
+        val INLINE_REFUSED = TranscribeResult.Failed("inline refused")
+    }
+}

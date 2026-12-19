@@ -1,0 +1,107 @@
+package com.kris.keyboard.voice
+
+import java.util.Base64
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.SocketPolicy
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GeminiClientTest {
+    private val server = MockWebServer().apply { start() }
+    private val client = GeminiClient(OkHttpClient(), server.url("/").toString())
+    private val wav = byteArrayOf(1, 2, 3, 4)
+
+    @After fun stop() = server.shutdown()
+
+    private fun ok(text: String) = MockResponse().setBody(
+        """{"candidates":[{"content":{"parts":[{"text":"$text"}]}}]}""",
+    )
+    private fun call(smart: Boolean = true) = runBlocking {
+        client.transcribe(wav, "KEY123", "gemini-3.5-transcribe", smart, listOf("2Spot", "BB Store"))
+    }
+
+    @Test fun sendsInlineWavWithSmartModeAndVocabulary() {
+        server.enqueue(ok("สวัสดี"))
+        call()
+        val req = server.takeRequest()
+        assertEquals("/v1beta/models/gemini-3.5-transcribe:generateContent", req.path)
+        assertEquals("KEY123", req.getHeader("x-goog-api-key"))
+        val body = JSONObject(req.body.readUtf8())
+        val inline = body.getJSONArray("contents").getJSONObject(0).getJSONArray("parts").getJSONObject(0).getJSONObject("inlineData")
+        assertEquals("audio/wav", inline.getString("mimeType"))
+        assertEquals(Base64.getEncoder().encodeToString(wav), inline.getString("data"))
+        val cfg = body.getJSONObject("generationConfig").getJSONObject("audioTranscriptionConfig")
+        assertEquals("SMART", cfg.getString("mode"))
+        assertEquals("BB Store", cfg.getJSONArray("customVocabulary").getString(1))
+        assertFalse(cfg.has("languageCodes"))
+    }
+
+    @Test fun verbatimWhenCleanUpOff() {
+        server.enqueue(ok("x")); call(smart = false)
+        val cfg = JSONObject(server.takeRequest().body.readUtf8()).getJSONObject("generationConfig").getJSONObject("audioTranscriptionConfig")
+        assertEquals("VERBATIM", cfg.getString("mode"))
+    }
+
+    @Test fun parsesTextFromParts() {
+        server.enqueue(MockResponse().setBody("""{"candidates":[{"content":{"parts":[{"text":"ประชุม "},{"text":"at 3pm. "}]}}]}"""))
+        assertEquals(TranscribeResult.Text("ประชุม at 3pm."), call())
+    }
+
+    @Test fun emptyCandidatesIsEmpty() {
+        server.enqueue(MockResponse().setBody("""{"candidates":[]}"""))
+        assertEquals(TranscribeResult.Empty, call())
+    }
+
+    @Test fun unauthorizedIsBadKey() {
+        server.enqueue(MockResponse().setResponseCode(401)); assertEquals(TranscribeResult.BadKey, call())
+        server.enqueue(MockResponse().setResponseCode(403)); assertEquals(TranscribeResult.BadKey, call())
+    }
+
+    @Test fun retriesOnceOn503ThenSucceeds() {
+        server.enqueue(MockResponse().setResponseCode(503)); server.enqueue(ok("hi"))
+        assertEquals(TranscribeResult.Text("hi"), call()); assertEquals(2, server.requestCount)
+    }
+
+    @Test fun twoFailuresIsFailed() {
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
+        server.enqueue(MockResponse().setResponseCode(500))
+        assertTrue(call() is TranscribeResult.Failed); assertEquals(2, server.requestCount)
+    }
+
+    @Test fun badRequestFallsBackToFilesApi() {
+        val session = server.url("/upload-session").toString()
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"inline not supported"}}"""))
+        server.enqueue(MockResponse().addHeader("x-goog-upload-url", session))
+        server.enqueue(MockResponse().setBody("""{"file":{"uri":"https://files/abc"}}"""))
+        server.enqueue(ok("ok"))
+        assertEquals(TranscribeResult.Text("ok"), call())
+        server.takeRequest()
+        val start = server.takeRequest()
+        assertEquals("/upload/v1beta/files", start.path)
+        assertEquals("start", start.getHeader("X-Goog-Upload-Command"))
+        val upload = server.takeRequest()
+        assertEquals("/upload-session", upload.path)
+        assertEquals("upload, finalize", upload.getHeader("X-Goog-Upload-Command"))
+        val gen = JSONObject(server.takeRequest().body.readUtf8())
+        val fd = gen.getJSONArray("contents").getJSONObject(0).getJSONArray("parts").getJSONObject(0).getJSONObject("fileData")
+        assertEquals("https://files/abc", fd.getString("fileUri"))
+        // Second call skips inline.
+        server.enqueue(MockResponse().addHeader("x-goog-upload-url", session))
+        server.enqueue(MockResponse().setBody("""{"file":{"uri":"https://files/def"}}"""))
+        server.enqueue(ok("again"))
+        assertEquals(TranscribeResult.Text("again"), call())
+        assertEquals("/upload/v1beta/files", server.takeRequest().path)
+    }
+
+    @Test fun malformedJsonIsFailed() {
+        server.enqueue(MockResponse().setBody("not json"))
+        assertTrue(call() is TranscribeResult.Failed)
+    }
+}
