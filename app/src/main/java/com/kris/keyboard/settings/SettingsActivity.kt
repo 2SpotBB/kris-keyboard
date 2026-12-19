@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.kris.keyboard.ui.ThemeMode
 import com.kris.keyboard.ime.Lang
+import com.kris.keyboard.suggest.AssistHolder
 import com.kris.keyboard.voice.GeminiClient
 import com.kris.keyboard.voice.KeyCheck
 import okhttp3.OkHttpClient
@@ -110,10 +111,13 @@ class SettingsActivity : ComponentActivity() {
         val thLetter by prefs.letterSizeSp(Lang.TH).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
         val enLetter by prefs.letterSizeSp(Lang.EN).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
         val autoStop by prefs.autoStopMs.collectAsState(Prefs.DEFAULT_AUTO_STOP)
+        val autocorrect by prefs.autocorrect.collectAsState(true)
+        var fixModelText by remember { mutableStateOf("") }
+        var cleared by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { fixModelText = prefs.fixModel.first() }
         var keyCheck by remember { mutableStateOf<String?>(null) }
         val gemini = remember { GeminiClient(OkHttpClient()) }
         val vibrate by prefs.vibrate.collectAsState(true)
-        val nextWord by prefs.nextWord.collectAsState(true)
         val cleanUp by prefs.cleanUpSpeech.collectAsState(true)
         var modelText by remember { mutableStateOf("") }
         var vocabText by remember { mutableStateOf("") }
@@ -226,11 +230,24 @@ class SettingsActivity : ComponentActivity() {
                     { scope.launch { prefs.setKeyHeightDp(Lang.EN, it) } },
                     { scope.launch { prefs.setLetterSizeSp(Lang.EN, it) } })
                 SwitchRow("Vibrate on key press", null, vibrate) { scope.launch { prefs.setVibrate(it) } }
-                SwitchRow("Next-word suggestions", "Arrives in a later update", nextWord) { scope.launch { prefs.setNextWord(it) } }
+                SwitchRow("Autocorrect", "Fixes typos when you press space; Delete undoes", autocorrect) {
+                    scope.launch { prefs.setAutocorrect(it) }
+                }
+                OutlinedTextField(
+                    value = fixModelText,
+                    onValueChange = { v -> fixModelText = v; scope.launch { prefs.setFixModel(v) } },
+                    label = { Text("✨ แก้ model") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
 
             Section("Your data") {
-                Text("Learned words are stored on this phone only. Learning arrives in a later update.", fontSize = 13.sp)
+                Text("Learned words are stored on this phone only.", fontSize = 13.sp)
+                TextButton(onClick = {
+                    scope.launch(kotlinx.coroutines.Dispatchers.IO) { AssistHolder.userWords(this@SettingsActivity).clear() }
+                    cleared = true
+                }) { Text(if (cleared) "Learned words cleared" else "Clear learned words") }
             }
         }
     }

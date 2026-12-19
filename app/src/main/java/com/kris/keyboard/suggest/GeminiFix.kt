@@ -96,8 +96,14 @@ fun diff(old: String, new: String): Diff {
     val spans = mutableListOf<IntRange>()
     var changes = 0
     var i = 0; var j = 0; var inChange = false; var spanStart = -1
+    // A change is highlighted together with the letter before it, so a removed mark or a single
+    // added letter is still visible; a pure deletion highlights the letter it followed.
     fun close() {
-        if (spanStart >= 0 && j > spanStart) spans += spanStart until j
+        if (spanStart >= 0) {
+            val from = maxOf(0, spanStart - 1)
+            val to = maxOf(j, from + 1).coerceAtMost(m)
+            if (to > from) spans += from until to
+        }
         spanStart = -1
     }
     while (i < n || j < m) {

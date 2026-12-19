@@ -1,0 +1,76 @@
+package com.kris.keyboard.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.kris.keyboard.suggest.FixState
+
+private val Blue = Color(0xFFA8C7FA)
+
+/** The ✨ แก้ result card (reference UI: Autocorrect · ✨ แก้ with Gemini). */
+@Composable
+fun FixCard(state: FixState, colors: KeyboardColors, onApply: () -> Unit, onDismiss: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 2.dp)
+            .background(Color(0xFF262A33), RoundedCornerShape(14.dp))
+            .border(1.dp, Color(0xFF3B4555), RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        val header = when (state) {
+            is FixState.Ready -> "Gemini แก้ให้ ${state.diff.changes} จุด"
+            FixState.Working -> "กำลังตรวจ…"
+            FixState.NoChanges -> "ไม่มีอะไรต้องแก้"
+            is FixState.Error -> state.message
+            FixState.Idle -> ""
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(KeyIcons.Sparkle, null, tint = Blue, modifier = Modifier.size(14.dp))
+            Text(header, color = Blue, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
+        }
+        if (state is FixState.Ready) {
+            val text = buildAnnotatedString {
+                append(state.fixed)
+                state.diff.spans.forEach {
+                    addStyle(
+                        SpanStyle(background = Blue.copy(alpha = 0.18f), textDecoration = TextDecoration.Underline),
+                        it.first, it.last + 1,
+                    )
+                }
+            }
+            Text(text, color = colors.text, fontSize = 16.sp, lineHeight = 24.sp)
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+            Pill(if (state is FixState.Ready) "ยกเลิก" else "ปิด", colors.letterKey, colors.text, onDismiss)
+            if (state is FixState.Ready) Pill("ใช้ข้อความนี้", Blue, Color(0xFF0B1D3A), onApply)
+        }
+    }
+}
+
+@Composable
+private fun Pill(label: String, bg: Color, fg: Color, onClick: () -> Unit) {
+    Box(
+        Modifier.background(bg, RoundedCornerShape(18.dp)).clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) { Text(label, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
+}

@@ -22,11 +22,15 @@ class VoiceUiTest {
     @get:Rule val rule = createComposeRule()
     private val calls = mutableListOf<String>()
 
-    private fun strip(showMic: Boolean = true, chip: VoiceChip? = null, notice: String? = null, tookMs: Long? = null) = rule.setContent {
+    private fun strip(
+        showMic: Boolean = true, chip: VoiceChip? = null, notice: String? = null, tookMs: Long? = null,
+        words: List<String> = emptyList(), showFix: Boolean = false,
+    ) = rule.setContent {
         SuggestionStrip(
             chip = chip, notice = notice, showMic = showMic, colors = KeyboardColors.Dark, tookMs = tookMs,
             onMic = { calls += "mic" }, onUndo = { calls += "undo" }, onRetry = { calls += "retry" },
             onSettings = { calls += "settings" },
+            words = words, onPick = { calls += "pick:$it" }, showFix = showFix, onFix = { calls += "fix" },
         )
     }
 
@@ -43,6 +47,38 @@ class VoiceUiTest {
 
     @Test fun settingsButtonOpensSettings() {
         strip(); rule.onNodeWithTag("settings").performClick(); assertEquals(listOf("settings"), calls)
+    }
+
+    @Test fun suggestionTapCallsPick() {
+        strip(words = listOf("meeting", "meet", "meetup")); rule.onNodeWithText("meet").performClick()
+        assertEquals(listOf("pick:meet"), calls)
+    }
+
+    @Test fun bestSuggestionIsInTheMiddle() {
+        strip(words = listOf("meeting", "meet", "meetup"))
+        val order = rule.onAllNodesWithTag("suggestion").fetchSemanticsNodes()
+            .map { it.config[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription].first() }
+        assertEquals(listOf("meet", "meeting", "meetup"), order)
+    }
+
+    @Test fun fixChipShownOnlyWhenAllowed() {
+        strip(showFix = false); rule.onAllNodesWithTag("chip:fix").assertCountEquals(0)
+    }
+
+    @Test fun fixChipCallsFix() {
+        strip(showFix = true); rule.onNodeWithTag("chip:fix").performClick(); assertEquals(listOf("fix"), calls)
+    }
+
+    @Test fun fixCardButtons() {
+        rule.setContent {
+            FixCard(
+                state = com.kris.keyboard.suggest.FixState.Ready("ขออนุญาติ", "ขออนุญาต", com.kris.keyboard.suggest.diff("ขออนุญาติ", "ขออนุญาต")),
+                colors = KeyboardColors.Dark, onApply = { calls += "apply" }, onDismiss = { calls += "dismiss" },
+            )
+        }
+        rule.onNodeWithText("Gemini แก้ให้ 1 จุด").assertExists()
+        rule.onNodeWithText("ใช้ข้อความนี้").performClick(); rule.onNodeWithText("ยกเลิก").performClick()
+        assertEquals(listOf("apply", "dismiss"), calls)
     }
 
     @Test fun tapMicCallsStart() {

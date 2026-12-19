@@ -47,6 +47,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
+import kotlinx.coroutines.Job
+import com.kris.keyboard.suggest.AssistHolder
+import com.kris.keyboard.suggest.FixController
+import com.kris.keyboard.suggest.FixResult
+import com.kris.keyboard.suggest.FixState
+import com.kris.keyboard.suggest.GeminiFixClient
+import com.kris.keyboard.suggest.Suggestions
+import com.kris.keyboard.ui.FixCard
 import com.kris.keyboard.settings.Prefs
 import com.kris.keyboard.ui.KeyboardView
 import com.kris.keyboard.ui.ThemeMode
@@ -124,12 +132,49 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         notice.value = null
         voice.dismissMessage()
         controller.onKey(action)
+        refreshSuggestions()
+    }
+
+    // --- Suggestions, autocorrect, ✨ แก้ ---
+    private val suggestions = MutableStateFlow(Suggestions.NONE)
+    private val hasText = MutableStateFlow(false)
+    private var suggestJob: Job? = null
+    private val fixClient by lazy { GeminiFixClient(http) }
+    private val fixer by lazy {
+        FixController(lifecycleScope, output) { text ->
+            withContext(Dispatchers.Default) {
+                val key = keyStore.load()
+                if (key == null) FixResult.BadKey else fixClient.fix(text, key, prefs.fixModel.first())
+            }
+        }
+    }
+
+    /** Latest request wins; runs off the main thread so keys never wait for the dictionary. */
+    private fun refreshSuggestions() {
+        suggestJob?.cancel()
+        suggestJob = lifecycleScope.launch {
+            val (s, text) = withContext(Dispatchers.Default) {
+                controller.suggestions() to (output.textBeforeCursor(2).isNotBlank())
+            }
+            suggestions.value = s
+            hasText.value = text
+        }
+    }
+
+    private fun onPick(word: String) {
+        controller.pickSuggestion(word)
+        refreshSuggestions()
     }
 
     override fun onCreate() {
         super.onCreate()
         savedState.performRestore(null)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+        lifecycleScope.launch {
+            val assist = withContext(Dispatchers.IO) { AssistHolder.load(this@KrisImeService) }
+            controller.assist = assist
+            prefs.autocorrect.collect { assist.autocorrect = it }
+        }
     }
 
     override fun onCreateInputView(): View {
@@ -158,6 +203,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val chip by voice.chip.collectAsState()
                 val tookMs by voice.lastTranscribeMs.collectAsState()
                 val note by notice.collectAsState()
+                val sugg by suggestions.collectAsState()
+                val textThere by hasText.collectAsState()
+                val fixState by fixer.state.collectAsState()
+                val textField = state.field == FieldKind.TEXT
                 val colors = keyboardColors(theme)
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
                 KeyboardView(
@@ -167,7 +216,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                     keyHeight = keyHeightDp.dp,
                     letterSize = letterSp.sp,
                     strip = {
-                        SuggestionStrip(
+                        if (fixState != FixState.Idle) FixCard(
+                            state = fixState, colors = colors,
+                            onApply = { fixer.apply(); refreshSuggestions() }, onDismiss = fixer::dismiss,
+                        ) else SuggestionStrip(
                             chip = chip,
                             notice = note ?: (voiceState as? VoiceState.Error)?.message,
                             showMic = state.field != FieldKind.PASSWORD && state.field != FieldKind.PIN && !listening,
@@ -177,6 +229,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             onUndo = voice::undo,
                             onRetry = voice::retry,
                             onSettings = ::openSettings,
+                            words = if (textField) sugg.words else emptyList(),
+                            onPick = ::onPick,
+                            showFix = textField && textThere && !listening,
+                            onFix = fixer::start,
                         )
                     },
                     onKey = ::onKey,
@@ -199,6 +255,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         selStart = info.initialSelStart
         selEnd = info.initialSelEnd
         controller.onStartInput(fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty())
+        refreshSuggestions()
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
     }
 
@@ -207,6 +264,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         candidatesStart: Int, candidatesEnd: Int,
     ) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
+        refreshSuggestions()
         selStart = newSelStart
         selEnd = newSelEnd
     }
@@ -214,7 +272,9 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     override fun onFinishInputView(finishingInput: Boolean) {
         super.onFinishInputView(finishingInput)
         voice.cancel()
+        fixer.dismiss()
         notice.value = null
+        lifecycleScope.launch(Dispatchers.IO) { AssistHolder.userWords(this@KrisImeService).save() }
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
     }
 

@@ -22,7 +22,7 @@ class KeyboardController(
     private val out: TextOutput,
     private val now: () -> Long,
     initialLang: Lang = Lang.TH,
-    private val assist: TypingAssist? = null,
+    var assist: TypingAssist? = null,
 ) {
     private val _state = MutableStateFlow(KeyboardState(LayoutId.TH, initialLang, ShiftState.OFF, FieldKind.TEXT))
     val state: StateFlow<KeyboardState> = _state
@@ -40,7 +40,7 @@ class KeyboardController(
 
     /** Suggestions for the text before the cursor; empty where suggestions are off. */
     fun suggestions(): Suggestions =
-        if (!assistOn) Suggestions.NONE else assist!!.suggest(out.textBeforeCursor(48), _state.value.lang)
+        if (!assistOn) Suggestions.NONE else assist?.suggest(out.textBeforeCursor(48), _state.value.lang) ?: Suggestions.NONE
 
     /** Replaces the word being typed with [word]; English gets a trailing space. */
     fun pickSuggestion(word: String) {
@@ -49,7 +49,7 @@ class KeyboardController(
         out.deleteChars(s.piece.length)
         out.commit(word)
         if (_state.value.lang == Lang.EN) out.commit(" ")
-        if (assistOn) assist!!.learn(word, prev)
+        if (assistOn) assist?.learn(word, prev)
         lastCorrection = null
         if (_state.value.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
         maybeAutoCap()
@@ -58,19 +58,20 @@ class KeyboardController(
     /** Autocorrects and learns the finished word just before a separator is typed. */
     private fun finishWord(separator: String) {
         lastCorrection = null
-        if (!assistOn) return
+        val a = assist
+        if (!assistOn || a == null) return
         val before = out.textBeforeCursor(64)
-        val s = assist!!.suggest(before, _state.value.lang)
+        val s = a.suggest(before, _state.value.lang)
         val word = s.piece
         if (word.isEmpty()) return
         val prev = previousWord(before.dropLast(word.length))
-        val fix = s.correction?.takeIf { assist.autocorrect && word !in rejected && it != word }
+        val fix = s.correction?.takeIf { a.autocorrect && word !in rejected && it != word }
         if (fix != null) {
             out.deleteChars(word.length)
             out.commit(fix)
             lastCorrection = Correction(word, fix, separator)
         }
-        assist.learn(fix ?: word, prev)
+        a.learn(fix ?: word, prev)
     }
 
     private fun previousWord(text: String): String? =
