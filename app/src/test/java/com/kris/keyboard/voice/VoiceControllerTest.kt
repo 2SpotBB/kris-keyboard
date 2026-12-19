@@ -41,9 +41,10 @@ class VoiceControllerTest {
     private val clips = MemClips()
     private val results = ArrayDeque<TranscribeResult>()
     private val sent = mutableListOf<ByteArray>()
+    var throwOnTranscribe = false
     private val vc = VoiceController(
         scope, out, rec,
-        transcribe = { sent += it; results.removeFirst() },
+        transcribe = { sent += it; if (throwOnTranscribe) error("boom"); results.removeFirst() },
         clips = clips, now = { scope.testScheduler.currentTime },
     )
 
@@ -130,12 +131,18 @@ class VoiceControllerTest {
 
     @Test fun shortClipIsDiscarded() {
         rec.pcm = ShortArray(4_000); vc.start(); vc.stop(); scope.advanceUntilIdle()
-        assertTrue(sent.isEmpty()); assertEquals(VoiceState.Idle, vc.state.value)
+        assertTrue(sent.isEmpty()); assertTrue(vc.state.value is VoiceState.Error)
     }
 
     @Test fun silentClipIsDiscarded() {
         rec.speech = false; vc.start(); vc.stop(); scope.advanceUntilIdle()
         assertTrue(sent.isEmpty())
+        assertEquals("Couldn't hear anything — try again", (vc.state.value as VoiceState.Error).message)
+    }
+
+    @Test fun unexpectedErrorShowsRetryInsteadOfCrashing() {
+        throwOnTranscribe = true; vc.start(); vc.stop(); scope.advanceUntilIdle()
+        assertTrue((vc.state.value as VoiceState.Error).canRetry); assertEquals(VoiceChip.RETRY, vc.chip.value)
     }
 
     @Test fun autoStopTranscribes() {

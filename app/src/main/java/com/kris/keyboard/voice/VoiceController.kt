@@ -1,6 +1,7 @@
 package com.kris.keyboard.voice
 
 import com.kris.keyboard.ime.TextOutput
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -65,7 +66,7 @@ class VoiceController(
         if (_state.value !is VoiceState.Recording) return
         val pcm = recorder.stop()
         if (!recorder.heardSpeech || pcm.size < MIN_SAMPLES) {
-            _state.value = VoiceState.Idle
+            _state.value = VoiceState.Error(NOTHING_HEARD, canRetry = false)
             return
         }
         val wav = WavEncoder.encode(pcm)
@@ -108,7 +109,14 @@ class VoiceController(
     private fun send(wav: ByteArray) {
         _state.value = VoiceState.Transcribing
         job = scope.launch {
-            when (val r = transcribe(wav)) {
+            val r = try {
+                transcribe(wav)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                TranscribeResult.Failed("Couldn't reach Gemini")
+            }
+            when (r) {
                 is TranscribeResult.Text -> {
                     val text = Spacing.withLeadingSpace(out.textBeforeCursor(1), r.text)
                     out.commit(text)
@@ -119,7 +127,7 @@ class VoiceController(
                     delay(UNDO_MS)
                     if (_chip.value == VoiceChip.UNDO && lastInserted === text) _chip.value = null
                 }
-                TranscribeResult.Empty -> fail("Couldn't hear anything — try again", retry = true)
+                TranscribeResult.Empty -> fail(NOTHING_HEARD, retry = true)
                 TranscribeResult.BadKey -> {
                     clips.clear()
                     fail("Check your Gemini key in Settings", retry = false)
@@ -137,5 +145,6 @@ class VoiceController(
     private companion object {
         const val MIN_SAMPLES = 8_000 // 0.5 s at 16 kHz
         const val UNDO_MS = 5_000L
+        const val NOTHING_HEARD = "Couldn't hear anything — try again"
     }
 }

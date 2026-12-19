@@ -40,7 +40,9 @@ import com.kris.keyboard.voice.VoiceState
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import com.kris.keyboard.settings.Prefs
 import com.kris.keyboard.ui.KeyboardView
@@ -72,7 +74,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private var vibrate = true
     private val notice = MutableStateFlow<String?>(null)
     private val http by lazy {
-        OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).callTimeout(30, TimeUnit.SECONDS).build()
+        OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).callTimeout(120, TimeUnit.SECONDS).build()
     }
     private val gemini by lazy { GeminiClient(http) }
     private val voice by lazy {
@@ -81,11 +83,13 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             out = output,
             recorder = MicRecorder(),
             transcribe = { wav ->
-                val key = keyStore.load()
-                if (key == null) TranscribeResult.BadKey
-                else gemini.transcribe(
-                    wav, key, prefs.model.first(), prefs.cleanUpSpeech.first(), prefs.vocabulary.first(),
-                )
+                withContext(Dispatchers.Default) {
+                    val key = keyStore.load()
+                    if (key == null) TranscribeResult.BadKey
+                    else gemini.transcribe(
+                        wav, key, prefs.model.first(), prefs.cleanUpSpeech.first(), prefs.vocabulary.first(),
+                    )
+                }
             },
             clips = FileClipStore(cacheDir),
             now = { SystemClock.elapsedRealtime() },
@@ -100,7 +104,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         }
         lifecycleScope.launch {
             if (keyStore.load() == null) notice.value = "Add your Gemini key in Settings"
-            else voice.start()
+            else if (isInputViewShown) voice.start()
         }
     }
 

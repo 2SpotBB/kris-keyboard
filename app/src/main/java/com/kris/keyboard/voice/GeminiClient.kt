@@ -2,8 +2,13 @@ package com.kris.keyboard.voice
 
 import java.io.IOException
 import java.util.Base64
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.suspendCancellableCoroutine
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.Response
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -32,9 +37,10 @@ class GeminiClient(
         model: String,
         smart: Boolean,
         vocabulary: List<String>,
-    ): TranscribeResult = withContext(Dispatchers.IO) {
+    ): TranscribeResult {
         var attempt = 0
         while (true) {
+            kotlin.coroutines.coroutineContext.ensureActive()
             attempt++
             val outcome = try {
                 once(wav, apiKey, model, smart, vocabulary)
@@ -44,13 +50,21 @@ class GeminiClient(
                 Outcome.Done(TranscribeResult.Failed("Unexpected reply from Gemini"))
             }
             when (outcome) {
-                is Outcome.Done -> return@withContext outcome.result
+                is Outcome.Done -> return outcome.result
                 is Outcome.Retryable ->
-                    if (attempt >= 2) return@withContext TranscribeResult.Failed("Couldn't reach Gemini: ${outcome.reason}")
+                    if (attempt >= 2) return TranscribeResult.Failed("Couldn't reach Gemini: ${outcome.reason}")
             }
         }
-        @Suppress("UNREACHABLE_CODE")
-        TranscribeResult.Failed("unreachable")
+    }
+
+    /** Runs the call off the main thread; cancelling the coroutine cancels the HTTP request. */
+    private suspend fun Request.send(): Response = suspendCancellableCoroutine { cont ->
+        val call = http.newCall(this)
+        cont.invokeOnCancellation { call.cancel() }
+        call.enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) { cont.resumeWithException(e) }
+            override fun onResponse(call: Call, response: Response) { cont.resume(response) }
+        })
     }
 
     private sealed interface Outcome {
@@ -58,7 +72,7 @@ class GeminiClient(
         data class Retryable(val reason: String) : Outcome
     }
 
-    private fun once(wav: ByteArray, key: String, model: String, smart: Boolean, vocab: List<String>): Outcome {
+    private suspend fun once(wav: ByteArray, key: String, model: String, smart: Boolean, vocab: List<String>): Outcome {
         if (!inlineRefused) {
             val inline = JSONObject().put("inlineData", JSONObject()
                 .put("mimeType", MIME).put("data", Base64.getEncoder().encodeToString(wav)))
@@ -74,7 +88,7 @@ class GeminiClient(
         } else r
     }
 
-    private fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>): Outcome {
+    private suspend fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>): Outcome {
         val cfg = JSONObject().put("mode", if (smart) "SMART" else "VERBATIM")
         if (vocab.isNotEmpty()) cfg.put("customVocabulary", JSONArray(vocab))
         val body = JSONObject()
@@ -85,14 +99,26 @@ class GeminiClient(
             .header("x-goog-api-key", key)
             .post(body.toString().toRequestBody(JSON))
             .build()
-        http.newCall(req).execute().use { resp ->
+        req.send().use { resp ->
             return when {
                 resp.code == 401 || resp.code == 403 -> Outcome.Done(TranscribeResult.BadKey)
-                resp.code == 400 -> Outcome.Done(INLINE_REFUSED)
+                resp.code == 413 -> Outcome.Done(INLINE_REFUSED)
+                resp.code == 400 -> classify400(resp.body?.string().orEmpty())
                 resp.code >= 500 || resp.code == 429 -> Outcome.Retryable("HTTP ${resp.code}")
                 !resp.isSuccessful -> Outcome.Done(TranscribeResult.Failed("Gemini error ${resp.code}"))
                 else -> Outcome.Done(parse(resp.body?.string().orEmpty()))
             }
+        }
+    }
+
+    /** A bad key comes back as 400; only a size complaint means "send the clip as a file". */
+    private fun classify400(body: String): Outcome {
+        val message = runCatching { JSONObject(body).getJSONObject("error").optString("message") }.getOrDefault("")
+        return when {
+            body.contains("API_KEY_INVALID") || message.contains("API key", ignoreCase = true) ->
+                Outcome.Done(TranscribeResult.BadKey)
+            SIZE_WORDS.any { message.contains(it, ignoreCase = true) } -> Outcome.Done(INLINE_REFUSED)
+            else -> Outcome.Done(TranscribeResult.Failed("Gemini error: ${message.ifEmpty { "bad request" }}"))
         }
     }
 
@@ -108,7 +134,7 @@ class GeminiClient(
     }
 
     /** Files API resumable upload; returns the file URI. */
-    private fun upload(wav: ByteArray, key: String): String? {
+    private suspend fun upload(wav: ByteArray, key: String): String? {
         val start = Request.Builder()
             .url("${base}upload/v1beta/files")
             .header("x-goog-api-key", key)
@@ -118,18 +144,17 @@ class GeminiClient(
             .header("X-Goog-Upload-Header-Content-Type", MIME)
             .post(JSONObject().put("file", JSONObject().put("display_name", "kkb-clip")).toString().toRequestBody(JSON))
             .build()
-        val session = http.newCall(start).execute().use { r ->
+        val session = start.send().use { r ->
             if (r.code == 401 || r.code == 403) throw IOException("upload not allowed")
             r.header("x-goog-upload-url")
         } ?: return null
         val put = Request.Builder()
             .url(session)
-            .header("x-goog-api-key", key)
             .header("X-Goog-Upload-Offset", "0")
             .header("X-Goog-Upload-Command", "upload, finalize")
             .post(wav.toRequestBody(MIME.toMediaType()))
             .build()
-        return http.newCall(put).execute().use { r ->
+        return put.send().use { r ->
             if (!r.isSuccessful) null
             else JSONObject(r.body?.string().orEmpty()).optJSONObject("file")?.optString("uri")?.ifEmpty { null }
         }
@@ -139,5 +164,6 @@ class GeminiClient(
         const val MIME = "audio/wav"
         val JSON = "application/json".toMediaType()
         val INLINE_REFUSED = TranscribeResult.Failed("inline refused")
+        val SIZE_WORDS = listOf("size", "too large", "exceeds", "inline")
     }
 }

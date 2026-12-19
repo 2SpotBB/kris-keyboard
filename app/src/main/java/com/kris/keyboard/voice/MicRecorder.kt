@@ -33,19 +33,16 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
         running = true
         val startedAt = SystemClock.elapsedRealtime()
         worker = thread(name = "kkb-mic") {
-            val buf = ShortArray(CHUNK)
-            while (running) {
-                val n = r.read(buf, 0, buf.size)
-                if (n <= 0) continue
-                synchronized(samples) { samples.append(buf, n) }
-                val level = rms(buf, n)
-                onLevel(level)
-                val elapsed = SystemClock.elapsedRealtime() - startedAt
-                if (detector.onChunk(level, elapsed) || elapsed >= maxMs) {
-                    running = false
-                    onAutoStop()
-                }
-            }
+            pumpMic(
+                read = { buf -> r.read(buf, 0, buf.size) },
+                elapsedMs = { SystemClock.elapsedRealtime() - startedAt },
+                detector = detector,
+                maxMs = maxMs,
+                isRunning = { running },
+                onSamples = { buf, n -> synchronized(samples) { samples.append(buf, n) } },
+                onLevel = onLevel,
+                onStop = { running = false; onAutoStop() },
+            )
         }
         return true
     }
@@ -85,4 +82,29 @@ internal class ShortArrayBuilder {
     }
     fun toArray(): ShortArray = data.copyOf(size)
     fun clear() { size = 0 }
+}
+
+/** The recording loop, separated from AudioRecord so it can be tested. */
+internal fun pumpMic(
+    read: (ShortArray) -> Int,
+    elapsedMs: () -> Long,
+    detector: SilenceDetector,
+    maxMs: Long,
+    isRunning: () -> Boolean,
+    onSamples: (ShortArray, Int) -> Unit,
+    onLevel: (Int) -> Unit,
+    onStop: () -> Unit,
+) {
+    val buf = ShortArray(1_600)
+    while (isRunning()) {
+        val n = read(buf)
+        if (n < 0) { onStop(); return }                // mic error: stop instead of spinning
+        if (n > 0) {
+            onSamples(buf, n)
+            val level = rms(buf, n)
+            onLevel(level)
+            if (detector.onChunk(level, elapsedMs())) { onStop(); return }
+        }
+        if (elapsedMs() >= maxMs) { onStop(); return }
+    }
 }

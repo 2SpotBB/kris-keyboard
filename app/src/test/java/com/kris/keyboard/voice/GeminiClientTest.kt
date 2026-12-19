@@ -1,6 +1,7 @@
 package com.kris.keyboard.voice
 
 import java.util.Base64
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -77,7 +78,7 @@ class GeminiClientTest {
 
     @Test fun badRequestFallsBackToFilesApi() {
         val session = server.url("/upload-session").toString()
-        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"inline not supported"}}"""))
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"Request payload size exceeds the limit"}}"""))
         server.enqueue(MockResponse().addHeader("x-goog-upload-url", session))
         server.enqueue(MockResponse().setBody("""{"file":{"uri":"https://files/abc"}}"""))
         server.enqueue(ok("ok"))
@@ -98,6 +99,40 @@ class GeminiClientTest {
         server.enqueue(ok("again"))
         assertEquals(TranscribeResult.Text("again"), call())
         assertEquals("/upload/v1beta/files", server.takeRequest().path)
+    }
+
+    @Test fun invalidKeyAs400IsBadKey() {
+        server.enqueue(MockResponse().setResponseCode(400).setBody(
+            """{"error":{"code":400,"message":"API key not valid. Please pass a valid API key.","status":"INVALID_ARGUMENT","details":[{"reason":"API_KEY_INVALID"}]}}"""))
+        assertEquals(TranscribeResult.BadKey, call()); assertEquals(1, server.requestCount)
+    }
+
+    @Test fun other400IsFailedAndKeepsInline() {
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"models/xyz is not found"}}"""))
+        val r = call()
+        assertTrue(r is TranscribeResult.Failed && r.message.contains("not found"))
+        server.enqueue(ok("hi")); call()
+        server.takeRequest()
+        assertEquals("/v1beta/models/gemini-3.5-transcribe:generateContent", server.takeRequest().path)
+    }
+
+    @Test fun payloadTooLarge413FallsBackToFilesApi() {
+        server.enqueue(MockResponse().setResponseCode(413))
+        server.enqueue(MockResponse().addHeader("x-goog-upload-url", server.url("/s").toString()))
+        server.enqueue(MockResponse().setBody("""{"file":{"uri":"u"}}"""))
+        server.enqueue(ok("big"))
+        assertEquals(TranscribeResult.Text("big"), call())
+    }
+
+    @Test fun cancellingStopsTheRequestAndRetry() = kotlinx.coroutines.runBlocking {
+        server.enqueue(MockResponse().setHeadersDelay(1, java.util.concurrent.TimeUnit.SECONDS).setResponseCode(503))
+        server.enqueue(ok("never"))
+        val job = launch(kotlinx.coroutines.Dispatchers.Default) {
+            client.transcribe(wav, "K", "m", true, emptyList())
+        }
+        kotlinx.coroutines.delay(300); job.cancel()
+        kotlinx.coroutines.delay(2000)
+        assertEquals(1, server.requestCount)
     }
 
     @Test fun malformedJsonIsFailed() {
