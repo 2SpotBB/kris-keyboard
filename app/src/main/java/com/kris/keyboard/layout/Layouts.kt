@@ -17,7 +17,8 @@ object Layouts {
     private fun fn(label: String, action: KeyAction, width: Float = 1f, style: KeyStyle = KeyStyle.Function) =
         KeySpec(label, action, width = width, style = style)
 
-    private val blank = KeySpec("", KeyAction.None, style = KeyStyle.Blank)
+    /** Empty, untappable cell; a label is drawn centred and may spill into neighbouring blanks. */
+    private fun blank(label: String = "") = KeySpec(label, KeyAction.None, style = KeyStyle.Blank)
     private val shift = fn("Shift", KeyAction.Shift)
     private val delete = fn("Delete", KeyAction.Delete)
 
@@ -42,7 +43,7 @@ object Layouts {
     private val th = KeyboardLayout(
         LayoutId.TH,
         listOf(
-            listOf(blank, blank, blank, k("ภ", "4"), k("ถ", "5"), m("ุ"), m("ึ"),
+            listOf(blank(), blank("KKB v1"), blank(), k("ภ", "4"), k("ถ", "5"), m("ุ"), m("ึ"),
                 k("ค", "6"), k("ต", "7"), k("จ", "8"), k("ข", "9"), k("ช", "0")),
             listOf(k("ๆ"), k("ไ"), m("ำ"), k("พ"), k("ะ"), m("ั"), m("ี"),
                 k("ร"), k("น"), k("ย"), k("บ"), k("ล")),

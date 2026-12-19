@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -98,7 +99,15 @@ fun KeyButton(
     rollover: Rollover = remember { Rollover() },
 ) {
     if (spec.style == KeyStyle.Blank) {
-        Box(modifier.testTag("blank"))
+        // Empty, untappable space; may carry a quiet label such as the app name.
+        Box(modifier.testTag("blank"), contentAlignment = Alignment.Center) {
+            if (spec.label.isNotEmpty()) {
+                Text(
+                    spec.label, color = colors.hint, fontSize = 13.sp, softWrap = false,
+                    modifier = Modifier.wrapContentWidth(unbounded = true),
+                )
+            }
+        }
         return
     }
     val currentOnKey by rememberUpdatedState(onKey)

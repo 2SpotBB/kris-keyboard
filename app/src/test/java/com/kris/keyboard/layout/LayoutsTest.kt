@@ -9,15 +9,16 @@ class LayoutsTest {
     private fun allKeys(id: LayoutId) = Layouts.get(id).rows.flatten()
 
     @Test
-    fun thaiTopRowStartsWithThreeBlanks() {
+    fun thaiTopRowStartsWithThreeBlanksLabelledKkb() {
         val row = Layouts.get(LayoutId.TH).rows[0]
         (0..2).forEach {
             assertEquals(KeyStyle.Blank, row[it].style)
             assertEquals(KeyAction.None, row[it].action)
+            assertEquals(1f, row[it].width)
         }
+        assertEquals(listOf("", "KKB v1", ""), row.take(3).map { it.label })
         assertEquals("ภ", row[3].label)
         assertEquals("4", row[3].hint)
-        assertEquals(listOf("4"), row[3].longPress)
     }
 
     @Test

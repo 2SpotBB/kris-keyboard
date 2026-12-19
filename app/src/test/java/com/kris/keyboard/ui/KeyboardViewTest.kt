@@ -8,6 +8,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.performClick
@@ -51,6 +52,13 @@ class KeyboardViewTest {
     @Test fun tapLetterSendsTextAction() {
         show(); rule.onNodeWithTag("key:ก").performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Text("ก")), actions)
+    }
+
+    @Test fun kkbLabelIsShownAndIgnoresTaps() {
+        show()
+        rule.onNodeWithText("KKB v1").assertExists()
+        rule.onAllNodesWithTag("blank")[0].performClick(); rule.waitForIdle()
+        assertTrue(actions.isEmpty())
     }
 
     @Test fun blankKeysIgnoreTaps() {
