@@ -2,6 +2,9 @@ package com.kris.keyboard.ime
 
 import com.kris.keyboard.layout.KeyAction
 import com.kris.keyboard.layout.LayoutId
+import com.kris.keyboard.suggest.Suggestions
+import com.kris.keyboard.suggest.ThaiFixes
+import com.kris.keyboard.suggest.TypingAssist
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -19,6 +22,7 @@ class KeyboardController(
     private val out: TextOutput,
     private val now: () -> Long,
     initialLang: Lang = Lang.TH,
+    private val assist: TypingAssist? = null,
 ) {
     private val _state = MutableStateFlow(KeyboardState(LayoutId.TH, initialLang, ShiftState.OFF, FieldKind.TEXT))
     val state: StateFlow<KeyboardState> = _state
@@ -27,10 +31,57 @@ class KeyboardController(
     private var lastSpaceAt = Long.MIN_VALUE / 2
     private var spaceFollowedLetter = false
 
+    /** The last autocorrection, so Delete straight after it can put back what Kris typed. */
+    private data class Correction(val original: String, val corrected: String, val separator: String)
+    private var lastCorrection: Correction? = null
+    private val rejected = HashSet<String>()
+
+    private val assistOn: Boolean get() = assist != null && _state.value.field == FieldKind.TEXT
+
+    /** Suggestions for the text before the cursor; empty where suggestions are off. */
+    fun suggestions(): Suggestions =
+        if (!assistOn) Suggestions.NONE else assist!!.suggest(out.textBeforeCursor(48), _state.value.lang)
+
+    /** Replaces the word being typed with [word]; English gets a trailing space. */
+    fun pickSuggestion(word: String) {
+        val s = suggestions()
+        val prev = previousWord(out.textBeforeCursor(64).dropLast(s.piece.length))
+        out.deleteChars(s.piece.length)
+        out.commit(word)
+        if (_state.value.lang == Lang.EN) out.commit(" ")
+        if (assistOn) assist!!.learn(word, prev)
+        lastCorrection = null
+        if (_state.value.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
+        maybeAutoCap()
+    }
+
+    /** Autocorrects and learns the finished word just before a separator is typed. */
+    private fun finishWord(separator: String) {
+        lastCorrection = null
+        if (!assistOn) return
+        val before = out.textBeforeCursor(64)
+        val s = assist!!.suggest(before, _state.value.lang)
+        val word = s.piece
+        if (word.isEmpty()) return
+        val prev = previousWord(before.dropLast(word.length))
+        val fix = s.correction?.takeIf { assist.autocorrect && word !in rejected && it != word }
+        if (fix != null) {
+            out.deleteChars(word.length)
+            out.commit(fix)
+            lastCorrection = Correction(word, fix, separator)
+        }
+        assist.learn(fix ?: word, prev)
+    }
+
+    private fun previousWord(text: String): String? =
+        text.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() }
+
     fun onStartInput(field: FieldKind, startOfField: Boolean) {
         val s = _state.value
         val numeric = field == FieldKind.NUMBER || field == FieldKind.PHONE || field == FieldKind.PIN
         lastSpaceAt = Long.MIN_VALUE / 2
+        lastCorrection = null
+        rejected.clear()
         val shift = if (!numeric && startOfField && autoCapAllowed(s.lang, field)) ShiftState.ONCE else ShiftState.OFF
         set(s.copy(field = field, shift = shift, layout = if (numeric) LayoutId.NUMPAD else letters(s.lang, shift)))
     }
@@ -39,20 +90,37 @@ class KeyboardController(
         val s = _state.value
         when (action) {
             is KeyAction.Text -> {
-                out.commit(action.text)
+                if (action.text in WORD_ENDS) finishWord(action.text) else lastCorrection = null
+                val fix = if (assistOn && s.lang == Lang.TH) ThaiFixes.instant(out.textBeforeCursor(2), action.text) else null
+                if (fix != null) {
+                    out.deleteChars(fix.deleteBefore)
+                    out.commit(fix.insert)
+                } else {
+                    out.commit(action.text)
+                }
                 spaceFollowedLetter = false
                 if (s.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
                 if (action.text in SENTENCE_END) maybeAutoCap()
             }
             KeyAction.Space -> onSpace(s)
             KeyAction.Delete -> {
+                val undo = lastCorrection
+                lastCorrection = null
+                if (undo != null && !out.hasSelection() &&
+                    out.textBeforeCursor(undo.corrected.length + undo.separator.length) == undo.corrected + undo.separator
+                ) {
+                    out.deleteChars(undo.corrected.length + undo.separator.length)
+                    out.commit(undo.original)
+                    rejected += undo.original
+                    return
+                }
                 if (!(out.hasSelection() && out.deleteSelection())) {
                     val before = out.textBeforeCursor(16)
                     if (before.isEmpty()) out.sendBackspace() else out.deleteChars(TextEdits.charsToDelete(before))
                 }
                 lastSpaceAt = Long.MIN_VALUE / 2
             }
-            KeyAction.Enter -> { out.sendEnter(); maybeAutoCap(afterNewline = true) }
+            KeyAction.Enter -> { finishWord("\n"); lastCorrection = null; out.sendEnter(); maybeAutoCap(afterNewline = true) }
             KeyAction.Shift -> onShift(s)
             KeyAction.SwitchLanguage -> {
                 val lang = if (s.lang == Lang.TH) Lang.EN else Lang.TH
@@ -68,6 +136,7 @@ class KeyboardController(
     }
 
     private fun onSpace(s: KeyboardState) {
+        finishWord(" ")
         val t = now()
         val englishText = s.lang == Lang.EN && s.field == FieldKind.TEXT
         if (englishText && spaceFollowedLetter && t - lastSpaceAt <= DOUBLE_SPACE_MS &&
@@ -126,6 +195,7 @@ class KeyboardController(
         const val DOUBLE_TAP_MS = 300L
         const val DOUBLE_SPACE_MS = 400L
         val SENTENCE_END = setOf("\n")
+        val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":")
         val LETTER_LAYOUTS = setOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT)
     }
 }
