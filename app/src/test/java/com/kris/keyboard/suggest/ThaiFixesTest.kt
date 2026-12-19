@@ -1,0 +1,39 @@
+package com.kris.keyboard.suggest
+
+import com.kris.keyboard.ime.Lang
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class ThaiFixesTest {
+    @Test fun toneBeforeVowelIsReordered() =
+        assertEquals(Edit(1, "\u0E34\u0E48"), ThaiFixes.instant("ก\u0E48", "\u0E34"))   // ก่ + ิ → กิ่
+    @Test fun doubledToneDropped() = assertEquals(Edit(0, ""), ThaiFixes.instant("ก\u0E48", "\u0E48"))
+    @Test fun normalTypingUntouched() {
+        assertNull(ThaiFixes.instant("ก", "\u0E34")); assertNull(ThaiFixes.instant("กิ", "\u0E48"))
+    }
+
+    private val th = Dictionary(sequenceOf("ปลา" to 9, "ไป" to 8, "อนุญาต" to 7, "สังเกต" to 6, "โอกาส" to 5))
+    private val en = Dictionary(sequenceOf("the" to 9, "ten" to 5, "hello" to 4))
+    private val user = UserWords(null)
+    private val misspell = mapOf("อนุญาติ" to "อนุญาต", "สังเกตุ" to "สังเกต", "โอกาศ" to "โอกาส")
+    private val c = Corrector(th, en, misspell, user)
+
+    @Test fun misspellingListFixes() {
+        assertEquals("อนุญาต", c.correct("อนุญาติ", Lang.TH))
+        assertEquals("สังเกต", c.correct("สังเกตุ", Lang.TH))
+        assertEquals("โอกาส", c.correct("โอกาศ", Lang.TH))
+    }
+    @Test fun neighbourKeyFixUnique() = assertEquals("ปลา", c.correct("ปลส", Lang.TH))
+    @Test fun ambiguousNeighbourLeftAlone() {
+        val c2 = Corrector(Dictionary(sequenceOf("ปลา" to 9, "ปลว" to 8)), en, emptyMap(), user)
+        assertNull(c2.correct("ปลส", Lang.TH))
+    }
+    @Test fun knownWordUntouched() = assertNull(c.correct("ไป", Lang.TH))
+    @Test fun userWordUsedTwiceUntouched() {
+        user.learn("ปลส", null); user.learn("ปลส", null); assertNull(c.correct("ปลส", Lang.TH))
+    }
+    @Test fun englishTransposition() = assertEquals("the", c.correct("teh", Lang.EN))
+    @Test fun englishNeighbourFix() = assertEquals("hello", c.correct("hellp", Lang.EN))
+    @Test fun englishCaseKept() = assertEquals("Hello", c.correct("Hellp", Lang.EN))
+}
