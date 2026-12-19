@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Kris Keyboard</string>
+    <string name="subtype_th">ไทย</string>
+    <string name="subtype_en">English</string>
+</resources>
