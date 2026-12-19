@@ -42,6 +42,14 @@ class KeyboardController(
     fun suggestions(): Suggestions =
         if (!assistOn) Suggestions.NONE else assist?.suggest(out.textBeforeCursor(48), _state.value.lang) ?: Suggestions.NONE
 
+    /** Types [text] (an emoji) as is: no autocorrect, ends a one-shot Shift. */
+    fun insert(text: String) {
+        lastCorrection = null
+        lastSpaceAt = Long.MIN_VALUE / 2
+        out.commit(text)
+        if (_state.value.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
+    }
+
     /** Replaces the word being typed with [word]; English gets a trailing space. */
     fun pickSuggestion(word: String) {
         val before = out.textBeforeCursor(64)

@@ -111,4 +111,15 @@ class KeyboardControllerTest {
         k.onKey(com.kris.keyboard.layout.KeyAction.Delete)
         assertEquals("hello there friend ", out.text.toString())
     }
+
+    @Test fun insertedEmojiIsDeletedWholeAndEndsShiftOnce() {
+        val out = FakeTextOutput("Hi ")
+        val k = KeyboardController(out, { 0L }); k.onStartInput(FieldKind.TEXT, false)
+        k.onKey(com.kris.keyboard.layout.KeyAction.Shift)
+        k.insert("👋🏽")
+        assertEquals("Hi 👋🏽", out.text.toString())
+        assertEquals(ShiftState.OFF, k.state.value.shift)
+        k.onKey(com.kris.keyboard.layout.KeyAction.Delete)
+        assertEquals("Hi ", out.text.toString())
+    }
 }

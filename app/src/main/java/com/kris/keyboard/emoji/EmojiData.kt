@@ -43,23 +43,31 @@ class EmojiData(val all: List<Emoji>) {
     private val groups = all.groupBy { it.category }
     private val keys: List<List<String>> = all.map { e -> (e.en + e.th).map(String::lowercase) }
     private val words: List<List<String>> = keys.map { ks -> ks.flatMap { it.split(' ', ':', '-', ',') }.filter(String::isNotEmpty) }
+    private val enLabels = all.map { it.en.firstOrNull().orEmpty().lowercase() }
+    private val thLabels = all.map { it.th.firstOrNull().orEmpty() }
+    private val enLabelWords = enLabels.map { l -> l.split(' ', ':', '-', ',').filter(String::isNotEmpty) }
 
     fun byCategory(c: EmojiCategory): List<Emoji> = groups[c].orEmpty()
 
-    /** Emoji whose keyword or keyword word starts with [query] first, then those containing it. */
+    /**
+     * Emoji named by [query] first (a word of the English name, or the start of either name),
+     * then any keyword starting with it, then keywords containing it.
+     */
     fun search(query: String, limit: Int = 40): List<String> {
         val q = query.trim().lowercase()
         if (q.isEmpty()) return emptyList()
+        val named = ArrayList<String>()
         val starts = ArrayList<String>()
         val contains = ArrayList<String>()
         for (i in all.indices) {
             when {
+                q in enLabelWords[i] || enLabels[i].startsWith(q) || thLabels[i].startsWith(q) -> named += all[i].char
                 keys[i].any { it.startsWith(q) } || words[i].any { it.startsWith(q) } -> starts += all[i].char
                 keys[i].any { q in it } -> contains += all[i].char
             }
-            if (starts.size >= limit) break
+            if (named.size >= limit) break
         }
-        return (starts + contains).take(limit)
+        return (named + starts + contains).take(limit)
     }
 
     companion object {

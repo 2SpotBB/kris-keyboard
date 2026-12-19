@@ -67,4 +67,13 @@ class EmojiDataTest {
         assertTrue("🙏" in d.search("ขอบคุณ"))
         assertTrue("👍" in d.search("thumbs"))
     }
+
+    @Test fun emojiNamedByTheQueryComeFirst() {
+        val d = EmojiData.parse(sequenceOf(
+            "0\t🥰\t\tsmiling face with hearts|love\tหน้ายิ้มล้อมรอบด้วยหัวใจ|หัวใจ",
+            "8\t❤️\t\tred heart|heart\tหัวใจสีแดง|หัวใจ",
+        )) { true }
+        assertEquals("❤️", d.search("heart").first())
+        assertEquals("❤️", d.search("หัวใจ").first())
+    }
 }
