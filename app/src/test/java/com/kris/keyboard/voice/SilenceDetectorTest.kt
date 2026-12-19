@@ -22,5 +22,9 @@ class SilenceDetectorTest {
         d.onChunk(5000, 0); d.onChunk(10, 2000); d.onChunk(5000, 2500)
         assertFalse(d.onChunk(10, 5000)); assertTrue(d.onChunk(10, 5500))
     }
+    @Test fun quietSpeechCountsAtDefaultThreshold() {
+        val def = SilenceDetector(); def.onChunk(500, 0); assertTrue(def.heardSpeech)
+    }
+
     @Test fun rmsOfConstantSignal() = assertEquals(1000, rms(ShortArray(10) { 1000 }, 10))
 }

@@ -74,7 +74,7 @@ fun VoicePanel(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             levels.forEach { level ->
-                val h = if (state is VoiceState.Recording) (6 + level / 90).coerceIn(6, 68) else 6
+                val h = if (state is VoiceState.Recording) (6 + level / 25).coerceIn(6, 68) else 6
                 Box(Modifier.width(5.dp).height(h.dp).background(accent, RoundedCornerShape(3.dp)))
             }
         }

@@ -8,8 +8,8 @@ interface Recorder {
     fun stop(): ShortArray
     /** Stops and throws the recording away. */
     fun cancel()
-    /** Whether anything louder than background noise was heard since start. */
-    val heardSpeech: Boolean
+    /** Loudest 100 ms level (RMS) since start; near zero means the mic gave no sound at all. */
+    val peakLevel: Int
 }
 
 /** Keeps the last clip until its text is inserted, so Retry can resend it. */

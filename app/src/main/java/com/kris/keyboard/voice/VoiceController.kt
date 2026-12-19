@@ -65,8 +65,12 @@ class VoiceController(
     fun stop() {
         if (_state.value !is VoiceState.Recording) return
         val pcm = recorder.stop()
-        if (!recorder.heardSpeech || pcm.size < MIN_SAMPLES) {
+        if (pcm.size < MIN_SAMPLES) {
             _state.value = VoiceState.Error(NOTHING_HEARD, canRetry = false)
+            return
+        }
+        if (recorder.peakLevel < DEAD_MIC_LEVEL) {
+            _state.value = VoiceState.Error(DEAD_MIC, canRetry = false)
             return
         }
         val wav = WavEncoder.encode(pcm)
@@ -144,6 +148,9 @@ class VoiceController(
 
     private companion object {
         const val MIN_SAMPLES = 8_000 // 0.5 s at 16 kHz
+        /** Below this the mic delivered (almost) pure silence; quieter speech still goes to Gemini. */
+        const val DEAD_MIC_LEVEL = 30
+        const val DEAD_MIC = "No sound from the microphone — is another app using it?"
         const val UNDO_MS = 5_000L
         const val NOTHING_HEARD = "Couldn't hear anything — try again"
     }

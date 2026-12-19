@@ -15,7 +15,8 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
     private val samples = ShortArrayBuilder()
     private var detector = SilenceDetector()
 
-    override val heardSpeech: Boolean get() = detector.heardSpeech
+    @Volatile private var peak = 0
+    override val peakLevel: Int get() = peak
 
     @SuppressLint("MissingPermission") // Callers check RECORD_AUDIO first.
     override fun start(onLevel: (Int) -> Unit, onAutoStop: () -> Unit): Boolean {
@@ -29,6 +30,7 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
         try { r.startRecording() } catch (e: IllegalStateException) { r.release(); return false }
         record = r
         detector = SilenceDetector()
+        peak = 0
         samples.clear()
         running = true
         val startedAt = SystemClock.elapsedRealtime()
@@ -40,7 +42,7 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
                 maxMs = maxMs,
                 isRunning = { running },
                 onSamples = { buf, n -> synchronized(samples) { samples.append(buf, n) } },
-                onLevel = onLevel,
+                onLevel = { level -> if (level > peak) peak = level; onLevel(level) },
                 onStop = { running = false; onAutoStop() },
             )
         }

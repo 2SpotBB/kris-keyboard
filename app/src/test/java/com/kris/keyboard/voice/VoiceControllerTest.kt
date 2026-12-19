@@ -14,11 +14,11 @@ import org.junit.Test
 
 private class FakeRecorder : Recorder {
     var pcm = ShortArray(16_000)          // 1 s
-    var speech = true
+    var peak = 3000
     var started = 0
     var cancelled = 0
     var onAutoStop: (() -> Unit)? = null
-    override val heardSpeech get() = speech
+    override val peakLevel get() = peak
     override fun start(onLevel: (Int) -> Unit, onAutoStop: () -> Unit): Boolean {
         started++; this.onAutoStop = onAutoStop; onLevel(3000); return true
     }
@@ -134,10 +134,16 @@ class VoiceControllerTest {
         assertTrue(sent.isEmpty()); assertTrue(vc.state.value is VoiceState.Error)
     }
 
-    @Test fun silentClipIsDiscarded() {
-        rec.speech = false; vc.start(); vc.stop(); scope.advanceUntilIdle()
+    @Test fun deadMicClipIsDiscarded() {
+        rec.peak = 0; vc.start(); vc.stop(); scope.advanceUntilIdle()
         assertTrue(sent.isEmpty())
-        assertEquals("Couldn't hear anything — try again", (vc.state.value as VoiceState.Error).message)
+        assertEquals("No sound from the microphone — is another app using it?", (vc.state.value as VoiceState.Error).message)
+    }
+
+    @Test fun quietSpeechIsStillSent() {
+        rec.peak = 200; results += TranscribeResult.Text("เบาๆ")
+        vc.start(); vc.stop(); scope.runCurrent()
+        assertEquals(1, sent.size); assertEquals("เบาๆ", out.toString())
     }
 
     @Test fun unexpectedErrorShowsRetryInsteadOfCrashing() {

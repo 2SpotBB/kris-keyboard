@@ -11,7 +11,7 @@ fun rms(chunk: ShortArray, length: Int): Int {
 }
 
 /** Says when to stop: [silenceMs] of quiet after speech was heard. Never stops before speech. */
-class SilenceDetector(private val threshold: Int = 1200, private val silenceMs: Long = 3_000) {
+class SilenceDetector(private val threshold: Int = 400, private val silenceMs: Long = 3_000) {
     var heardSpeech = false
         private set
     private var lastSpeechAt = 0L
