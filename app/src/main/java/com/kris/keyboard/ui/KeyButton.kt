@@ -187,6 +187,13 @@ fun KeyButton(
                                 return@awaitEachGesture
                             }
                             if (commit.fired) return@awaitEachGesture
+                            if (spec.longPress.isEmpty() && spec.holdAction != null) {
+                                commit.fired = true
+                                onHaptic()
+                                currentOnKey(spec.holdAction)
+                                awaitRelease(down.id)
+                                return@awaitEachGesture
+                            }
                             if (spec.longPress.isEmpty()) {
                                 awaitRelease(down.id)
                                 commit.fire()

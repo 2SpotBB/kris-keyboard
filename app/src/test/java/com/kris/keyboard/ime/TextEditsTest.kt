@@ -10,4 +10,7 @@ class TextEditsTest {
     @Test fun familyEmoji() = assertEquals(8, TextEdits.charsToDelete("👨‍👩‍👧"))
     @Test fun emptyText() = assertEquals(0, TextEdits.charsToDelete(""))
     @Test fun thaiLetter() = assertEquals(1, TextEdits.charsToDelete("เก"))
+
+    @Test fun flagIsOneEmoji() = assertEquals(4, TextEdits.charsToDelete("ok🇹🇭"))
+    @Test fun familyIsOneEmoji() = assertEquals("👨‍👩‍👧‍👦".length, TextEdits.charsToDelete("x👨‍👩‍👧‍👦"))
 }

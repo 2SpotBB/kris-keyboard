@@ -147,4 +147,17 @@ class KeyboardViewTest {
         val b = rule.onNodeWithTag("key:฿").getBoundsInRoot()
         assertTrue("strip key is ${b.bottom - b.top} tall", b.bottom - b.top <= 48.dp)
     }
+
+    @Test fun holdingTheCommaKeyOpensEmojiAndTypesNoComma() {
+        show(layout = LayoutId.EN)
+        rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performTouchInput { longClick() }
+        rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
+    }
+
+    @Test fun tappingTheCommaKeyStillTypesAComma() {
+        show(layout = LayoutId.TH)
+        rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text(",")), actions)
+    }
 }

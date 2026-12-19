@@ -103,4 +103,12 @@ class KeyboardControllerTest {
     @Test fun enterIsSent() {
         c.onStartInput(FieldKind.TEXT, false); c.onKey(Enter); assertEquals(1, out.enters)
     }
+
+    @Test fun deleteRemovesLongestZwjEmojiWhole() {
+        val kiss = "👩🏽‍❤️‍💋‍👨🏿"
+        val out = FakeTextOutput("hello there friend $kiss")
+        val k = KeyboardController(out, { 0L }); k.onStartInput(FieldKind.TEXT, false)
+        k.onKey(com.kris.keyboard.layout.KeyAction.Delete)
+        assertEquals("hello there friend ", out.text.toString())
+    }
 }

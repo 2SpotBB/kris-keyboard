@@ -24,6 +24,8 @@ data class KeySpec(
     val hint: String? = null,
     val longPress: List<String> = emptyList(),
     val style: KeyStyle = KeyStyle.Letter,
+    /** Sent instead of the key's action when the key is held (used when there's no long-press popup). */
+    val holdAction: KeyAction? = null,
 )
 
 enum class LayoutId { EN, EN_SHIFT, TH, TH_SHIFT, NUMPAD, SYMBOLS }

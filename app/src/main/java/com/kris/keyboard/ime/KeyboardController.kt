@@ -118,7 +118,7 @@ class KeyboardController(
                     return
                 }
                 if (!(out.hasSelection() && out.deleteSelection())) {
-                    val before = out.textBeforeCursor(16)
+                    val before = out.textBeforeCursor(32)
                     if (before.isEmpty()) out.sendBackspace() else out.deleteChars(TextEdits.charsToDelete(before))
                 }
                 lastSpaceAt = Long.MIN_VALUE / 2

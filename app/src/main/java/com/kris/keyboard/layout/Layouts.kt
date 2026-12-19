@@ -24,7 +24,7 @@ object Layouts {
 
     private fun letterBottomRow(spaceLabel: String) = listOf(
         fn("?123", KeyAction.ToSymbols, 1.75f, KeyStyle.Pill),
-        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function),
+        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function, holdAction = KeyAction.Emoji),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec(spaceLabel, KeyAction.Space, width = 4.9f),
         fn(".", KeyAction.Text(".")),
@@ -33,7 +33,7 @@ object Layouts {
 
     private fun symbolBottomRow() = listOf(
         fn("ABC", KeyAction.ToLetters, 1.75f, KeyStyle.Pill),
-        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function),
+        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function, holdAction = KeyAction.Emoji),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec("space", KeyAction.Space, width = 4.9f),
         fn(".", KeyAction.Text(".")),
