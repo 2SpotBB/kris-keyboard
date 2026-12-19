@@ -1,0 +1,211 @@
+package com.kris.keyboard.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Popup
+import com.kris.keyboard.ime.ShiftState
+import com.kris.keyboard.layout.KeyAction
+import com.kris.keyboard.layout.KeySpec
+import com.kris.keyboard.layout.KeyStyle
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+internal const val LONG_PRESS_MS = 400L
+internal const val REPEAT_START_MS = 400L
+internal const val REPEAT_MS = 60L
+internal const val REPEAT_FAST_MS = 30L
+internal const val REPEAT_FAST_AFTER_MS = 1000L
+
+/** What a key shows: the layout's label, adjusted for language and state. */
+data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF)
+
+@Composable
+fun KeyButton(
+    spec: KeySpec,
+    face: KeyFace,
+    colors: KeyboardColors,
+    modifier: Modifier = Modifier,
+    onKey: (KeyAction) -> Unit,
+    onHaptic: () -> Unit,
+) {
+    if (spec.style == KeyStyle.Blank) {
+        Box(modifier.testTag("blank"))
+        return
+    }
+    val scope = rememberCoroutineScope()
+    val currentOnKey by rememberUpdatedState(onKey)
+    var popupOpen by remember { mutableStateOf(false) }
+    var popupIndex by remember { mutableIntStateOf(0) }
+
+    val shiftOn = spec.action == KeyAction.Shift && face.shift != ShiftState.OFF
+    val bg = when {
+        shiftOn -> colors.shiftOnKey
+        spec.style == KeyStyle.Letter -> colors.letterKey
+        spec.style == KeyStyle.Enter -> colors.enterKey
+        else -> colors.functionKey
+    }
+    val fg = when {
+        shiftOn -> colors.shiftOnIcon
+        spec.style == KeyStyle.Enter -> colors.enterIcon
+        else -> colors.text
+    }
+    val shape = if (spec.style == KeyStyle.Pill || spec.style == KeyStyle.Enter) RoundedCornerShape(50) else RoundedCornerShape(9.dp)
+
+    Box(
+        modifier
+            .testTag("key:" + spec.label)
+            .semantics {
+                role = Role.Button
+                contentDescription = face.label
+                if (spec.action == KeyAction.Shift) {
+                    stateDescription = when (face.shift) {
+                        ShiftState.OFF -> "off"
+                        ShiftState.ONCE -> "on"
+                        ShiftState.LOCKED -> "locked"
+                    }
+                }
+            }
+            .background(bg, shape)
+            .pointerInput(spec) {
+                awaitEachGesture {
+                    val down = awaitFirstDown()
+                    onHaptic()
+                    if (spec.action == KeyAction.Delete) {
+                        currentOnKey(KeyAction.Delete)
+                        val job: Job = scope.launch {
+                            delay(REPEAT_START_MS)
+                            var held = REPEAT_START_MS
+                            while (true) {
+                                currentOnKey(KeyAction.Delete)
+                                val step = if (held >= REPEAT_FAST_AFTER_MS) REPEAT_FAST_MS else REPEAT_MS
+                                delay(step)
+                                held += step
+                            }
+                        }
+                        waitForUpOrCancellation()
+                        job.cancel()
+                        return@awaitEachGesture
+                    }
+                    val quickUp = withTimeoutOrNull(LONG_PRESS_MS) { waitForUpOrCancellation() }
+                    if (quickUp != null) {
+                        currentOnKey(spec.action)
+                        return@awaitEachGesture
+                    }
+                    if (spec.longPress.isEmpty()) {
+                        if (waitForUpOrCancellation() != null) currentOnKey(spec.action)
+                        return@awaitEachGesture
+                    }
+                    popupIndex = 0
+                    popupOpen = true
+                    val slot = size.width.toFloat().coerceAtLeast(1f)
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                        val dx = change.position.x - down.position.x
+                        popupIndex = (dx / slot).toInt().coerceIn(0, spec.longPress.lastIndex)
+                        if (!change.pressed) {
+                            currentOnKey(KeyAction.Text(spec.longPress[popupIndex]))
+                            break
+                        }
+                    }
+                    popupOpen = false
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        KeyContent(spec, face, fg, shiftOn)
+        spec.hint?.let {
+            Text(
+                it,
+                color = colors.hint,
+                fontSize = 10.sp,
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 4.dp),
+            )
+        }
+        if (popupOpen) {
+            Popup(alignment = Alignment.TopCenter, offset = IntOffset(0, -140)) {
+                Row(
+                    Modifier.background(colors.popup, RoundedCornerShape(10.dp)).padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    spec.longPress.forEachIndexed { i, option ->
+                        Box(
+                            Modifier.size(40.dp, 48.dp)
+                                .background(if (i == popupIndex) colors.functionKey else Color.Transparent, RoundedCornerShape(8.dp)),
+                            contentAlignment = Alignment.Center,
+                        ) { Text(option, color = colors.text, fontSize = 24.sp) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean) {
+    when (spec.action) {
+        KeyAction.Shift -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(if (shiftOn) KeyIcons.ShiftOn else KeyIcons.Shift, null, tint = fg, modifier = Modifier.size(24.dp))
+            if (face.shift == ShiftState.LOCKED) {
+                Box(Modifier.offset(y = 1.dp).size(14.dp, 2.dp).background(fg))
+            }
+        }
+        KeyAction.Delete -> Icon(KeyIcons.Delete, null, tint = fg, modifier = Modifier.size(24.dp))
+        KeyAction.SwitchLanguage -> Icon(KeyIcons.Globe, null, tint = fg, modifier = Modifier.size(22.dp))
+        KeyAction.Enter -> Icon(KeyIcons.Enter, null, tint = fg, modifier = Modifier.size(24.dp))
+        KeyAction.Emoji -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(KeyIcons.Smile, null, tint = fg, modifier = Modifier.size(15.dp))
+            Text(",", color = fg, fontSize = 18.sp, modifier = Modifier.offset(y = (-6).dp))
+        }
+        else -> {
+            val small = spec.action == KeyAction.Space || spec.style == KeyStyle.Pill || face.label.length > 2
+            Text(
+                face.label,
+                color = if (spec.action == KeyAction.Space) fg.copy(alpha = 0.75f) else fg,
+                fontSize = if (small) 15.sp else 24.sp,
+                fontWeight = if (spec.style == KeyStyle.Pill) FontWeight.Medium else FontWeight.Normal,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                modifier = Modifier.wrapContentSize(),
+            )
+        }
+    }
+}
