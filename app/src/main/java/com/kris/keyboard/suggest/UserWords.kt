@@ -25,6 +25,11 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         if (size > cap) trim()
     }
 
+    @Synchronized fun withPrefix(prefix: String, limit: Int): List<String> =
+        if (prefix.isEmpty()) emptyList()
+        else words.entries.filter { it.key.startsWith(prefix) && it.key != prefix }
+            .sortedByDescending { it.value }.take(limit).map { it.key }
+
     @Synchronized fun next(previous: String, limit: Int): List<String> =
         pairs[previous]?.entries?.sortedByDescending { it.value }?.take(limit)?.map { it.key } ?: emptyList()
 
