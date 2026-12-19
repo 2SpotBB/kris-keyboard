@@ -43,4 +43,10 @@ class ThaiFixesTest {
         assertTrue(Neighbours.of("q").none { it[0].isDigit() })
         assertTrue("w" in Neighbours.of("q"))
     }
+
+    @Test fun shiftPairsFollowKedmaneeNotTheTrimmedShiftPage() {
+        assertTrue("ฆ" in Neighbours.of("ห"))      // same key, shift
+        assertTrue("ณ" in Neighbours.of("ร"))
+        assertTrue("ฎ" in Neighbours.of("ำ"))
+    }
 }

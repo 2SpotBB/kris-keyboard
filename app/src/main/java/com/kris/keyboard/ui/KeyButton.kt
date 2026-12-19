@@ -283,8 +283,9 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
         KeyAction.Delete -> Icon(KeyIcons.Delete, null, tint = fg, modifier = Modifier.size(24.dp))
         KeyAction.SwitchLanguage -> Icon(KeyIcons.Globe, null, tint = fg, modifier = Modifier.size(22.dp))
         KeyAction.Enter -> Icon(KeyIcons.Enter, null, tint = fg, modifier = Modifier.size(24.dp))
+        KeyAction.Emoji -> Text("\uD83D\uDE42", fontSize = 22.sp)   // 🙂 drawn by the phone's emoji font
         else -> if (spec.label == com.kris.keyboard.layout.Layouts.EMOJI_COMMA) Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(KeyIcons.Smile, null, tint = fg, modifier = Modifier.size(15.dp))
+            Text("\uD83D\uDE42", fontSize = 14.sp)
             Text(",", color = fg, fontSize = 18.sp, modifier = Modifier.offset(y = (-6).dp))
         } else {
             val small = spec.action == KeyAction.Space || spec.style == KeyStyle.Pill || face.label.length > 2

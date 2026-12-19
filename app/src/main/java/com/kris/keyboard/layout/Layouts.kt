@@ -7,6 +7,9 @@ object Layouts {
     /** Label of the comma key that shows a smiley; emoji opens from it in milestone 4. */
     const val EMOJI_COMMA = "emoji,"
 
+    /** Label of the English emoji key (a yellow smiley; tap opens emoji). */
+    const val EMOJI = "emoji"
+
     /** Letter key that types [c]. */
     private fun k(c: String, hint: String? = null) =
         KeySpec(c, KeyAction.Text(c), hint = hint, longPress = listOfNotNull(hint))
@@ -27,6 +30,17 @@ object Layouts {
         KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function, holdAction = KeyAction.Emoji),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec(spaceLabel, KeyAction.Space, width = 4.9f),
+        fn(".", KeyAction.Text(".")),
+        fn("Enter", KeyAction.Enter, 1.75f, KeyStyle.Enter),
+    )
+
+    /** English: the smiley only opens emoji; comma has its own key beside the full stop. */
+    private fun englishBottomRow() = listOf(
+        fn("?123", KeyAction.ToSymbols, 1.75f, KeyStyle.Pill),
+        KeySpec(EMOJI, KeyAction.Emoji, style = KeyStyle.Function),
+        fn("Globe", KeyAction.SwitchLanguage),
+        KeySpec("English", KeyAction.Space, width = 3.9f),
+        fn(",", KeyAction.Text(",")),
         fn(".", KeyAction.Text(".")),
         fn("Enter", KeyAction.Enter, 1.75f, KeyStyle.Enter),
     )
@@ -58,12 +72,13 @@ object Layouts {
     private val thShift = KeyboardLayout(
         LayoutId.TH_SHIFT,
         listOf(
-            listOf("+", "๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙", "๐", "-").map { k(it) },
-            listOf(m("ํ"), k("\""), k("ฎ"), k("ฑ"), k("ธ"), m("ู"), m("๊"),
-                k("ณ"), k("ฯ"), k("ญ"), k("ฐ"), k(",")),
+            // Kris's trimmed shift page: unused + - ◌ํ , ◌ฺ removed; the remaining keys widen to fill each row.
+            listOf("๑", "๒", "๓", "๔", "๕", "๖", "๗", "๘", "๙", "๐").map { k(it) },
+            listOf(k("\""), k("ฎ"), k("ฑ"), k("ธ"), m("ู"), m("๊"),
+                k("ณ"), k("ฯ"), k("ญ"), k("ฐ")),
             listOf(k("ฤ"), k("ฆ"), k("ฏ"), k("โ"), k("ฌ"), m("็"), m("๋"),
                 k("ษ"), k("ศ"), k("ซ"), k("."), k("ฅ")),
-            listOf(shift, k("("), k(")"), k("ฉ"), k("ฮ"), m("ฺ"), m("์"),
+            listOf(shift, k("("), k(")"), k("ฉ"), k("ฮ"), m("์"),
                 k("?"), k("ฒ"), k("ฬ"), k("ฦ"), delete),
             letterBottomRow("ไทย"),
         ),
@@ -78,14 +93,12 @@ object Layouts {
                 // Number row, like Gboard's: hold a digit for the symbol above it on a PC keyboard.
                 "1234567890".mapIndexed { i, ch -> KeySpec(ch.toString(), KeyAction.Text(ch.toString()), longPress = listOf(shifted[i])) },
                 "qwertyuiop".map { k(c(it.toString())) },
-                "asdfghjkl".map { k(c(it.toString())) },
+                "asdfghjkl".map { k(c(it.toString())) } + k("?"),
                 listOf(fn("Shift", KeyAction.Shift, 1.5f)) +
                     "zxcvbnm".map { k(c(it.toString())) } +
                     fn("Delete", KeyAction.Delete, 1.5f),
-                letterBottomRow("English"),
+                englishBottomRow(),
             ),
-            rowInset = 0.5f,
-            insetRow = 2,
         )
     }
 

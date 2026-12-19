@@ -30,9 +30,22 @@ object ThaiFixes {
 
 /** Keys next to each key on the letter layouts, plus the key's other shift-layer letter. */
 object Neighbours {
+    /**
+     * The shift page key for key under the main page, before Kris trimmed it (+ - ◌ํ , ◌ฺ removed, the rest
+     * widened). Slips between a letter and its shifted twin are still paired by key position, from this.
+     */
+    private val KEDMANEE_SHIFT: List<List<String?>> = listOf(
+        "+ ๑ ๒ ๓ ๔ ๕ ๖ ๗ ๘ ๙ ๐ -",
+        "\u0E4D \" ฎ ฑ ธ \u0E39 \u0E4A ณ ฯ ญ ฐ ,",
+        "ฤ ฆ ฏ โ ฌ \u0E47 \u0E4B ษ ศ ซ . ฅ",
+        "_ ( ) ฉ ฮ \u0E3A \u0E4C ? ฒ ฬ ฦ _",
+    ).map { r -> r.split(' ').map { if (it == "_") null else it } }
+
     private val map: Map<String, Set<String>> by lazy { build() }
 
     fun of(ch: String): Set<String> = map[ch] ?: emptySet()
+
+    private fun isWordChar(s: String) = s.length == 1 && (s[0].isLetter() || s[0] in '\u0E31'..'\u0E4E')
 
     private fun build(): Map<String, Set<String>> {
         val out = HashMap<String, MutableSet<String>>()
@@ -44,17 +57,18 @@ object Neighbours {
                 val ch = g[r][c] ?: continue
                 val set = out.getOrPut(ch) { HashSet() }
                 listOf(r to c - 1, r to c + 1, r - 1 to c, r + 1 to c, r - 1 to c + 1, r + 1 to c - 1).forEach { (rr, cc) ->
-                    g.getOrNull(rr)?.getOrNull(cc)?.let { if (it != ch) set += it }
+                    // Only letters and Thai marks: a slip onto ? or a digit is never a spelling fix.
+                    g.getOrNull(rr)?.getOrNull(cc)?.let { if (it != ch && isWordChar(it)) set += it }
                 }
             }
         }
         val th = grid(LayoutId.TH)
-        val thShift = grid(LayoutId.TH_SHIFT)
+        val thShift = KEDMANEE_SHIFT
         // The English number row is left out: a slip onto a digit is never a spelling fix.
         addGrid(th); addGrid(grid(LayoutId.EN).filterNot { row -> row.all { it?.firstOrNull()?.isDigit() == true } })
         for (r in th.indices) for (c in th[r].indices) {
             val a = th[r][c]; val b = thShift.getOrNull(r)?.getOrNull(c)
-            if (a != null && b != null && a != b) { out.getOrPut(a) { HashSet() } += b; out.getOrPut(b) { HashSet() } += a }
+            if (a != null && b != null && a != b && isWordChar(a) && isWordChar(b)) { out.getOrPut(a) { HashSet() } += b; out.getOrPut(b) { HashSet() } += a }
         }
         return out
     }

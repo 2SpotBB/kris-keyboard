@@ -150,7 +150,7 @@ class KeyboardViewTest {
     }
 
     @Test fun holdingTheCommaKeyOpensEmojiAndTypesNoComma() {
-        show(layout = LayoutId.EN)
+        show(layout = LayoutId.TH)
         rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performTouchInput { longClick() }
         rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
@@ -175,11 +175,17 @@ class KeyboardViewTest {
         show(layout = LayoutId.EN)
         val q = rule.onNodeWithTag("key:q").getBoundsInRoot()
         val a = rule.onNodeWithTag("key:a").getBoundsInRoot()
-        assertEquals(q.left, a.left)         // a's touch area reaches the board edge like q's
+        assertEquals(q.left, a.left)         // the home row starts at the board edge like q-p
         rule.onNodeWithTag("key:a").performTouchInput { click(androidx.compose.ui.geometry.Offset(2f, centerY)) }
         rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Text("a")), actions)
     }
 
     @Test fun digitHintsAreLargeEnoughToRead() = assertEquals(12f, KeyLook.HINT_SIZE.value, 0f)
+
+    @Test fun tappingTheEnglishSmileyOpensEmoji() {
+        show(layout = LayoutId.EN)
+        rule.onNodeWithTag("key:" + Layouts.EMOJI).performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
+    }
 }
