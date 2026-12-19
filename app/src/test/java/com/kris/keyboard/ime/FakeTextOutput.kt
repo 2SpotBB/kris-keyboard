@@ -1,0 +1,27 @@
+package com.kris.keyboard.ime
+
+/** Text field stand-in: [text] with an optional selection [selStart, selEnd). */
+class FakeTextOutput(initial: String = "") : TextOutput {
+    val text = StringBuilder(initial)
+    var selStart = initial.length
+    var selEnd = initial.length
+    var enters = 0
+
+    override fun commit(text: String) {
+        this.text.replace(selStart, selEnd, text)
+        selStart += text.length; selEnd = selStart
+    }
+    override fun deleteChars(count: Int) {
+        val from = (selStart - count).coerceAtLeast(0)
+        text.delete(from, selStart); selStart = from; selEnd = from
+    }
+    override fun deleteSelection(): Boolean {
+        if (selStart == selEnd) return false
+        text.delete(selStart, selEnd); selEnd = selStart
+        return true
+    }
+    override fun sendEnter() { enters++ }
+    override fun textBeforeCursor(max: Int): String = text.substring((selStart - max).coerceAtLeast(0), selStart)
+    override fun hasSelection() = selStart != selEnd
+    override fun toString() = text.toString()
+}

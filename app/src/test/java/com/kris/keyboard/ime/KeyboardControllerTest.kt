@@ -1,0 +1,101 @@
+package com.kris.keyboard.ime
+
+import com.kris.keyboard.layout.KeyAction.*
+import com.kris.keyboard.layout.LayoutId
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class KeyboardControllerTest {
+    private var now = 0L
+    private val out = FakeTextOutput()
+    private val c = KeyboardController(out, { now })
+
+    private fun type(s: String) = s.forEach { c.onKey(Text(it.toString())); now += 100 }
+    private fun english(field: FieldKind = FieldKind.TEXT) {
+        c.onStartInput(field, startOfField = true)
+        c.onKey(SwitchLanguage)
+    }
+
+    @Test fun numberFieldOpensNumpad() {
+        c.onStartInput(FieldKind.NUMBER, true); assertEquals(LayoutId.NUMPAD, c.state.value.layout)
+    }
+    @Test fun phoneFieldOpensNumpad() {
+        c.onStartInput(FieldKind.PHONE, true); assertEquals(LayoutId.NUMPAD, c.state.value.layout)
+    }
+    @Test fun textFieldOpensThaiByDefault() {
+        c.onStartInput(FieldKind.TEXT, true); assertEquals(LayoutId.TH, c.state.value.layout)
+    }
+    @Test fun languageToggleSurvivesNextField() {
+        c.onStartInput(FieldKind.TEXT, true); c.onKey(SwitchLanguage)
+        c.onStartInput(FieldKind.TEXT, false)
+        assertEquals(Lang.EN, c.state.value.lang); assertEquals(LayoutId.EN, c.state.value.layout)
+    }
+    @Test fun shiftOnceThenLetterReturnsOff() {
+        c.onStartInput(FieldKind.TEXT, false)
+        c.onKey(Shift); assertEquals(ShiftState.ONCE, c.state.value.shift)
+        assertEquals(LayoutId.TH_SHIFT, c.state.value.layout)
+        now += 500; c.onKey(Text("ฉ"))
+        assertEquals(ShiftState.OFF, c.state.value.shift); assertEquals(LayoutId.TH, c.state.value.layout)
+    }
+    @Test fun doubleTapShiftLocks() {
+        c.onStartInput(FieldKind.TEXT, false)
+        c.onKey(Shift); now += 200; c.onKey(Shift)
+        assertEquals(ShiftState.LOCKED, c.state.value.shift)
+        c.onKey(Text("ฉ")); assertEquals(ShiftState.LOCKED, c.state.value.shift)
+    }
+    @Test fun slowSecondShiftTapTurnsOff() {
+        c.onStartInput(FieldKind.TEXT, false)
+        c.onKey(Shift); now += 500; c.onKey(Shift)
+        assertEquals(ShiftState.OFF, c.state.value.shift)
+    }
+    @Test fun autoCapAtFieldStartInEnglish() {
+        english(); assertEquals(ShiftState.ONCE, c.state.value.shift)
+        assertEquals(LayoutId.EN_SHIFT, c.state.value.layout)
+    }
+    @Test fun autoCapAfterSentenceEnd() {
+        english(); type("Hi.")
+        c.onKey(Space); assertEquals(ShiftState.ONCE, c.state.value.shift)
+    }
+    @Test fun noAutoCapInThai() {
+        c.onStartInput(FieldKind.TEXT, true); assertEquals(ShiftState.OFF, c.state.value.shift)
+    }
+    @Test fun noAutoCapInEmailField() {
+        english(FieldKind.EMAIL); assertEquals(ShiftState.OFF, c.state.value.shift)
+    }
+    @Test fun doubleSpaceInsertsFullStop() {
+        english(); type("hi"); c.onKey(Space); now += 200; c.onKey(Space)
+        assertEquals("hi. ", out.toString())
+    }
+    @Test fun slowDoubleSpaceKeepsTwoSpaces() {
+        english(); type("hi"); c.onKey(Space); now += 600; c.onKey(Space)
+        assertEquals("hi  ", out.toString())
+    }
+    @Test fun noDoubleSpaceFullStopInThai() {
+        c.onStartInput(FieldKind.TEXT, true); type("ดี"); c.onKey(Space); now += 200; c.onKey(Space)
+        assertEquals("ดี  ", out.toString())
+    }
+    @Test fun noDoubleSpaceFullStopInUrlField() {
+        english(FieldKind.URL); type("a"); c.onKey(Space); now += 200; c.onKey(Space)
+        assertEquals("a  ", out.toString())
+    }
+    @Test fun deleteWithSelectionRemovesOnlySelection() {
+        val o = FakeTextOutput("hello").apply { selStart = 1; selEnd = 3 }
+        val k = KeyboardController(o, { 0L }); k.onStartInput(FieldKind.TEXT, false)
+        k.onKey(Delete); assertEquals("hlo", o.toString())
+    }
+    @Test fun deleteRemovesWholeEmoji() {
+        val o = FakeTextOutput("ok👍🏽")
+        val k = KeyboardController(o, { 0L }); k.onStartInput(FieldKind.TEXT, false)
+        k.onKey(Delete); assertEquals("ok", o.toString())
+    }
+    @Test fun symbolsAndBack() {
+        c.onStartInput(FieldKind.TEXT, false)
+        c.onKey(ToSymbols); assertEquals(LayoutId.NUMPAD, c.state.value.layout)
+        c.onKey(MoreSymbols); assertEquals(LayoutId.SYMBOLS, c.state.value.layout)
+        c.onKey(MoreSymbols); assertEquals(LayoutId.NUMPAD, c.state.value.layout)
+        c.onKey(ToLetters); assertEquals(LayoutId.TH, c.state.value.layout)
+    }
+    @Test fun enterIsSent() {
+        c.onStartInput(FieldKind.TEXT, false); c.onKey(Enter); assertEquals(1, out.enters)
+    }
+}

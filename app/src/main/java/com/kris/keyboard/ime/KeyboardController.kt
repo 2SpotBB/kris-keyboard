@@ -1,0 +1,130 @@
+package com.kris.keyboard.ime
+
+import com.kris.keyboard.layout.KeyAction
+import com.kris.keyboard.layout.LayoutId
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+enum class Lang { EN, TH }
+enum class ShiftState { OFF, ONCE, LOCKED }
+
+data class KeyboardState(
+    val layout: LayoutId,
+    val lang: Lang,
+    val shift: ShiftState,
+    val field: FieldKind,
+)
+
+class KeyboardController(
+    private val out: TextOutput,
+    private val now: () -> Long,
+    initialLang: Lang = Lang.TH,
+) {
+    private val _state = MutableStateFlow(KeyboardState(LayoutId.TH, initialLang, ShiftState.OFF, FieldKind.TEXT))
+    val state: StateFlow<KeyboardState> = _state
+
+    private var lastShiftAt = Long.MIN_VALUE / 2
+    private var lastSpaceAt = Long.MIN_VALUE / 2
+    private var spaceFollowedLetter = false
+
+    fun onStartInput(field: FieldKind, startOfField: Boolean) {
+        val s = _state.value
+        val numeric = field == FieldKind.NUMBER || field == FieldKind.PHONE || field == FieldKind.PIN
+        lastSpaceAt = Long.MIN_VALUE / 2
+        val shift = if (!numeric && startOfField && autoCapAllowed(s.lang, field)) ShiftState.ONCE else ShiftState.OFF
+        set(s.copy(field = field, shift = shift, layout = if (numeric) LayoutId.NUMPAD else letters(s.lang, shift)))
+    }
+
+    fun onKey(action: KeyAction) {
+        val s = _state.value
+        when (action) {
+            is KeyAction.Text -> {
+                out.commit(action.text)
+                spaceFollowedLetter = false
+                if (s.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
+                if (action.text in SENTENCE_END) maybeAutoCap()
+            }
+            KeyAction.Space -> onSpace(s)
+            KeyAction.Delete -> {
+                if (!(out.hasSelection() && out.deleteSelection())) {
+                    out.deleteChars(TextEdits.charsToDelete(out.textBeforeCursor(16)))
+                }
+                lastSpaceAt = Long.MIN_VALUE / 2
+            }
+            KeyAction.Enter -> { out.sendEnter(); maybeAutoCap(afterNewline = true) }
+            KeyAction.Shift -> onShift(s)
+            KeyAction.SwitchLanguage -> {
+                val lang = if (s.lang == Lang.TH) Lang.EN else Lang.TH
+                val shift = if (out.textBeforeCursor(1).isEmpty() && autoCapAllowed(lang, s.field)) ShiftState.ONCE else ShiftState.OFF
+                set(s.copy(lang = lang, shift = shift, layout = letters(lang, shift)))
+            }
+            KeyAction.ToSymbols -> set(s.copy(layout = LayoutId.NUMPAD, shift = ShiftState.OFF))
+            KeyAction.MoreSymbols ->
+                set(s.copy(layout = if (s.layout == LayoutId.SYMBOLS) LayoutId.NUMPAD else LayoutId.SYMBOLS))
+            KeyAction.ToLetters -> set(s.copy(layout = letters(s.lang, ShiftState.OFF), shift = ShiftState.OFF))
+            KeyAction.Emoji, KeyAction.Mic, KeyAction.None -> Unit
+        }
+    }
+
+    private fun onSpace(s: KeyboardState) {
+        val t = now()
+        val englishText = s.lang == Lang.EN && s.field == FieldKind.TEXT
+        if (englishText && spaceFollowedLetter && t - lastSpaceAt <= DOUBLE_SPACE_MS &&
+            out.textBeforeCursor(1) == " "
+        ) {
+            out.deleteChars(1)
+            out.commit(". ")
+            lastSpaceAt = Long.MIN_VALUE / 2
+            spaceFollowedLetter = false
+            maybeAutoCap()
+            return
+        }
+        val before = out.textBeforeCursor(1)
+        spaceFollowedLetter = before.isNotEmpty() && before[0].isLetterOrDigit()
+        out.commit(" ")
+        lastSpaceAt = t
+        maybeAutoCap()
+    }
+
+    private fun onShift(s: KeyboardState) {
+        val t = now()
+        val next = when (s.shift) {
+            ShiftState.OFF -> ShiftState.ONCE
+            ShiftState.ONCE -> if (t - lastShiftAt <= DOUBLE_TAP_MS) ShiftState.LOCKED else ShiftState.OFF
+            ShiftState.LOCKED -> ShiftState.OFF
+        }
+        lastShiftAt = t
+        setShift(next)
+    }
+
+    private fun maybeAutoCap(afterNewline: Boolean = false) {
+        val s = _state.value
+        if (!autoCapAllowed(s.lang, s.field) || s.shift != ShiftState.OFF) return
+        val before = out.textBeforeCursor(2)
+        val atSentenceStart = afterNewline || before.isEmpty() || before.endsWith("\n") ||
+            (before.length == 2 && before[1] == ' ' && before[0] in ".!?")
+        if (atSentenceStart) setShift(ShiftState.ONCE)
+    }
+
+    private fun setShift(shift: ShiftState) {
+        val s = _state.value
+        val layout = if (s.layout in LETTER_LAYOUTS) letters(s.lang, shift) else s.layout
+        set(s.copy(shift = shift, layout = layout))
+    }
+
+    private fun set(s: KeyboardState) { _state.value = s }
+
+    private fun autoCapAllowed(lang: Lang, field: FieldKind) = lang == Lang.EN && field == FieldKind.TEXT
+
+    private fun letters(lang: Lang, shift: ShiftState) = when (lang) {
+        Lang.EN -> if (shift == ShiftState.OFF) LayoutId.EN else LayoutId.EN_SHIFT
+        Lang.TH -> if (shift == ShiftState.OFF) LayoutId.TH else LayoutId.TH_SHIFT
+    }
+
+    private companion object {
+        const val DOUBLE_TAP_MS = 300L
+        const val DOUBLE_SPACE_MS = 400L
+        val SENTENCE_END = setOf("\n")
+        val LETTER_LAYOUTS = setOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT)
+    }
+}
