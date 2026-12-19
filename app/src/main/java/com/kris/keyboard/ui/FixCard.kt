@@ -49,16 +49,7 @@ fun FixCard(state: FixState, colors: KeyboardColors, onApply: () -> Unit, onDism
             Text(header, color = Blue, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(start = 6.dp))
         }
         if (state is FixState.Ready) {
-            val text = buildAnnotatedString {
-                append(state.fixed)
-                state.diff.spans.forEach {
-                    addStyle(
-                        SpanStyle(background = Blue.copy(alpha = 0.18f), textDecoration = TextDecoration.Underline),
-                        it.first, it.last + 1,
-                    )
-                }
-            }
-            Text(text, color = colors.text, fontSize = 16.sp, lineHeight = 24.sp)
+            Text(fixHighlight(state.fixed, state.diff, colors), color = colors.text, fontSize = 16.sp, lineHeight = 24.sp)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             Pill(if (state is FixState.Ready) "ยกเลิก" else "ปิด", colors.letterKey, colors.text, onDismiss)
@@ -74,3 +65,15 @@ private fun Pill(label: String, bg: Color, fg: Color, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
     ) { Text(label, color = fg, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
 }
+
+/** The fixed sentence with every changed letter in bold on a clear blue tint, readable in both themes. */
+fun fixHighlight(fixed: String, diff: com.kris.keyboard.suggest.Diff, colors: KeyboardColors): androidx.compose.ui.text.AnnotatedString =
+    buildAnnotatedString {
+        append(fixed)
+        diff.spans.forEach {
+            addStyle(
+                SpanStyle(background = Blue.copy(alpha = 0.42f), fontWeight = FontWeight.Bold, color = colors.text),
+                it.first, minOf(it.last + 1, fixed.length),
+            )
+        }
+    }

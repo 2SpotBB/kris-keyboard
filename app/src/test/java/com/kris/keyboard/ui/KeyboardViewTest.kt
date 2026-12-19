@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.click
 import androidx.compose.ui.unit.dp
 import com.kris.keyboard.ime.FieldKind
 import com.kris.keyboard.ime.KeyboardState
@@ -160,4 +161,25 @@ class KeyboardViewTest {
         rule.onNodeWithTag("key:" + Layouts.EMOJI_COMMA).performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Text(",")), actions)
     }
+
+    @Test fun neighbouringKeysLeaveNoDeadGapBetweenThem() {
+        show(layout = LayoutId.EN)
+        val q = rule.onNodeWithTag("key:q").getBoundsInRoot()
+        val w = rule.onNodeWithTag("key:w").getBoundsInRoot()
+        val a = rule.onNodeWithTag("key:a").getBoundsInRoot()
+        assertEquals(q.right, w.left)        // no gap sideways
+        assertEquals(q.bottom, a.top)        // no gap between rows
+    }
+
+    @Test fun theSpaceBesideTheHomeRowTypesItsEdgeKey() {
+        show(layout = LayoutId.EN)
+        val q = rule.onNodeWithTag("key:q").getBoundsInRoot()
+        val a = rule.onNodeWithTag("key:a").getBoundsInRoot()
+        assertEquals(q.left, a.left)         // a's touch area reaches the board edge like q's
+        rule.onNodeWithTag("key:a").performTouchInput { click(androidx.compose.ui.geometry.Offset(2f, centerY)) }
+        rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text("a")), actions)
+    }
+
+    @Test fun digitHintsAreLargeEnoughToRead() = assertEquals(12f, KeyLook.HINT_SIZE.value, 0f)
 }

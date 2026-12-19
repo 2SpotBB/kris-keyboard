@@ -217,6 +217,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             setContent {
                 val state by controller.state.collectAsState()
                 val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
+                val autoStopMs by prefs.autoStopMs.collectAsState(Prefs.DEFAULT_AUTO_STOP)
                 val sizeLang = when (state.layout) {
                     LayoutId.EN, LayoutId.EN_SHIFT -> Lang.EN
                     LayoutId.TH, LayoutId.TH_SHIFT -> Lang.TH
@@ -316,6 +317,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         VoicePanel(
                             state = voiceState, colors = colors, height = h,
                             onStop = voice::stop, onCancel = voice::cancel, onKeyboard = voice::cancel,
+                            autoStopMs = autoStopMs.toLong(),
                         )
                     } else null,
                 )

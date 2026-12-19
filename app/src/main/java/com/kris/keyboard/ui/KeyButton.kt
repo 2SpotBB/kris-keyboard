@@ -14,6 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -89,6 +92,14 @@ private suspend fun AwaitPointerEventScope.awaitRelease(id: PointerId) {
 /** What a key shows: the layout's label, adjusted for language and state. */
 data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF, val letterSize: TextUnit = 24.sp)
 
+object KeyLook {
+    /** Size of the small digit shown in a key's corner. */
+    val HINT_SIZE = 12.sp
+    /** Space between keys; it belongs to the keys' touch areas, so taps there still count. */
+    val GAP_X = 4.dp
+    val GAP_Y = 9.dp
+}
+
 @Composable
 fun KeyButton(
     spec: KeySpec,
@@ -98,6 +109,12 @@ fun KeyButton(
     onKey: (KeyAction) -> Unit,
     onHaptic: () -> Unit,
     rollover: Rollover = remember { Rollover() },
+    /** Space between the drawn key and the edge of its touch area; the whole area still takes taps. */
+    gap: PaddingValues = PaddingValues(0.dp),
+    /** Share of the touch area's width the drawn key takes (less than 1 beside an inset row). */
+    keyFraction: Float = 1f,
+    /** Where the drawn key sits when it is narrower than its touch area. */
+    keyAlign: Alignment = Alignment.Center,
 ) {
     if (spec.style == KeyStyle.Blank) {
         // Empty, untappable space; may carry a quiet label such as the app name.
@@ -143,7 +160,6 @@ fun KeyButton(
                     }
                 }
             }
-            .background(bg, shape)
             .pointerInput(spec) {
                 coroutineScope {
                     val gestureScope = this
@@ -220,16 +236,21 @@ fun KeyButton(
                     }
                 }
             },
-        contentAlignment = Alignment.Center,
+        contentAlignment = keyAlign,
     ) {
-        KeyContent(spec, face, fg, shiftOn)
-        spec.hint?.let {
-            Text(
-                it,
-                color = colors.hint,
-                fontSize = 10.sp,
-                modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 4.dp),
-            )
+        Box(
+            Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).background(bg, shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            KeyContent(spec, face, fg, shiftOn)
+            spec.hint?.let {
+                Text(
+                    it,
+                    color = colors.hint,
+                    fontSize = KeyLook.HINT_SIZE,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(top = 2.dp, end = 4.dp),
+                )
+            }
         }
         if (popupOpen) {
             Popup(alignment = Alignment.TopCenter, offset = IntOffset(0, -140)) {

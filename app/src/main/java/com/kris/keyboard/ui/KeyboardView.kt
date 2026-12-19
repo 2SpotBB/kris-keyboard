@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -46,35 +47,42 @@ fun KeyboardView(
             .fillMaxWidth()
             .background(colors.board)
             .navigationBarsPadding()
-            .padding(start = 3.dp, end = 3.dp, top = 4.dp, bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(9.dp),
+            .padding(start = 1.dp, end = 1.dp, top = 4.dp, bottom = 8.dp - KeyLook.GAP_Y / 2),
     ) {
         Box(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             if (layout.id == LayoutId.NUMPAD) NumpadStrip(colors, onKey, onHaptic) else strip()
         }
         if (overlay != null) {
-            overlay(keyHeight * layout.rows.size + 9.dp * (layout.rows.size - 1))
+            Spacer(Modifier.height(KeyLook.GAP_Y))
+            overlay(keyHeight * layout.rows.size + KeyLook.GAP_Y * (layout.rows.size - 1))
             return@Column
         }
+        // Keys touch edge to edge: the gaps you see are drawn inside each key's touch area, so a tap
+        // between two keys goes to the nearer one instead of doing nothing.
+        val gap = PaddingValues(horizontal = KeyLook.GAP_X / 2, vertical = KeyLook.GAP_Y / 2)
         layout.rows.forEachIndexed { rowIndex, row ->
-            Row(
-                Modifier.fillMaxWidth().height(keyHeight),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
+            Row(Modifier.fillMaxWidth().height(keyHeight + KeyLook.GAP_Y)) {
                 val inset = if (rowIndex == layout.insetRow) layout.rowInset else 0f
-                if (inset > 0f) Spacer(Modifier.weight(inset))
-                row.forEach { spec ->
+                row.forEachIndexed { i, spec ->
+                    // An inset row's empty edges belong to its first and last keys.
+                    val extra = (if (i == 0) inset else 0f) + (if (i == row.lastIndex) inset else 0f)
                     KeyButton(
                         spec = spec,
                         face = KeyFace(faceLabel(spec, state), state.shift, letterSize),
                         colors = colors,
-                        modifier = Modifier.weight(spec.width).fillMaxHeight(),
+                        modifier = Modifier.weight(spec.width + extra).fillMaxHeight(),
                         onKey = onKey,
                         onHaptic = onHaptic,
                         rollover = rollover,
+                        gap = gap,
+                        keyFraction = spec.width / (spec.width + extra),
+                        keyAlign = when {
+                            extra == 0f -> Alignment.Center
+                            i == 0 && row.size > 1 -> Alignment.CenterEnd
+                            else -> Alignment.CenterStart
+                        },
                     )
                 }
-                if (inset > 0f) Spacer(Modifier.weight(inset))
             }
         }
     }

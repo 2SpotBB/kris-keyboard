@@ -45,6 +45,7 @@ fun VoicePanel(
     onStop: () -> Unit,
     onCancel: () -> Unit,
     onKeyboard: () -> Unit,
+    autoStopMs: Long = 1500,
 ) {
     val levels = remember { mutableStateListOf<Int>().apply { repeat(BARS) { add(0) } } }
     if (state is VoiceState.Recording) {
@@ -95,7 +96,7 @@ fun VoicePanel(
             }
         }
         Text(
-            "Tap stop, or pause for 3 seconds.",
+            "Tap stop, or pause for ${pauseText(autoStopMs)}.",
             color = colors.hint, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally),
         )
     }
@@ -114,4 +115,11 @@ private fun RoundButton(label: String, tag: String, sizeDp: Int, bg: Color, onCl
 private fun clock(ms: Long): String {
     val s = (ms / 1000).toInt()
     return "%d:%02d".format(s / 60, s % 60)
+}
+
+/** "1.5 seconds", "2 seconds". */
+fun pauseText(ms: Long): String {
+    val secs = ms / 1000.0
+    val n = if (ms % 1000 == 0L) (ms / 1000).toString() else String.format(java.util.Locale.US, "%.1f", secs)
+    return "$n seconds"
 }

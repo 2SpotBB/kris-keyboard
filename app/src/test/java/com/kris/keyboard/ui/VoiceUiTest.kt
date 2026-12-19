@@ -115,4 +115,11 @@ class VoiceUiTest {
     @Test fun transcribingShowsMessage() {
         panel(VoiceState.Transcribing); rule.onNodeWithText("Transcribing…").assertExists()
     }
+
+    @Test fun pauseHintFollowsTheAutoStopSetting() {
+        rule.setContent { VoicePanel(com.kris.keyboard.voice.VoiceState.Recording(0, 1000), KeyboardColors.Dark, 300.dp, {}, {}, {}, autoStopMs = 1500) }
+        rule.onNodeWithText("Tap stop, or pause for 1.5 seconds.").assertExists()
+    }
+
+    @Test fun wholeSecondsReadNaturally() = assertEquals("2 seconds", pauseText(2000))
 }
