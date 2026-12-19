@@ -1,5 +1,99 @@
 package com.kris.keyboard.ime
 
 import android.inputmethodservice.InputMethodService
+import android.view.HapticFeedbackConstants
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.setViewTreeLifecycleOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
+import androidx.savedstate.SavedStateRegistry
+import androidx.savedstate.SavedStateRegistryController
+import androidx.savedstate.SavedStateRegistryOwner
+import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import com.kris.keyboard.layout.Layouts
+import com.kris.keyboard.ui.KeyboardView
+import com.kris.keyboard.ui.ThemeMode
+import com.kris.keyboard.ui.keyboardColors
 
-class KrisImeService : InputMethodService()
+class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
+
+    private val lifecycleRegistry = LifecycleRegistry(this)
+    private val store = ViewModelStore()
+    private val savedState = SavedStateRegistryController.create(this)
+
+    override val lifecycle: Lifecycle get() = lifecycleRegistry
+    override val viewModelStore: ViewModelStore get() = store
+    override val savedStateRegistry: SavedStateRegistry get() = savedState.savedStateRegistry
+
+    private val output = InputConnectionOutput({ currentInputConnection }, { currentInputEditorInfo })
+    private val controller = KeyboardController(output, { System.currentTimeMillis() })
+    private var keyboardView: View? = null
+
+    /** Overridden by settings in Task 7. */
+    private var theme = ThemeMode.SYSTEM
+    private var keyHeightDp = 46
+    private var vibrate = true
+
+    override fun onCreate() {
+        super.onCreate()
+        savedState.performRestore(null)
+        lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+    }
+
+    override fun onCreateInputView(): View {
+        window.window?.decorView?.let { decor ->
+            decor.setViewTreeLifecycleOwner(this)
+            decor.setViewTreeViewModelStoreOwner(this)
+            decor.setViewTreeSavedStateRegistryOwner(this)
+        }
+        val view = ComposeView(this).apply {
+            setViewTreeLifecycleOwner(this@KrisImeService)
+            setViewTreeViewModelStoreOwner(this@KrisImeService)
+            setViewTreeSavedStateRegistryOwner(this@KrisImeService)
+            setContent {
+                val state by controller.state.collectAsState()
+                KeyboardView(
+                    layout = Layouts.get(state.layout),
+                    state = state,
+                    colors = keyboardColors(theme),
+                    keyHeight = keyHeightDp.dp,
+                    strip = {},
+                    onKey = controller::onKey,
+                    onHaptic = ::haptic,
+                )
+            }
+        }
+        keyboardView = view
+        return view
+    }
+
+    override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
+        super.onStartInputView(info, restarting)
+        controller.onStartInput(fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty())
+        lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
+    }
+
+    override fun onFinishInputView(finishingInput: Boolean) {
+        super.onFinishInputView(finishingInput)
+        lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
+    }
+
+    override fun onDestroy() {
+        lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+        store.clear()
+        super.onDestroy()
+    }
+
+    private fun haptic() {
+        if (vibrate) keyboardView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+    }
+}

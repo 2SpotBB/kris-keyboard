@@ -4,6 +4,9 @@ object Layouts {
 
     private const val NBSP = "\u00A0"
 
+    /** Label of the comma key that shows a smiley; emoji opens from it in milestone 4. */
+    const val EMOJI_COMMA = "emoji,"
+
     /** Letter key that types [c]. */
     private fun k(c: String, hint: String? = null) =
         KeySpec(c, KeyAction.Text(c), hint = hint, longPress = listOfNotNull(hint))
@@ -20,7 +23,7 @@ object Layouts {
 
     private fun letterBottomRow(spaceLabel: String) = listOf(
         fn("?123", KeyAction.ToSymbols, 1.75f, KeyStyle.Pill),
-        KeySpec(",", KeyAction.Emoji, longPress = listOf(","), style = KeyStyle.Function),
+        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec(spaceLabel, KeyAction.Space, width = 4.9f),
         fn(".", KeyAction.Text(".")),
@@ -29,7 +32,7 @@ object Layouts {
 
     private fun symbolBottomRow() = listOf(
         fn("ABC", KeyAction.ToLetters, 1.75f, KeyStyle.Pill),
-        KeySpec(",", KeyAction.Emoji, longPress = listOf(","), style = KeyStyle.Function),
+        KeySpec(EMOJI_COMMA, KeyAction.Text(","), style = KeyStyle.Function),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec("space", KeyAction.Space, width = 4.9f),
         fn(".", KeyAction.Text(".")),
