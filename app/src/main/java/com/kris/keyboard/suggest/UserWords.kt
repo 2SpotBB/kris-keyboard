@@ -10,7 +10,8 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
 
     init { load() }
 
-    val size: Int @Synchronized get() = words.size + pairs.values.sumOf { it.size }
+    private var pairCount = 0
+    val size: Int @Synchronized get() = words.size + pairCount
 
     @Synchronized fun count(word: String): Int = words[word] ?: 0
 
@@ -19,10 +20,18 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         words[word] = (words[word] ?: 0) + 1
         if (previous != null && previous.isNotBlank()) {
             val m = pairs.getOrPut(previous) { HashMap() }
+            if (word !in m) pairCount++
             m[word] = (m[word] ?: 0) + 1
         }
         dirty = true
         if (size > cap) trim()
+    }
+
+    /** Takes back one use of [word] (an autocorrection Kris undid). */
+    @Synchronized fun unlearn(word: String) {
+        val n = (words[word] ?: return) - 1
+        if (n <= 0) words.remove(word) else words[word] = n
+        dirty = true
     }
 
     @Synchronized fun withPrefix(prefix: String, limit: Int): List<String> =
@@ -34,7 +43,7 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         pairs[previous]?.entries?.sortedByDescending { it.value }?.take(limit)?.map { it.key } ?: emptyList()
 
     @Synchronized fun clear() {
-        words.clear(); pairs.clear(); dirty = false
+        words.clear(); pairs.clear(); pairCount = 0; dirty = false
         file?.delete()
     }
 
@@ -50,16 +59,26 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         dirty = false
     }
 
-    /** Drops the least-used entries until under [cap]. */
+    /** Drops the least-used words (and their pairs) in one pass until under 90% of [cap]. */
     private fun trim() {
-        val target = cap * 9 / 10
-        val wordOrder = words.entries.sortedBy { it.value }.map { it.key }
-        var i = 0
-        while (size > target && i < wordOrder.size) {
-            val w = wordOrder[i++]
-            words.remove(w); pairs.remove(w); pairs.values.forEach { it.remove(w) }
+        val excess = size - cap * 9 / 10
+        if (excess <= 0) return
+        val drop = HashSet<String>()
+        var freed = 0
+        for ((w, _) in words.entries.sortedBy { it.value }) {
+            if (freed >= excess) break
+            drop += w
+            freed += 1 + (pairs[w]?.size ?: 0)
         }
-        pairs.entries.removeAll { it.value.isEmpty() }
+        drop.forEach { words.remove(it) }
+        val it = pairs.entries.iterator()
+        while (it.hasNext()) {
+            val e = it.next()
+            if (e.key in drop) { it.remove(); continue }
+            e.value.keys.removeAll(drop)
+            if (e.value.isEmpty()) it.remove()
+        }
+        pairCount = pairs.values.sumOf { it.size }
     }
 
     private fun load() {
@@ -69,7 +88,7 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
             val p = line.split('\t')
             when {
                 p.size == 3 && p[0] == "w" -> words[p[1]] = p[2].toIntOrNull() ?: 1
-                p.size == 4 && p[0] == "p" -> pairs.getOrPut(p[1]) { HashMap() }[p[2]] = p[3].toIntOrNull() ?: 1
+                p.size == 4 && p[0] == "p" -> { pairs.getOrPut(p[1]) { HashMap() }[p[2]] = p[3].toIntOrNull() ?: 1; pairCount++ }
             }
         }
     }

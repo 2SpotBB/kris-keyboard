@@ -31,6 +31,16 @@ class UserWordsTest {
         repeat(150) { u.learn("w$it", null) }
         assertTrue(u.size <= 100)
     }
+    @Test fun unlearnTakesCountBack() {
+        val u = UserWords(null); u.learn("a", null); u.learn("a", null); u.unlearn("a"); assertEquals(1, u.count("a"))
+        u.unlearn("a"); assertEquals(0, u.count("a"))
+    }
+    @Test fun trimIsFastAtCap() {
+        val u = UserWords(null, cap = 20_000)
+        val t = System.nanoTime()
+        repeat(25_000) { u.learn("w$it", "w${it - 1}") }
+        assertTrue("took ${(System.nanoTime() - t) / 1e6} ms", (System.nanoTime() - t) / 1e6 < 3_000)
+    }
     @Test fun clearWipesFile() {
         val u = UserWords(file()); u.learn("a", null); u.save(); u.clear()
         assertEquals(0, u.count("a")); assertFalse(file().exists() && file().length() > 0)

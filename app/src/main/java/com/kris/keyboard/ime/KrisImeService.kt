@@ -154,7 +154,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         suggestJob?.cancel()
         suggestJob = lifecycleScope.launch {
             val (s, text) = withContext(Dispatchers.Default) {
-                controller.suggestions() to (output.textBeforeCursor(2).isNotBlank())
+                controller.suggestions() to FixController.canFix(output)
             }
             suggestions.value = s
             hasText.value = text

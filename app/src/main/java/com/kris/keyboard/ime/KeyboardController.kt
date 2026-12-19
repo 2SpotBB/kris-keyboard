@@ -44,9 +44,10 @@ class KeyboardController(
 
     /** Replaces the word being typed with [word]; English gets a trailing space. */
     fun pickSuggestion(word: String) {
-        val s = suggestions()
-        val prev = previousWord(out.textBeforeCursor(64).dropLast(s.piece.length))
-        out.deleteChars(s.piece.length)
+        val before = out.textBeforeCursor(64)
+        val piece = assist?.piece(before, _state.value.lang).orEmpty()
+        val prev = previousWord(before.dropLast(piece.length))
+        out.deleteChars(piece.length)
         out.commit(word)
         if (_state.value.lang == Lang.EN) out.commit(" ")
         if (assistOn) assist?.learn(word, prev)
@@ -61,17 +62,16 @@ class KeyboardController(
         val a = assist
         if (!assistOn || a == null) return
         val before = out.textBeforeCursor(64)
-        val s = a.suggest(before, _state.value.lang)
-        val word = s.piece
-        if (word.isEmpty()) return
-        val prev = previousWord(before.dropLast(word.length))
-        val fix = s.correction?.takeIf { a.autocorrect && word !in rejected && it != word }
+        val f = a.finished(before, _state.value.lang) ?: return
+        var prev = previousWord(before.dropLast(f.target.length))
+        val fix = f.replacement?.takeIf { a.autocorrect && f.target !in rejected && it != f.target }
         if (fix != null) {
-            out.deleteChars(word.length)
+            out.deleteChars(f.target.length)
             out.commit(fix)
-            lastCorrection = Correction(word, fix, separator)
+            lastCorrection = Correction(f.target, fix, separator)
         }
-        a.learn(fix ?: word, prev)
+        val learn = if (fix != null) f.learn.map { if (it == f.target) fix else it } else f.learn
+        for (w in learn) { a.learn(w, prev); prev = w }
     }
 
     private fun previousWord(text: String): String? =
@@ -92,7 +92,7 @@ class KeyboardController(
         when (action) {
             is KeyAction.Text -> {
                 if (action.text in WORD_ENDS) finishWord(action.text) else lastCorrection = null
-                val fix = if (assistOn && s.lang == Lang.TH) ThaiFixes.instant(out.textBeforeCursor(2), action.text) else null
+                val fix = if (assistOn && s.lang == Lang.TH && assist?.autocorrect == true) ThaiFixes.instant(out.textBeforeCursor(2), action.text) else null
                 if (fix != null) {
                     out.deleteChars(fix.deleteBefore)
                     out.commit(fix.insert)
@@ -113,6 +113,8 @@ class KeyboardController(
                     out.deleteChars(undo.corrected.length + undo.separator.length)
                     out.commit(undo.original)
                     rejected += undo.original
+                    assist?.unlearn(undo.corrected)
+                    assist?.learn(undo.original, null)
                     return
                 }
                 if (!(out.hasSelection() && out.deleteSelection())) {

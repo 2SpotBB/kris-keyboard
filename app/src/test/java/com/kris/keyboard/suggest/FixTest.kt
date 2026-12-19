@@ -60,6 +60,17 @@ class FixTest {
         fc.apply(); assertEquals("hi\nขออนุญาติเลื่อน!", out.toString()); assertTrue(fc.state.value is FixState.Error)
     }
 
+    @Test fun applyRefusedWithSelection() {
+        fc.start(); scope.runCurrent(); out.selStart = 3
+        fc.apply(); assertEquals("hi\nขออนุญาติเลื่อน", out.toString())
+    }
+
+    @Test fun trailingSpaceKept() {
+        val o = FakeTextOutput("ขออนุญาติ ")
+        val f = FixController(scope, o) { FixResult.Fixed("ขออนุญาต") }
+        f.start(); scope.runCurrent(); f.apply(); assertEquals("ขออนุญาต ", o.toString())
+    }
+
     @Test fun dismissChangesNothing() {
         fc.start(); scope.runCurrent(); fc.dismiss()
         assertEquals("hi\nขออนุญาติเลื่อน", out.toString()); assertEquals(FixState.Idle, fc.state.value)

@@ -10,8 +10,25 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         val run = trailingRun(before)
         if (run.isEmpty()) return ""
         val starts = wordStarts(run)
-        for (b in starts) if (dict.hasPrefix(run.substring(b))) return run.substring(b)
-        return run.substring(starts.last())
+        var b = starts.firstOrNull { dict.hasPrefix(run.substring(it)) } ?: starts.last()
+        // A word never starts with a mark or a following vowel: pull the start back to its consonant.
+        while (b > 0 && !Corrector.canStartThaiWord(run[b])) b--
+        return run.substring(b)
+    }
+
+    /** The Thai text at the end of [before], up to the window. */
+    fun run(before: String): String = trailingRun(before)
+
+    /** Dictionary words found in [run]; the second value is true when every part of it is a known word. */
+    fun words(run: String): Pair<List<String>, Boolean> {
+        val starts = wordStarts(run)
+        val words = mutableListOf<String>()
+        var allKnown = true
+        starts.forEachIndexed { i, b ->
+            val w = run.substring(b, starts.getOrElse(i + 1) { run.length })
+            if (dict.contains(w)) words += w else allKnown = false
+        }
+        return words to allKnown
     }
 
     /** The complete dictionary word at the end of [before], or null if the last piece is unfinished. */

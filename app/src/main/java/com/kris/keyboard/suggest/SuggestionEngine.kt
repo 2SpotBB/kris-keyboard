@@ -8,6 +8,9 @@ data class Suggestions(val words: List<String>, val correction: String? = null, 
     companion object { val NONE = Suggestions(emptyList()) }
 }
 
+/** A finished word: [target] is the text to replace with [replacement] (if any); [learn] lists words to learn. */
+data class Finished(val target: String, val replacement: String?, val learn: List<String>)
+
 class SuggestionEngine(
     private val th: Dictionary,
     private val en: Dictionary,
@@ -27,14 +30,39 @@ class SuggestionEngine(
         if (piece.isEmpty()) return nextWords(before, limit)
         val words = merge(th.complete(piece, limit) { score(th, it) }, user.withPrefix(piece, limit), th, limit)
         val correction = if (th.hasPrefix(piece) || user.withPrefix(piece, 1).isNotEmpty()) null
-            else corrector.correct(piece, Lang.TH)
+            else finished(before, Lang.TH)?.takeIf { it.target == piece }?.replacement
         return Suggestions(withCorrection(words, correction, limit), correction, piece)
     }
 
-    private fun english(before: String, limit: Int): Suggestions {
+    /** The word being typed: cheap, for replacing it with a picked suggestion. */
+    fun piece(before: String, lang: Lang): String =
+        if (lang == Lang.EN) englishToken(before) else segmenter.currentPiece(before)
+
+    /** What to do with the word just finished by a space, punctuation or Enter. Cheap: no completion search. */
+    fun finished(before: String, lang: Lang): Finished? {
+        if (lang == Lang.EN) {
+            val token = englishToken(before).ifEmpty { return null }
+            return Finished(token, corrector.correct(token, Lang.EN), listOf(token))
+        }
+        val run = segmenter.run(before).ifEmpty { return null }
+        val piece = segmenter.currentPiece(before)
+        val (words, allKnown) = segmenter.words(run)
+        corrector.misspelling(run, Lang.TH)?.let { return Finished(run, it, listOf(it)) }
+        corrector.misspelling(piece, Lang.TH)?.let { return Finished(piece, it, words.dropLast(1) + it) }
+        // Neighbour-key fixes only for a run that is one unknown word on its own, never for a fragment
+        // after known words (brand names and loanwords split into fragments that look like typos).
+        val fix = if (!allKnown && words.isEmpty() && !th.contains(run)) corrector.correct(run, Lang.TH) else null
+        return Finished(run, fix, if (fix != null) listOf(fix) else words)
+    }
+
+    private fun englishToken(before: String): String {
         var i = before.length
         while (i > 0 && (before[i - 1].isLetter() || before[i - 1] == '\'') && before[i - 1] !in '\u0E00'..'\u0E7F') i--
-        val token = before.substring(i)
+        return before.substring(i)
+    }
+
+    private fun english(before: String, limit: Int): Suggestions {
+        val token = englishToken(before)
         if (token.isEmpty()) return nextWords(before, limit)
         val lower = token.lowercase()
         val words = merge(en.complete(lower, limit) { score(en, it) }, user.withPrefix(token, limit), en, limit)

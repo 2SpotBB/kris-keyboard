@@ -63,24 +63,41 @@ class Corrector(
     private val misspell: Map<String, String>,
     private val user: UserWords,
     private val topRank: Int = 20_000,
+    private val misspellEn: Map<String, String> = emptyMap(),
 ) {
     /** The correction for a finished [word], or null to leave it alone. */
     fun correct(word: String, lang: Lang): String? {
         if (word.length < 2 || user.count(word) >= 2) return null
-        if (lang == Lang.TH) misspell[word]?.let { return it }
-        val dict = if (lang == Lang.TH) th else en
+        if (lang == Lang.EN && word.count(Char::isUpperCase) >= 2) return null   // acronyms: PIMS, KPMG
         val lower = if (lang == Lang.EN) word.lowercase() else word
+        misspelling(lower, lang)?.let { return caseLike(word, it, lang) }
+        if (lang == Lang.TH && !canStartThaiWord(word[0])) return null
+        val dict = if (lang == Lang.TH) th else en
         if (dict.contains(lower) || user.count(word) > 0) return null
         fun ok(w: String) = (dict.contains(w) && dict.rank(w) < topRank) || user.count(w) > 0
+        val cps = lower.codePoints().toArray().map { String(Character.toChars(it)) }
+        val neighbour = cps.indices.flatMap { i ->
+            Neighbours.of(cps[i]).map { n -> cps.toMutableList().also { it[i] = n }.joinToString("") }
+        }.filter(::ok).toSet()
         val swaps = (0 until lower.length - 1).map { i ->
             lower.substring(0, i) + lower[i + 1] + lower[i] + lower.substring(i + 2)
         }.filter(::ok).toSet()
-        val pick = swaps.singleOrNull() ?: if (swaps.isEmpty()) {
-            val cps = lower.codePoints().toArray().map { String(Character.toChars(it)) }
-            cps.indices.flatMap { i ->
-                Neighbours.of(cps[i]).map { n -> cps.toMutableList().also { it[i] = n }.joinToString("") }
-            }.filter(::ok).toSet().singleOrNull()
-        } else null
-        return pick?.let { if (lang == Lang.EN && word[0].isUpperCase()) it.replaceFirstChar(Char::uppercaseChar) else it }
+        val all = neighbour + swaps
+        // Only act when exactly one word fits; prefer the more common word if a swap and a neighbour both fit.
+        val pick = all.singleOrNull() ?: all.minByOrNull { dict.rank(it) }?.takeIf { best ->
+            all.all { it == best || dict.rank(it).toLong() + 1 > (dict.rank(best).toLong() + 1) * 20 }
+        }
+        return pick?.let { caseLike(word, it, lang) }
+    }
+
+    fun misspelling(word: String, lang: Lang): String? =
+        if (lang == Lang.TH) misspell[word] else misspellEn[word.lowercase()]
+
+    private fun caseLike(typed: String, fix: String, lang: Lang) =
+        if (lang == Lang.EN && typed[0].isUpperCase()) fix.replaceFirstChar(Char::uppercaseChar) else fix
+
+    companion object {
+        /** Thai words begin with a consonant or a leading vowel, never with a mark or a following vowel. */
+        fun canStartThaiWord(c: Char) = c in '\u0E01'..'\u0E2E' || c in "\u0E40\u0E41\u0E42\u0E43\u0E44\u0E24\u0E26"
     }
 }

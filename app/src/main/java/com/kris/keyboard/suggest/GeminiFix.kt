@@ -138,16 +138,18 @@ class FixController(
     private var job: Job? = null
 
     fun start() {
-        val text = out.textBeforeCursor(MAX).substringAfterLast('\n')
+        val text = currentLine(out)
         if (text.trim().length < 2) return
+        val lead = text.takeWhile(Char::isWhitespace)
+        val trail = text.takeLastWhile(Char::isWhitespace)
         job?.cancel()
         _state.value = FixState.Working
         job = scope.launch {
-            val r = try { fix(text) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            val r = try { fix(text.trim()) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 FixResult.Failed("Couldn't reach Gemini")
             }
             _state.value = when (r) {
-                is FixResult.Fixed -> FixState.Ready(text, r.text, diff(text, r.text))
+                is FixResult.Fixed -> (lead + r.text + trail).let { fixed -> FixState.Ready(text, fixed, diff(text, fixed)) }
                 FixResult.Unchanged -> FixState.NoChanges
                 FixResult.BadKey -> FixState.Error("Check your Gemini key in Settings")
                 is FixResult.Failed -> FixState.Error(r.message)
@@ -157,7 +159,7 @@ class FixController(
 
     fun apply() {
         val s = _state.value as? FixState.Ready ?: return
-        if (out.textBeforeCursor(s.original.length) != s.original) {
+        if (out.hasSelection() || out.textBeforeCursor(s.original.length) != s.original) {
             _state.value = FixState.Error("The text changed — tap ✨ แก้ again")
             return
         }
@@ -171,5 +173,10 @@ class FixController(
         _state.value = FixState.Idle
     }
 
-    private companion object { const val MAX = 500 }
+    companion object {
+        private const val MAX = 500
+        /** The line ✨ แก้ works on; it is offered only when this holds at least 2 characters. */
+        fun currentLine(out: TextOutput): String = out.textBeforeCursor(MAX).substringAfterLast('\n')
+        fun canFix(out: TextOutput): Boolean = currentLine(out).trim().length >= 2
+    }
 }
