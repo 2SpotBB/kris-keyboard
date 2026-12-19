@@ -7,6 +7,7 @@ import com.kris.keyboard.suggest.SuggestionEngine
 import com.kris.keyboard.suggest.ThaiSegmenter
 import com.kris.keyboard.suggest.TypingAssist
 import com.kris.keyboard.suggest.UserWords
+import com.kris.keyboard.suggest.WordPairs
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -19,9 +20,10 @@ class RealDictionaryTypingTest {
         val en = DictionaryLoader.load(File("src/main/assets/dict/en.tsv").inputStream())
         val thMis = DictionaryLoader.loadMap(File("src/main/assets/dict/th_misspell.tsv").inputStream())
         val enMis = DictionaryLoader.loadMap(File("src/main/assets/dict/en_misspell.tsv").inputStream())
+        val pairs = WordPairs.load(File("src/main/assets/dict/th_pairs.bin").inputStream(), th)
     }
     private val user = UserWords(null)
-    private val assist = TypingAssist(SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, thMis, user, misspellEn = enMis)), user)
+    private val assist = TypingAssist(SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, thMis, user, misspellEn = enMis, pairs = pairs), pairs), user)
     private val out = FakeTextOutput()
     private val c = KeyboardController(out, { 0L }, assist = assist)
     private fun type(s: String) = s.forEach { c.onKey(Text(it.toString())) }
@@ -79,5 +81,14 @@ class RealDictionaryTypingTest {
         assertEquals("นั่ง", assist.suggest(out.textBeforeCursor(64), Lang.TH).correction)
         c.onKey(Space)
         assertEquals("ฉันน่ง ", out.toString())
+    }
+
+    @Test fun krisSentenceIsFixedByContext() {
+        assertEquals("วันนี้นั่งทำโปรแกรม ", thai("วันนี้น่งทำโปรแกรม"))
+    }
+
+    @Test fun thaiNextWordsComeFromTheCorpus() {
+        c.onStartInput(FieldKind.TEXT, false); type("นั่ง"); c.onKey(Space)
+        assertTrue(assist.suggest(out.textBeforeCursor(64), Lang.TH).words.isNotEmpty())
     }
 }

@@ -8,6 +8,7 @@ class Dictionary(entries: Sequence<Pair<String, Int>>) {
     private val weights = HashMap<String, Int>()
     private val ranks = HashMap<String, Int>()
     private val sorted: Array<String>
+    private val byRank = ArrayList<String>()
 
     init {
         var i = 0
@@ -15,6 +16,7 @@ class Dictionary(entries: Sequence<Pair<String, Int>>) {
             if (w.isEmpty() || w in weights) continue
             weights[w] = weight
             ranks[w] = i++
+            byRank += w
         }
         sorted = weights.keys.toTypedArray().also { it.sort() }
     }
@@ -23,6 +25,8 @@ class Dictionary(entries: Sequence<Pair<String, Int>>) {
     fun contains(w: String) = w in weights
     fun weight(w: String) = weights[w] ?: 0
     fun rank(w: String) = ranks[w] ?: Int.MAX_VALUE
+    /** The word at position [rank] in the source list. */
+    fun wordAt(rank: Int): String = byRank[rank]
 
     /** Up to [limit] words starting with [prefix], heaviest first; the prefix itself first if it is a word. */
     fun complete(prefix: String, limit: Int, score: (String) -> Double = { weight(it).toDouble() }): List<String> {

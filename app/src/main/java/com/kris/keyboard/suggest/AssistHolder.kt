@@ -20,8 +20,9 @@ object AssistHolder {
             val en = am.open("dict/en.tsv").use(DictionaryLoader::load)
             val misspell = am.open("dict/th_misspell.tsv").use(DictionaryLoader::loadMap)
             val misspellEn = am.open("dict/en_misspell.tsv").use(DictionaryLoader::loadMap)
+            val pairs = runCatching { am.open("dict/th_pairs.bin").use { WordPairs.load(it, th) } }.getOrNull()
             val user = userWords(context)
-            TypingAssist(SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, misspell, user, misspellEn = misspellEn)), user)
+            TypingAssist(SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, misspell, user, misspellEn = misspellEn, pairs = pairs), pairs), user)
         }.also { assist = it }
     }
 }

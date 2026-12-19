@@ -69,17 +69,21 @@ class Corrector(
     private val misspellEn: Map<String, String> = emptyMap(),
     private val margin: Double = MARGIN,
     private val thaiMaxCost: Double = 0.6,
+    private val pairs: WordPairs? = null,
+    private val contextWeight: Double = CONTEXT,
+    /** With strong support from the words around it, Thai may fix a missing letter too. */
+    private val thaiContextMaxCost: Double = 1.0,
 ) {
     /** A dictionary word close to what was typed; [cost] in key mistakes, [score] higher is better. */
-    data class Candidate(val word: String, val cost: Double, val score: Double)
+    data class Candidate(val word: String, val cost: Double, val score: Double, val context: Double = 0.0)
 
     /** The confident correction for a finished [word], or null to leave it alone. */
-    fun correct(word: String, lang: Lang): String? = pick(word, lang, sure = true)
+    fun correct(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, true, prev, next)
 
     /** The best guess for [word] even when unsure; shown in the strip, never applied on its own. */
-    fun guess(word: String, lang: Lang): String? = pick(word, lang, sure = false)
+    fun guess(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, false, prev, next)
 
-    private fun pick(word: String, lang: Lang, sure: Boolean): String? {
+    private fun pick(word: String, lang: Lang, sure: Boolean, prev: String?, next: String?): String? {
         if (word.length < 2 || user.count(word) > 0) return null
         if (lang == Lang.EN && word.count(Char::isUpperCase) >= 2) return null   // acronyms: PIMS, KPMG
         val lower = if (lang == Lang.EN) word.lowercase() else word
@@ -90,36 +94,51 @@ class Corrector(
             // slip from a far more common word is treated as a typo; Thai listed words are always kept.
             if (lang == Lang.TH || dict.rank(lower) < RARE) return null
             val self = -ln(1.0 + dict.rank(lower))
-            val fix = candidates(lower, lang).firstOrNull { it.word != lower } ?: return null
+            val fix = candidates(lower, lang, prev, next).firstOrNull { it.word != lower } ?: return null
             return if (fix.cost <= EditCost.NEIGHBOUR && fix.score - self >= REAL_WORD_LEAD) caseLike(word, fix.word, lang) else null
         }
-        val ranked = candidates(lower, lang)
+        val ranked = candidates(lower, lang, prev, next)
         val best = ranked.firstOrNull() ?: return null
         if (sure) {
             if (dict.rank(best.word) >= topRank && user.count(best.word) == 0) return null
-            if (lang == Lang.TH && best.cost > thaiMaxCost) return null
+            if (lang == Lang.TH && best.cost > (if (best.context >= STRONG_CONTEXT) thaiContextMaxCost else thaiMaxCost)) return null
             // Thai: the fix must be a common word (the list has many rare ones a slip can land on), and a
             // three-letter typo only when it is one slipped key from exactly one word.
             if (lang == Lang.TH && dict.rank(best.word) >= THAI_TOP_RANK) return null
             // Thai typed letters that begin a real word are more likely a word cut short than a slip.
             if (lang == Lang.TH && dict.hasPrefix(lower)) return null
-            if (lang == Lang.TH && lower.length < 4 && (ranked.size > 1 || best.cost > EditCost.NEIGHBOUR)) return null
             // A missing letter is the riskiest guess (many words are one letter longer), so it needs a bigger lead.
             val need = if (best.cost <= 0.6) margin else margin * RISKY
             val second = ranked.getOrNull(1)
+            if (lang == Lang.TH && lower.length < 4) {
+                if (best.cost > EditCost.NEIGHBOUR) return null
+                // Several close words: only the words around it can decide, and then by a double lead.
+                val decided = best.context > 0 && (second == null || best.score - second.score >= need * 2)
+                if (second != null && !decided) return null
+            }
             if (second != null && best.score - second.score < need) return null
         }
         return caseLike(word, best.word, lang)
     }
 
-    /** Close dictionary words, best first: few mistakes, common, and words Kris uses. */
-    fun candidates(lower: String, lang: Lang): List<Candidate> {
+    /**
+     * Close dictionary words, best first: few mistakes, common, words Kris uses, and words that often sit
+     * next to [prev] and [next] (Thai corpus pairs and pairs Kris has typed).
+     */
+    fun candidates(lower: String, lang: Lang, prev: String? = null, next: String? = null): List<Candidate> {
         val dict = if (lang == Lang.TH) th else en
         return dict.within(lower, EditCost.limit(lower.length)).map { (w, cost) ->
             val r = dict.rank(w)
             val freq = if (r == Int.MAX_VALUE) -12.0 else -ln(1.0 + r)
-            Candidate(w, cost, freq - PER_MISTAKE * cost + 3 * ln(1.0 + user.count(w)) / ln(2.0))
+            val context = contextWeight * (ln(1.0 + pairCount(prev, w, lang)) + ln(1.0 + pairCount(w, next, lang)))
+            Candidate(w, cost, freq - PER_MISTAKE * cost + 3 * ln(1.0 + user.count(w)) / ln(2.0) + context, context)
         }.sortedByDescending { it.score }
+    }
+
+    private fun pairCount(a: String?, b: String?, lang: Lang): Int {
+        if (a == null || b == null) return 0
+        val corpus = if (lang == Lang.TH) pairs?.count(a, b) ?: 0 else 0
+        return corpus + 20 * user.pairCount(a, b)   // one pair Kris typed counts like 20 corpus sightings
     }
 
     fun misspelling(word: String, lang: Lang): String? =
@@ -136,6 +155,10 @@ class Corrector(
         /** Lead multiplier when the best guess needs a whole mistake or more. */
         const val RISKY = 2.5
         const val THAI_TOP_RANK = 8_000
+        /** Score per unit of ln(pair count) for the words on either side. */
+        const val CONTEXT = 1.0
+        /** Context worth about a pair seen 50+ times. */
+        const val STRONG_CONTEXT = 4.0
         /** Listed English words rarer than this can still be treated as typos of a much more common word. */
         const val RARE = 30_000
         const val REAL_WORD_LEAD = 3.0

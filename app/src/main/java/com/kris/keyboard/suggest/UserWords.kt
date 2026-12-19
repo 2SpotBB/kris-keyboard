@@ -39,6 +39,8 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         else words.entries.filter { it.key.startsWith(prefix) && it.key != prefix }
             .sortedByDescending { it.value }.take(limit).map { it.key }
 
+    @Synchronized fun pairCount(previous: String, word: String): Int = pairs[previous]?.get(word) ?: 0
+
     @Synchronized fun next(previous: String, limit: Int): List<String> =
         pairs[previous]?.entries?.sortedByDescending { it.value }?.take(limit)?.map { it.key } ?: emptyList()
 

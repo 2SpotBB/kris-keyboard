@@ -20,6 +20,7 @@ class SuggestionEngine(
     private val user: UserWords,
     private val segmenter: ThaiSegmenter,
     private val corrector: Corrector,
+    private val pairs: WordPairs? = null,
 ) {
     private fun score(dict: Dictionary, w: String): Double {
         val r = dict.rank(w)
@@ -45,7 +46,8 @@ class SuggestionEngine(
     fun finished(before: String, lang: Lang, sure: Boolean = true): Finished? {
         if (lang == Lang.EN) {
             val token = englishToken(before).ifEmpty { return null }
-            val fix = if (sure) corrector.correct(token, Lang.EN) else corrector.guess(token, Lang.EN)
+            val prev = englishToken(before.dropLast(token.length).trimEnd()).lowercase().ifEmpty { null }
+            val fix = if (sure) corrector.correct(token, Lang.EN, prev) else corrector.guess(token, Lang.EN, prev)
             return Finished(token, fix, listOf(token))
         }
         val run = segmenter.run(before).ifEmpty { return null }
@@ -65,7 +67,9 @@ class SuggestionEngine(
             .sortedByDescending { (b, e) -> e - b }
         for ((b, e) in spans) {
             val bit = run.substring(b, e)
-            val fix = (if (sure) corrector.correct(bit, Lang.TH) else corrector.guess(bit, Lang.TH)) ?: continue
+            val prev = segmenter.words(run.substring(0, b)).first.lastOrNull()
+            val next = segmenter.words(run.substring(e)).first.firstOrNull()
+            val fix = (if (sure) corrector.correct(bit, Lang.TH, prev, next) else corrector.guess(bit, Lang.TH, prev, next)) ?: continue
             val cost = corrector.candidates(bit, Lang.TH).firstOrNull { it.word == fix }?.cost ?: 0.0
             if (best == null || cost < best.third - 0.15) best = Triple(b to e, fix, cost)
         }
@@ -96,7 +100,8 @@ class SuggestionEngine(
     private fun nextWords(before: String, limit: Int): Suggestions {
         val prev = before.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() } ?: return Suggestions.NONE
         val thaiPrev = segmenter.lastWord(prev) ?: prev
-        return Suggestions(user.next(thaiPrev, limit))
+        val corpus = pairs?.next(thaiPrev, limit).orEmpty()
+        return Suggestions((user.next(thaiPrev, limit) + corpus).distinct().take(limit))
     }
 
     private fun merge(dict: List<String>, mine: List<String>, d: Dictionary, limit: Int): List<String> =
