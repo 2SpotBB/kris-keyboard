@@ -30,8 +30,10 @@ class LayoutsTest {
     }
 
     @Test
-    fun thaiShiftRow2StartsWithSaraUu() {
-        assertEquals(KeyAction.Text("\u0E39"), Layouts.get(LayoutId.TH_SHIFT).rows[1][0].action)
+    fun thaiShiftRow2HasNikhahitFirstAndSaraUuSixth() {
+        val row = Layouts.get(LayoutId.TH_SHIFT).rows[1]
+        assertEquals(KeyAction.Text("\u0E4D"), row[0].action)
+        assertEquals(KeyAction.Text("\u0E39"), row[5].action)
     }
 
     @Test
