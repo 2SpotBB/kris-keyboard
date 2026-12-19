@@ -1,5 +1,224 @@
 package com.kris.keyboard.settings
 
-import android.app.Activity
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.provider.Settings
+import android.view.inputmethod.InputMethodManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import com.kris.keyboard.ui.ThemeMode
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
-class SettingsActivity : Activity()
+class SettingsActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val prefs = Prefs.of(this)
+        val keyStore = SecureKeyStore(prefs, AndroidKeystoreProvider())
+        setContent {
+            val dark = isSystemInDarkTheme()
+            MaterialTheme(colorScheme = if (dark) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize()) { SettingsScreen(prefs, keyStore) }
+            }
+        }
+    }
+
+    internal fun keyboardEnabled(): Boolean =
+        getSystemService(InputMethodManager::class.java).enabledInputMethodList.any { it.packageName == packageName }
+
+    internal fun keyboardSelected(): Boolean =
+        Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)?.startsWith(packageName) == true
+
+    internal fun micAllowed(): Boolean =
+        checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    @Composable
+    private fun SettingsScreen(prefs: Prefs, keyStore: SecureKeyStore) {
+        val scope = rememberCoroutineScope()
+        val lifecycleOwner = LocalLifecycleOwner.current
+        var refresh by remember { mutableIntStateOf(0) }
+        LaunchedEffect(lifecycleOwner) {
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { refresh++ }
+        }
+        val enabled = remember(refresh) { keyboardEnabled() }
+        val selected = remember(refresh) { keyboardSelected() }
+        var mic by remember(refresh) { mutableStateOf(micAllowed()) }
+        val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { mic = it }
+
+        var savedKeyTail by remember { mutableStateOf<String?>(null) }
+        LaunchedEffect(Unit) { savedKeyTail = keyStore.load()?.takeLast(4) }
+        var keyInput by remember { mutableStateOf("") }
+
+        val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
+        val keyHeight by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+        val vibrate by prefs.vibrate.collectAsState(true)
+        val nextWord by prefs.nextWord.collectAsState(true)
+        val cleanUp by prefs.cleanUpSpeech.collectAsState(true)
+        var modelText by remember { mutableStateOf("") }
+        var vocabText by remember { mutableStateOf("") }
+        LaunchedEffect(Unit) {
+            modelText = prefs.model.first()
+            vocabText = prefs.vocabulary.first().joinToString(", ")
+        }
+
+        Column(
+            Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("Kris Keyboard", fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+            val ready = enabled && selected
+            Text(
+                if (ready) "Active keyboard" + if (mic) " · microphone allowed" else "" else "Not set up yet",
+                color = if (ready) Color(0xFF1E7A45) else MaterialTheme.colorScheme.error,
+                fontSize = 13.sp,
+            )
+
+            if (!ready || !mic) {
+                Section("Set up") {
+                    if (!enabled) Button(
+                        onClick = { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("1. Enable Kris Keyboard") }
+                    if (enabled && !selected) Button(
+                        onClick = { getSystemService(InputMethodManager::class.java).showInputMethodPicker() },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("2. Switch keyboard to Kris Keyboard") }
+                    if (!mic) TextButton(onClick = { askMic.launch(Manifest.permission.RECORD_AUDIO) }) {
+                        Text("Allow microphone (for voice typing)")
+                    }
+                }
+            }
+
+            Section("Voice · Gemini") {
+                Text(if (savedKeyTail != null) "API key saved (…$savedKeyTail)" else "No API key yet", fontSize = 14.sp)
+                OutlinedTextField(
+                    value = keyInput,
+                    onValueChange = { keyInput = it },
+                    label = { Text(if (savedKeyTail != null) "Replace API key" else "API key") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(enabled = keyInput.isNotBlank(), onClick = {
+                        val k = keyInput.trim()
+                        scope.launch { keyStore.save(k); savedKeyTail = k.takeLast(4); keyInput = "" }
+                    }) { Text("Save key") }
+                    if (savedKeyTail != null) TextButton(onClick = {
+                        scope.launch { keyStore.clear(); savedKeyTail = null }
+                    }) { Text("Remove") }
+                }
+                OutlinedTextField(
+                    value = modelText,
+                    onValueChange = { v -> modelText = v; scope.launch { prefs.setModel(v) } },
+                    label = { Text("Model") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                SwitchRow("Clean up speech", "Removes “umm”, fixes self-corrections", cleanUp) {
+                    scope.launch { prefs.setCleanUpSpeech(it) }
+                }
+                OutlinedTextField(
+                    value = vocabText,
+                    onValueChange = { v -> vocabText = v; scope.launch { prefs.setVocabulary(v.split(',')) } },
+                    label = { Text("Custom vocabulary (comma separated)") },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            Section("Typing") {
+                Text("Theme", fontSize = 14.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark")
+                        .forEach { (mode, label) ->
+                            FilterChip(selected = theme == mode, onClick = { scope.launch { prefs.setTheme(mode) } }, label = { Text(label) })
+                        }
+                }
+                Text("Key height: $keyHeight dp", fontSize = 14.sp)
+                Slider(
+                    value = keyHeight.toFloat(),
+                    onValueChange = { v -> scope.launch { prefs.setKeyHeightDp(v.toInt()) } },
+                    valueRange = Prefs.MIN_KEY_HEIGHT.toFloat()..Prefs.MAX_KEY_HEIGHT.toFloat(),
+                    steps = Prefs.MAX_KEY_HEIGHT - Prefs.MIN_KEY_HEIGHT - 1,
+                )
+                SwitchRow("Vibrate on key press", null, vibrate) { scope.launch { prefs.setVibrate(it) } }
+                SwitchRow("Next-word suggestions", "Arrives in a later update", nextWord) { scope.launch { prefs.setNextWord(it) } }
+            }
+
+            Section("Your data") {
+                Text("Learned words are stored on this phone only. Learning arrives in a later update.", fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Section(title: String, content: @Composable () -> Unit) {
+    Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
+    Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    }
+}
+
+@Composable
+private fun SwitchRow(title: String, sub: String?, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(title)
+            if (sub != null) Text(sub, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(checked = checked, onCheckedChange = onChange)
+    }
+}

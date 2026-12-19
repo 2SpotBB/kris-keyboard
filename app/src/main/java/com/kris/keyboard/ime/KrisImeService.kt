@@ -20,6 +20,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.kris.keyboard.layout.Layouts
+import com.kris.keyboard.settings.Prefs
 import com.kris.keyboard.ui.KeyboardView
 import com.kris.keyboard.ui.ThemeMode
 import com.kris.keyboard.ui.keyboardColors
@@ -38,9 +39,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private val controller = KeyboardController(output, { System.currentTimeMillis() })
     private var keyboardView: View? = null
 
-    /** Overridden by settings in Task 7. */
-    private var theme = ThemeMode.SYSTEM
-    private var keyHeightDp = 46
+    private val prefs by lazy { Prefs.of(this) }
     private var vibrate = true
 
     override fun onCreate() {
@@ -61,6 +60,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             setViewTreeSavedStateRegistryOwner(this@KrisImeService)
             setContent {
                 val state by controller.state.collectAsState()
+                val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
+                val keyHeightDp by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+                val vib by prefs.vibrate.collectAsState(true)
+                vibrate = vib
                 KeyboardView(
                     layout = Layouts.get(state.layout),
                     state = state,
