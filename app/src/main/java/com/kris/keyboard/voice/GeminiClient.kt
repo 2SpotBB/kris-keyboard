@@ -23,6 +23,13 @@ sealed interface TranscribeResult {
     data class Failed(val message: String) : TranscribeResult
 }
 
+sealed interface KeyCheck {
+    data object Ok : KeyCheck
+    data object BadKey : KeyCheck
+    data object ModelNotFound : KeyCheck
+    data class Unreachable(val message: String) : KeyCheck
+}
+
 /** Sends a WAV clip to Gemini's transcription model. Inline first; Files API if inline is refused. */
 class GeminiClient(
     private val http: OkHttpClient,
@@ -55,6 +62,22 @@ class GeminiClient(
                     if (attempt >= 2) return TranscribeResult.Failed("Couldn't reach Gemini: ${outcome.reason}")
             }
         }
+    }
+
+    /** Asks Gemini about [model] with [apiKey]: proves the key works and the model name exists, sends no audio. */
+    suspend fun checkKey(apiKey: String, model: String): KeyCheck = try {
+        val req = Request.Builder().url("${base}v1beta/models/$model").header("x-goog-api-key", apiKey).get().build()
+        req.send().use { r ->
+            val body = r.body?.string().orEmpty()
+            when {
+                r.isSuccessful -> KeyCheck.Ok
+                r.code == 401 || r.code == 403 || body.contains("API_KEY_INVALID") -> KeyCheck.BadKey
+                r.code == 404 -> KeyCheck.ModelNotFound
+                else -> KeyCheck.Unreachable("Gemini answered ${r.code}")
+            }
+        }
+    } catch (e: IOException) {
+        KeyCheck.Unreachable(e.message ?: "network error")
     }
 
     /** Runs the call off the main thread; cancelling the coroutine cancels the HTTP request. */

@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.window.Popup
 import com.kris.keyboard.ime.ShiftState
 import com.kris.keyboard.layout.KeyAction
@@ -86,7 +87,7 @@ private suspend fun AwaitPointerEventScope.awaitRelease(id: PointerId) {
 }
 
 /** What a key shows: the layout's label, adjusted for language and state. */
-data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF)
+data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF, val letterSize: TextUnit = 24.sp)
 
 @Composable
 fun KeyButton(
@@ -262,7 +263,7 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
             Text(
                 face.label,
                 color = if (spec.action == KeyAction.Space) fg.copy(alpha = 0.75f) else fg,
-                fontSize = if (small) 15.sp else 24.sp,
+                fontSize = if (small) 15.sp else face.letterSize,
                 fontWeight = if (spec.style == KeyStyle.Pill) FontWeight.Medium else FontWeight.Normal,
                 textAlign = TextAlign.Center,
                 maxLines = 1,

@@ -57,6 +57,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.kris.keyboard.ui.ThemeMode
+import com.kris.keyboard.ime.Lang
+import com.kris.keyboard.voice.GeminiClient
+import com.kris.keyboard.voice.KeyCheck
+import okhttp3.OkHttpClient
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -101,7 +105,12 @@ class SettingsActivity : ComponentActivity() {
         var keyError by remember { mutableStateOf(false) }
 
         val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
-        val keyHeight by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+        val thHeight by prefs.keyHeightDp(Lang.TH).collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+        val enHeight by prefs.keyHeightDp(Lang.EN).collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+        val thLetter by prefs.letterSizeSp(Lang.TH).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
+        val enLetter by prefs.letterSizeSp(Lang.EN).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
+        var keyCheck by remember { mutableStateOf<String?>(null) }
+        val gemini = remember { GeminiClient(OkHttpClient()) }
         val vibrate by prefs.vibrate.collectAsState(true)
         val nextWord by prefs.nextWord.collectAsState(true)
         val cleanUp by prefs.cleanUpSpeech.collectAsState(true)
@@ -142,6 +151,7 @@ class SettingsActivity : ComponentActivity() {
 
             Section("Voice · Gemini") {
                 Text(if (savedKeyTail != null) "API key saved (…$savedKeyTail)" else "No API key yet", fontSize = 14.sp)
+                keyCheck?.let { Text(it, fontSize = 13.sp) }
                 if (keyError) Text("Couldn't save the key. Please try again.", color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
                 OutlinedTextField(
                     value = keyInput,
@@ -162,6 +172,18 @@ class SettingsActivity : ComponentActivity() {
                     if (savedKeyTail != null) TextButton(onClick = {
                         scope.launch { keyStore.clear(); savedKeyTail = null }
                     }) { Text("Remove") }
+                    if (savedKeyTail != null) TextButton(onClick = {
+                        keyCheck = "Checking…"
+                        scope.launch {
+                            val key = keyStore.load()
+                            keyCheck = if (key == null) "No key saved" else when (val r = gemini.checkKey(key, prefs.model.first())) {
+                                KeyCheck.Ok -> "✓ Key works and the model was found"
+                                KeyCheck.BadKey -> "✗ Gemini rejected this key"
+                                KeyCheck.ModelNotFound -> "✗ Key works, but the model name was not found"
+                                is KeyCheck.Unreachable -> "✗ Couldn't reach Gemini: ${r.message}"
+                            }
+                        }
+                    }) { Text("Test key") }
                 }
                 OutlinedTextField(
                     value = modelText,
@@ -189,13 +211,12 @@ class SettingsActivity : ComponentActivity() {
                             FilterChip(selected = theme == mode, onClick = { scope.launch { prefs.setTheme(mode) } }, label = { Text(label) })
                         }
                 }
-                Text("Key height: $keyHeight dp", fontSize = 14.sp)
-                Slider(
-                    value = keyHeight.toFloat(),
-                    onValueChange = { v -> scope.launch { prefs.setKeyHeightDp(v.toInt()) } },
-                    valueRange = Prefs.MIN_KEY_HEIGHT.toFloat()..Prefs.MAX_KEY_HEIGHT.toFloat(),
-                    steps = Prefs.MAX_KEY_HEIGHT - Prefs.MIN_KEY_HEIGHT - 1,
-                )
+                SizeSliders("Thai keyboard (ไทย)", thHeight, thLetter,
+                    { scope.launch { prefs.setKeyHeightDp(Lang.TH, it) } },
+                    { scope.launch { prefs.setLetterSizeSp(Lang.TH, it) } })
+                SizeSliders("English keyboard", enHeight, enLetter,
+                    { scope.launch { prefs.setKeyHeightDp(Lang.EN, it) } },
+                    { scope.launch { prefs.setLetterSizeSp(Lang.EN, it) } })
                 SwitchRow("Vibrate on key press", null, vibrate) { scope.launch { prefs.setVibrate(it) } }
                 SwitchRow("Next-word suggestions", "Arrives in a later update", nextWord) { scope.launch { prefs.setNextWord(it) } }
             }
@@ -213,6 +234,23 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
     }
+}
+
+@Composable
+private fun SizeSliders(title: String, height: Int, letter: Int, onHeight: (Int) -> Unit, onLetter: (Int) -> Unit) {
+    Text(title, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+    Text("Key height: $height dp", fontSize = 14.sp)
+    Slider(
+        value = height.toFloat(), onValueChange = { onHeight(it.toInt()) },
+        valueRange = Prefs.MIN_KEY_HEIGHT.toFloat()..Prefs.MAX_KEY_HEIGHT.toFloat(),
+        steps = Prefs.MAX_KEY_HEIGHT - Prefs.MIN_KEY_HEIGHT - 1,
+    )
+    Text("Letter size: $letter", fontSize = 14.sp)
+    Slider(
+        value = letter.toFloat(), onValueChange = { onLetter(it.toInt()) },
+        valueRange = Prefs.MIN_LETTER_SIZE.toFloat()..Prefs.MAX_LETTER_SIZE.toFloat(),
+        steps = Prefs.MAX_LETTER_SIZE - Prefs.MIN_LETTER_SIZE - 1,
+    )
 }
 
 @Composable

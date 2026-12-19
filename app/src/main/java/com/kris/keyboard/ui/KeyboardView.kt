@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import com.kris.keyboard.ime.KeyboardState
 import com.kris.keyboard.ime.Lang
 import com.kris.keyboard.layout.KeyAction
@@ -35,6 +37,7 @@ fun KeyboardView(
     onKey: (KeyAction) -> Unit,
     onHaptic: () -> Unit,
     overlay: (@Composable (Dp) -> Unit)? = null,
+    letterSize: TextUnit = 24.sp,
 ) {
     val rollover = remember { Rollover() }
     Column(
@@ -62,7 +65,7 @@ fun KeyboardView(
                 row.forEach { spec ->
                     KeyButton(
                         spec = spec,
-                        face = KeyFace(faceLabel(spec, state), state.shift),
+                        face = KeyFace(faceLabel(spec, state), state.shift, letterSize),
                         colors = colors,
                         modifier = Modifier.weight(spec.width).fillMaxHeight(),
                         onKey = onKey,

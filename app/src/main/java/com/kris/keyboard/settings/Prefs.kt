@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.kris.keyboard.ime.Lang
 import com.kris.keyboard.ui.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -17,7 +18,10 @@ private val Context.settingsStore by preferencesDataStore("settings")
 class Prefs(private val store: DataStore<Preferences>) {
 
     val theme: Flow<ThemeMode> = read(THEME) { v -> ThemeMode.entries.firstOrNull { it.name == v } ?: ThemeMode.SYSTEM }
-    val keyHeightDp: Flow<Int> = store.data.map { it[KEY_HEIGHT] ?: DEFAULT_KEY_HEIGHT }
+    /** Key height for one language; falls back to the old shared setting, then the default. */
+    fun keyHeightDp(lang: Lang): Flow<Int> =
+        store.data.map { it[heightKey(lang)] ?: it[KEY_HEIGHT] ?: DEFAULT_KEY_HEIGHT }
+    fun letterSizeSp(lang: Lang): Flow<Int> = store.data.map { it[letterKey(lang)] ?: DEFAULT_LETTER_SIZE }
     val vibrate: Flow<Boolean> = store.data.map { it[VIBRATE] ?: true }
     val nextWord: Flow<Boolean> = store.data.map { it[NEXT_WORD] ?: true }
     val cleanUpSpeech: Flow<Boolean> = store.data.map { it[CLEAN_UP] ?: true }
@@ -27,7 +31,10 @@ class Prefs(private val store: DataStore<Preferences>) {
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
 
     suspend fun setTheme(v: ThemeMode) = store.edit { it[THEME] = v.name }
-    suspend fun setKeyHeightDp(v: Int) = store.edit { it[KEY_HEIGHT] = v.coerceIn(MIN_KEY_HEIGHT, MAX_KEY_HEIGHT) }
+    suspend fun setKeyHeightDp(lang: Lang, v: Int) =
+        store.edit { it[heightKey(lang)] = v.coerceIn(MIN_KEY_HEIGHT, MAX_KEY_HEIGHT) }
+    suspend fun setLetterSizeSp(lang: Lang, v: Int) =
+        store.edit { it[letterKey(lang)] = v.coerceIn(MIN_LETTER_SIZE, MAX_LETTER_SIZE) }
     suspend fun setVibrate(v: Boolean) = store.edit { it[VIBRATE] = v }
     suspend fun setNextWord(v: Boolean) = store.edit { it[NEXT_WORD] = v }
     suspend fun setCleanUpSpeech(v: Boolean) = store.edit { it[CLEAN_UP] = v }
@@ -41,6 +48,11 @@ class Prefs(private val store: DataStore<Preferences>) {
         const val DEFAULT_KEY_HEIGHT = 46
         const val MIN_KEY_HEIGHT = 40
         const val MAX_KEY_HEIGHT = 56
+        const val DEFAULT_LETTER_SIZE = 24
+        const val MIN_LETTER_SIZE = 16
+        const val MAX_LETTER_SIZE = 32
+        private fun heightKey(lang: Lang) = intPreferencesKey("key_height_dp_" + lang.name.lowercase())
+        private fun letterKey(lang: Lang) = intPreferencesKey("letter_size_sp_" + lang.name.lowercase())
         const val DEFAULT_MODEL = "gemini-3.5-transcribe"
         val DEFAULT_VOCABULARY = listOf("Example")
 

@@ -1,6 +1,7 @@
 package com.kris.keyboard.settings
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import com.kris.keyboard.ime.Lang
 import com.kris.keyboard.ui.ThemeMode
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
@@ -18,7 +19,6 @@ class PrefsTest {
 
     @Test fun defaults() = scope.runTest {
         assertEquals(ThemeMode.SYSTEM, prefs.theme.first())
-        assertEquals(46, prefs.keyHeightDp.first())
         assertEquals(true, prefs.vibrate.first())
         assertEquals(true, prefs.nextWord.first())
         assertEquals(true, prefs.cleanUpSpeech.first())
@@ -29,8 +29,21 @@ class PrefsTest {
         )
     }
 
+    @Test fun thaiAndEnglishSizesAreIndependent() = scope.runTest {
+        assertEquals(46, prefs.keyHeightDp(Lang.TH).first()); assertEquals(46, prefs.keyHeightDp(Lang.EN).first())
+        assertEquals(24, prefs.letterSizeSp(Lang.TH).first()); assertEquals(24, prefs.letterSizeSp(Lang.EN).first())
+        prefs.setKeyHeightDp(Lang.TH, 52); prefs.setLetterSizeSp(Lang.EN, 20)
+        assertEquals(52, prefs.keyHeightDp(Lang.TH).first()); assertEquals(46, prefs.keyHeightDp(Lang.EN).first())
+        assertEquals(20, prefs.letterSizeSp(Lang.EN).first()); assertEquals(24, prefs.letterSizeSp(Lang.TH).first())
+    }
+
+    @Test fun letterSizeIsClamped() = scope.runTest {
+        prefs.setLetterSizeSp(Lang.TH, 99); assertEquals(32, prefs.letterSizeSp(Lang.TH).first())
+        prefs.setLetterSizeSp(Lang.TH, 1); assertEquals(16, prefs.letterSizeSp(Lang.TH).first())
+    }
+
     @Test fun keyHeightIsClamped() = scope.runTest {
-        prefs.setKeyHeightDp(80); assertEquals(56, prefs.keyHeightDp.first())
-        prefs.setKeyHeightDp(10); assertEquals(40, prefs.keyHeightDp.first())
+        prefs.setKeyHeightDp(Lang.EN, 80); assertEquals(56, prefs.keyHeightDp(Lang.EN).first())
+        prefs.setKeyHeightDp(Lang.EN, 10); assertEquals(40, prefs.keyHeightDp(Lang.EN).first())
     }
 }

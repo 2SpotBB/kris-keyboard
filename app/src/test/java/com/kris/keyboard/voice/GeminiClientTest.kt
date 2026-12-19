@@ -135,6 +135,30 @@ class GeminiClientTest {
         assertEquals(1, server.requestCount)
     }
 
+    private fun check() = runBlocking { client.checkKey("KEY123", "gemini-3.5-transcribe") }
+
+    @Test fun checkKeyOk() {
+        server.enqueue(MockResponse().setBody("""{"name":"models/gemini-3.5-transcribe"}"""))
+        assertEquals(KeyCheck.Ok, check())
+        val req = server.takeRequest()
+        assertEquals("GET", req.method); assertEquals("/v1beta/models/gemini-3.5-transcribe", req.path)
+        assertEquals("KEY123", req.getHeader("x-goog-api-key"))
+    }
+
+    @Test fun checkKeyBad() {
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"API key not valid.","details":[{"reason":"API_KEY_INVALID"}]}}"""))
+        assertEquals(KeyCheck.BadKey, check())
+    }
+
+    @Test fun checkKeyModelMissing() {
+        server.enqueue(MockResponse().setResponseCode(404)); assertEquals(KeyCheck.ModelNotFound, check())
+    }
+
+    @Test fun checkKeyNetwork() {
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START))
+        assertTrue(check() is KeyCheck.Unreachable)
+    }
+
     @Test fun malformedJsonIsFailed() {
         server.enqueue(MockResponse().setBody("not json"))
         assertTrue(call() is TranscribeResult.Failed)

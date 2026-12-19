@@ -8,6 +8,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.remember
+import com.kris.keyboard.layout.LayoutId
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -96,6 +99,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         )
     }
 
+    private fun openSettings() {
+        startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
     private fun onMic() {
         notice.value = null
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
@@ -133,7 +140,13 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             setContent {
                 val state by controller.state.collectAsState()
                 val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
-                val keyHeightDp by prefs.keyHeightDp.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+                val sizeLang = when (state.layout) {
+                    LayoutId.EN, LayoutId.EN_SHIFT -> Lang.EN
+                    LayoutId.TH, LayoutId.TH_SHIFT -> Lang.TH
+                    else -> state.lang
+                }
+                val keyHeightDp by remember(sizeLang) { prefs.keyHeightDp(sizeLang) }.collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
+                val letterSp by remember(sizeLang) { prefs.letterSizeSp(sizeLang) }.collectAsState(Prefs.DEFAULT_LETTER_SIZE)
                 val vib by prefs.vibrate.collectAsState(true)
                 vibrate = vib
                 val voiceState by voice.state.collectAsState()
@@ -146,6 +159,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                     state = state,
                     colors = colors,
                     keyHeight = keyHeightDp.dp,
+                    letterSize = letterSp.sp,
                     strip = {
                         SuggestionStrip(
                             chip = chip,
@@ -155,6 +169,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             onMic = ::onMic,
                             onUndo = voice::undo,
                             onRetry = voice::retry,
+                            onSettings = ::openSettings,
                         )
                     },
                     onKey = ::onKey,

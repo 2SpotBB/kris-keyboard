@@ -26,6 +26,7 @@ class VoiceUiTest {
         SuggestionStrip(
             chip = chip, notice = notice, showMic = showMic, colors = KeyboardColors.Dark,
             onMic = { calls += "mic" }, onUndo = { calls += "undo" }, onRetry = { calls += "retry" },
+            onSettings = { calls += "settings" },
         )
     }
 
@@ -38,6 +39,10 @@ class VoiceUiTest {
 
     @Test fun micButtonHiddenInPasswordField() {
         strip(showMic = false); rule.onAllNodesWithTag("mic").assertCountEquals(0)
+    }
+
+    @Test fun settingsButtonOpensSettings() {
+        strip(); rule.onNodeWithTag("settings").performClick(); assertEquals(listOf("settings"), calls)
     }
 
     @Test fun tapMicCallsStart() {

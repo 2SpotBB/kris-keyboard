@@ -35,8 +35,15 @@ fun SuggestionStrip(
     onMic: () -> Unit,
     onUndo: () -> Unit,
     onRetry: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     Row(Modifier.fillMaxSize().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(40.dp).testTag("settings")
+                .semantics { role = Role.Button; contentDescription = "Keyboard settings" }
+                .clickable(onClick = onSettings),
+            contentAlignment = Alignment.Center,
+        ) { Icon(KeyIcons.Settings, null, tint = colors.hint, modifier = Modifier.size(22.dp)) }
         when (chip) {
             VoiceChip.UNDO -> Chip("Undo", "chip:undo", colors, onUndo)
             VoiceChip.RETRY -> Chip("Retry", "chip:retry", colors, onRetry)
