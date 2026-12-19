@@ -30,9 +30,10 @@ data class KeySpec(
 
 enum class LayoutId { EN, EN_SHIFT, TH, TH_SHIFT, NUMPAD, SYMBOLS }
 
-/** [rowInset] is empty space, in key widths, on each side of row 1 (the English home row). */
+/** [rowInset] is empty space, in key widths, on each side of row [insetRow] (the English home row). */
 data class KeyboardLayout(
     val id: LayoutId,
     val rows: List<List<KeySpec>>,
     val rowInset: Float = 0f,
+    val insetRow: Int = 1,
 )

@@ -48,7 +48,8 @@ object Neighbours {
         }
         val th = grid(LayoutId.TH)
         val thShift = grid(LayoutId.TH_SHIFT)
-        addGrid(th); addGrid(grid(LayoutId.EN))
+        // The English number row is left out: a slip onto a digit is never a spelling fix.
+        addGrid(th); addGrid(grid(LayoutId.EN).filterNot { row -> row.all { it?.firstOrNull()?.isDigit() == true } })
         for (r in th.indices) for (c in th[r].indices) {
             val a = th[r][c]; val b = thShift.getOrNull(r)?.getOrNull(c)
             if (a != null && b != null && a != b) { out.getOrPut(a) { HashSet() } += b; out.getOrPut(b) { HashSet() } += a }

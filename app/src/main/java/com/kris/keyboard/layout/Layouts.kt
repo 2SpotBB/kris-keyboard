@@ -71,11 +71,13 @@ object Layouts {
 
     private fun english(upper: Boolean): KeyboardLayout {
         fun c(s: String) = if (upper) s.uppercase() else s
-        val digits = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")
+        val shifted = listOf("!", "@", "#", "$", "%", "^", "&", "*", "(", ")")
         return KeyboardLayout(
             if (upper) LayoutId.EN_SHIFT else LayoutId.EN,
             listOf(
-                "qwertyuiop".mapIndexed { i, ch -> k(c(ch.toString()), digits[i]) },
+                // Number row, like Gboard's: hold a digit for the symbol above it on a PC keyboard.
+                "1234567890".mapIndexed { i, ch -> KeySpec(ch.toString(), KeyAction.Text(ch.toString()), longPress = listOf(shifted[i])) },
+                "qwertyuiop".map { k(c(it.toString())) },
                 "asdfghjkl".map { k(c(it.toString())) },
                 listOf(fn("Shift", KeyAction.Shift, 1.5f)) +
                     "zxcvbnm".map { k(c(it.toString())) } +
@@ -83,6 +85,7 @@ object Layouts {
                 letterBottomRow("English"),
             ),
             rowInset = 0.5f,
+            insetRow = 2,
         )
     }
 

@@ -3,6 +3,7 @@ package com.kris.keyboard.suggest
 import com.kris.keyboard.ime.Lang
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ThaiFixesTest {
@@ -36,4 +37,9 @@ class ThaiFixesTest {
     @Test fun englishTransposition() = assertEquals("the", c.correct("teh", Lang.EN))
     @Test fun englishNeighbourFix() = assertEquals("hello", c.correct("hellp", Lang.EN))
     @Test fun englishCaseKept() = assertEquals("Hello", c.correct("Hellp", Lang.EN))
+
+    @Test fun numberRowIsNotATypoNeighbour() {
+        assertTrue(Neighbours.of("q").none { it[0].isDigit() })
+        assertTrue("w" in Neighbours.of("q"))
+    }
 }

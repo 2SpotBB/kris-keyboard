@@ -67,9 +67,21 @@ class LayoutsTest {
         listOf(LayoutId.EN, LayoutId.EN_SHIFT).forEach { id ->
             val layout = Layouts.get(id)
             layout.rows.dropLast(1).forEachIndexed { i, row ->
-                val inset = if (i == 1) layout.rowInset * 2 else 0f
+                val inset = if (i == layout.insetRow) layout.rowInset * 2 else 0f
                 assertEquals(10f, row.sumOf { it.width.toDouble() }.toFloat() + inset, 0.001f)
             }
+        }
+    }
+
+    @Test
+    fun englishHasANumberRowAboveTheLetters() {
+        listOf(LayoutId.EN, LayoutId.EN_SHIFT).forEach { id ->
+            val l = Layouts.get(id)
+            assertEquals(5, l.rows.size)
+            assertEquals("1234567890".map { KeyAction.Text(it.toString()) }, l.rows[0].map { it.action })
+            assertEquals(listOf("!", "@", "#", "$", "%", "^", "&", "*", "(", ")"), l.rows[0].map { it.longPress.single() })
+            assertEquals(null, l.rows[1].first().hint)          // no digit hints on q…p any more
+            assertEquals(2, l.insetRow)                         // a…l row is the inset one
         }
     }
 }

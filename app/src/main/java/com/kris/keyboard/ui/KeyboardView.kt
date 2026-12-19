@@ -61,7 +61,7 @@ fun KeyboardView(
                 Modifier.fillMaxWidth().height(keyHeight),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                val inset = if (rowIndex == 1) layout.rowInset else 0f
+                val inset = if (rowIndex == layout.insetRow) layout.rowInset else 0f
                 if (inset > 0f) Spacer(Modifier.weight(inset))
                 row.forEach { spec ->
                     KeyButton(
