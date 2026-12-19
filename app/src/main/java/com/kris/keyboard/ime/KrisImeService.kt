@@ -80,11 +80,12 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).callTimeout(120, TimeUnit.SECONDS).build()
     }
     private val gemini by lazy { GeminiClient(http) }
+    private val mic = MicRecorder()
     private val voice by lazy {
         VoiceController(
             scope = lifecycleScope,
             out = output,
-            recorder = MicRecorder(),
+            recorder = mic,
             transcribe = { wav ->
                 withContext(Dispatchers.Default) {
                     val key = keyStore.load()
@@ -111,7 +112,11 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         }
         lifecycleScope.launch {
             if (keyStore.load() == null) notice.value = "Add your Gemini key in Settings"
-            else if (isInputViewShown) voice.start()
+            else if (isInputViewShown) {
+                mic.silenceMs = prefs.autoStopMs.first().toLong()
+                gemini.warmUp()
+                voice.start()
+            }
         }
     }
 
@@ -151,6 +156,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 vibrate = vib
                 val voiceState by voice.state.collectAsState()
                 val chip by voice.chip.collectAsState()
+                val tookMs by voice.lastTranscribeMs.collectAsState()
                 val note by notice.collectAsState()
                 val colors = keyboardColors(theme)
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
@@ -166,6 +172,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             notice = note ?: (voiceState as? VoiceState.Error)?.message,
                             showMic = state.field != FieldKind.PASSWORD && state.field != FieldKind.PIN && !listening,
                             colors = colors,
+                            tookMs = tookMs,
                             onMic = ::onMic,
                             onUndo = voice::undo,
                             onRetry = voice::retry,

@@ -32,6 +32,7 @@ fun SuggestionStrip(
     notice: String?,
     showMic: Boolean,
     colors: KeyboardColors,
+    tookMs: Long? = null,
     onMic: () -> Unit,
     onUndo: () -> Unit,
     onRetry: () -> Unit,
@@ -45,7 +46,10 @@ fun SuggestionStrip(
             contentAlignment = Alignment.Center,
         ) { Icon(KeyIcons.Settings, null, tint = colors.hint, modifier = Modifier.size(22.dp)) }
         when (chip) {
-            VoiceChip.UNDO -> Chip("Undo", "chip:undo", colors, onUndo)
+            VoiceChip.UNDO -> Chip(
+                if (tookMs == null) "Undo" else "Undo · %.1f s".format(java.util.Locale.US, tookMs / 1000.0),
+                "chip:undo", colors, onUndo,
+            )
             VoiceChip.RETRY -> Chip("Retry", "chip:retry", colors, onRetry)
             null -> Unit
         }

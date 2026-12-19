@@ -22,9 +22,9 @@ class VoiceUiTest {
     @get:Rule val rule = createComposeRule()
     private val calls = mutableListOf<String>()
 
-    private fun strip(showMic: Boolean = true, chip: VoiceChip? = null, notice: String? = null) = rule.setContent {
+    private fun strip(showMic: Boolean = true, chip: VoiceChip? = null, notice: String? = null, tookMs: Long? = null) = rule.setContent {
         SuggestionStrip(
-            chip = chip, notice = notice, showMic = showMic, colors = KeyboardColors.Dark,
+            chip = chip, notice = notice, showMic = showMic, colors = KeyboardColors.Dark, tookMs = tookMs,
             onMic = { calls += "mic" }, onUndo = { calls += "undo" }, onRetry = { calls += "retry" },
             onSettings = { calls += "settings" },
         )
@@ -51,6 +51,10 @@ class VoiceUiTest {
 
     @Test fun undoChipCallsUndo() {
         strip(chip = VoiceChip.UNDO); rule.onNodeWithTag("chip:undo").performClick(); assertEquals(listOf("undo"), calls)
+    }
+
+    @Test fun undoChipShowsTranscriptionTime() {
+        strip(chip = VoiceChip.UNDO, tookMs = 2_340); rule.onNodeWithText("Undo · 2.3 s").assertExists()
     }
 
     @Test fun retryChipCallsRetry() {

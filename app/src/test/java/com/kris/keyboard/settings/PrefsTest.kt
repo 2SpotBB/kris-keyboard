@@ -37,6 +37,12 @@ class PrefsTest {
         assertEquals(20, prefs.letterSizeSp(Lang.EN).first()); assertEquals(24, prefs.letterSizeSp(Lang.TH).first())
     }
 
+    @Test fun autoStopDefaultAndClamp() = scope.runTest {
+        assertEquals(1_500, prefs.autoStopMs.first())
+        prefs.setAutoStopMs(9_000); assertEquals(3_000, prefs.autoStopMs.first())
+        prefs.setAutoStopMs(100); assertEquals(1_000, prefs.autoStopMs.first())
+    }
+
     @Test fun letterSizeIsClamped() = scope.runTest {
         prefs.setLetterSizeSp(Lang.TH, 99); assertEquals(32, prefs.letterSizeSp(Lang.TH).first())
         prefs.setLetterSizeSp(Lang.TH, 1); assertEquals(16, prefs.letterSizeSp(Lang.TH).first())

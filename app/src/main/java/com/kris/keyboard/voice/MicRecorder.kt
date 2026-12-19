@@ -9,6 +9,8 @@ import kotlin.concurrent.thread
 
 /** 16 kHz mono PCM16 from the mic, 100 ms chunks on a background thread. */
 class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
+    /** Silence after speech that ends a recording; set from Settings before each start. */
+    @Volatile var silenceMs: Long = 1_500
     private var record: AudioRecord? = null
     private var worker: Thread? = null
     @Volatile private var running = false
@@ -29,7 +31,7 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
         if (r.state != AudioRecord.STATE_INITIALIZED) { r.release(); return false }
         try { r.startRecording() } catch (e: IllegalStateException) { r.release(); return false }
         record = r
-        detector = SilenceDetector()
+        detector = SilenceDetector(silenceMs = silenceMs)
         peak = 0
         samples.clear()
         running = true

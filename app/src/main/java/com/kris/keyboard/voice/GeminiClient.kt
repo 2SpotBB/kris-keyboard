@@ -64,6 +64,15 @@ class GeminiClient(
         }
     }
 
+    /** Opens (and pools) the TLS connection to Gemini while Kris is still speaking. Fire and forget. */
+    fun warmUp() {
+        val req = Request.Builder().url(base).head().build()
+        http.newCall(req).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = Unit
+            override fun onResponse(call: Call, response: Response) = response.close()
+        })
+    }
+
     /** Asks Gemini about [model] with [apiKey]: proves the key works and the model name exists, sends no audio. */
     suspend fun checkKey(apiKey: String, model: String): KeyCheck = try {
         val req = Request.Builder().url("${base}v1beta/models/$model").header("x-goog-api-key", apiKey).get().build()

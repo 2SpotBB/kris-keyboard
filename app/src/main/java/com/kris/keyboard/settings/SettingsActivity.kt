@@ -109,6 +109,7 @@ class SettingsActivity : ComponentActivity() {
         val enHeight by prefs.keyHeightDp(Lang.EN).collectAsState(Prefs.DEFAULT_KEY_HEIGHT)
         val thLetter by prefs.letterSizeSp(Lang.TH).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
         val enLetter by prefs.letterSizeSp(Lang.EN).collectAsState(Prefs.DEFAULT_LETTER_SIZE)
+        val autoStop by prefs.autoStopMs.collectAsState(Prefs.DEFAULT_AUTO_STOP)
         var keyCheck by remember { mutableStateOf<String?>(null) }
         val gemini = remember { GeminiClient(OkHttpClient()) }
         val vibrate by prefs.vibrate.collectAsState(true)
@@ -195,6 +196,13 @@ class SettingsActivity : ComponentActivity() {
                 SwitchRow("Clean up speech", "Removes “umm”, fixes self-corrections", cleanUp) {
                     scope.launch { prefs.setCleanUpSpeech(it) }
                 }
+                Text("Stop after a pause of %.1f s".format(java.util.Locale.US, autoStop / 1000.0), fontSize = 14.sp)
+                Slider(
+                    value = autoStop.toFloat(),
+                    onValueChange = { v -> scope.launch { prefs.setAutoStopMs((v / 250).toInt() * 250) } },
+                    valueRange = Prefs.MIN_AUTO_STOP.toFloat()..Prefs.MAX_AUTO_STOP.toFloat(),
+                    steps = 7,
+                )
                 OutlinedTextField(
                     value = vocabText,
                     onValueChange = { v -> vocabText = v; scope.launch { prefs.setVocabulary(v.split(',')) } },

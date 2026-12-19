@@ -42,9 +42,10 @@ class VoiceControllerTest {
     private val results = ArrayDeque<TranscribeResult>()
     private val sent = mutableListOf<ByteArray>()
     var throwOnTranscribe = false
+    var delayMs = 0L
     private val vc = VoiceController(
         scope, out, rec,
-        transcribe = { sent += it; if (throwOnTranscribe) error("boom"); results.removeFirst() },
+        transcribe = { sent += it; if (delayMs > 0) kotlinx.coroutines.delay(delayMs); if (throwOnTranscribe) error("boom"); results.removeFirst() },
         clips = clips, now = { scope.testScheduler.currentTime },
     )
 
@@ -59,6 +60,12 @@ class VoiceControllerTest {
         assertEquals("ประชุมพรุ่งนี้", out.toString())
         assertEquals(VoiceState.Idle, vc.state.value); assertEquals(VoiceChip.UNDO, vc.chip.value)
         assertNull(clips.clip)
+    }
+
+    @Test fun transcriptionTimeIsReported() {
+        delayMs = 2_300; results += TranscribeResult.Text("hi")
+        vc.start(); vc.stop(); scope.advanceTimeBy(2_301)
+        assertEquals(2_300L, vc.lastTranscribeMs.value)
     }
 
     @Test fun thaiAfterThaiHasNoSpace() = assertEquals("ครับ", Spacing.withLeadingSpace("ประชุม", "ครับ"))

@@ -28,6 +28,7 @@ class Prefs(private val store: DataStore<Preferences>) {
     val model: Flow<String> = store.data.map { it[MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_MODEL }
     val vocabulary: Flow<List<String>> =
         store.data.map { p -> p[VOCAB]?.split('\n')?.filter { it.isNotBlank() } ?: DEFAULT_VOCABULARY }
+    val autoStopMs: Flow<Int> = store.data.map { it[AUTO_STOP] ?: DEFAULT_AUTO_STOP }
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
 
     suspend fun setTheme(v: ThemeMode) = store.edit { it[THEME] = v.name }
@@ -40,6 +41,7 @@ class Prefs(private val store: DataStore<Preferences>) {
     suspend fun setCleanUpSpeech(v: Boolean) = store.edit { it[CLEAN_UP] = v }
     suspend fun setModel(v: String) = store.edit { it[MODEL] = v.trim() }
     suspend fun setVocabulary(v: List<String>) = store.edit { it[VOCAB] = v.map(String::trim).filter(String::isNotEmpty).joinToString("\n") }
+    suspend fun setAutoStopMs(v: Int) = store.edit { it[AUTO_STOP] = v.coerceIn(MIN_AUTO_STOP, MAX_AUTO_STOP) }
     suspend fun setEncryptedApiKey(v: String?) = store.edit { if (v == null) it.remove(API_KEY) else it[API_KEY] = v }
 
     private fun <T> read(key: Preferences.Key<String>, parse: (String?) -> T): Flow<T> = store.data.map { parse(it[key]) }
@@ -48,6 +50,10 @@ class Prefs(private val store: DataStore<Preferences>) {
         const val DEFAULT_KEY_HEIGHT = 46
         const val MIN_KEY_HEIGHT = 40
         const val MAX_KEY_HEIGHT = 56
+        const val DEFAULT_AUTO_STOP = 1_500
+        const val MIN_AUTO_STOP = 1_000
+        const val MAX_AUTO_STOP = 3_000
+        private val AUTO_STOP = intPreferencesKey("auto_stop_ms")
         const val DEFAULT_LETTER_SIZE = 24
         const val MIN_LETTER_SIZE = 16
         const val MAX_LETTER_SIZE = 32

@@ -42,6 +42,10 @@ class VoiceController(
     private val _chip = MutableStateFlow<VoiceChip?>(null)
     val chip: StateFlow<VoiceChip?> = _chip
 
+    private val _lastTranscribeMs = MutableStateFlow<Long?>(null)
+    /** How long the last clip took from Stop to text, for the Undo chip. */
+    val lastTranscribeMs: StateFlow<Long?> = _lastTranscribeMs
+
     private var startedAt = 0L
     private var job: Job? = null
     private var lastInserted: String? = null
@@ -112,6 +116,7 @@ class VoiceController(
 
     private fun send(wav: ByteArray) {
         _state.value = VoiceState.Transcribing
+        val sentAt = now()
         job = scope.launch {
             val r = try {
                 transcribe(wav)
@@ -125,6 +130,7 @@ class VoiceController(
                     val text = Spacing.withLeadingSpace(out.textBeforeCursor(1), r.text)
                     out.commit(text)
                     lastInserted = text
+                    _lastTranscribeMs.value = now() - sentAt
                     clips.clear()
                     _state.value = VoiceState.Idle
                     _chip.value = VoiceChip.UNDO

@@ -159,6 +159,13 @@ class GeminiClientTest {
         assertTrue(check() is KeyCheck.Unreachable)
     }
 
+    @Test fun warmUpOpensAConnection() {
+        server.enqueue(MockResponse().setResponseCode(404))
+        client.warmUp()
+        val req = server.takeRequest(2, java.util.concurrent.TimeUnit.SECONDS)
+        assertTrue(req != null)
+    }
+
     @Test fun malformedJsonIsFailed() {
         server.enqueue(MockResponse().setBody("not json"))
         assertTrue(call() is TranscribeResult.Failed)
