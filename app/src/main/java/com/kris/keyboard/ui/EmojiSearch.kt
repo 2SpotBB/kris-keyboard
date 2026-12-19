@@ -39,7 +39,7 @@ fun EmojiSearchBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Box(
-                Modifier.size(38.dp).background(colors.functionKey, RoundedCornerShape(50)).testTag("emoji:back").clickable(onClick = onBack),
+                Modifier.size(38.dp).background(colors.functionKey, RoundedCornerShape(50)).neon(RoundedCornerShape(50), -1).testTag("emoji:back").clickable(onClick = onBack),
                 contentAlignment = Alignment.Center,
             ) { Icon(KeyIcons.Smile, "Back to emoji", tint = colors.text, modifier = Modifier.size(20.dp)) }
             Row(

@@ -217,13 +217,12 @@ class SettingsActivity : ComponentActivity() {
             }
 
             Section("Typing") {
-                Text("Theme", fontSize = 14.sp)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark")
-                        .forEach { (mode, label) ->
-                            FilterChip(selected = theme == mode, onClick = { scope.launch { prefs.setTheme(mode) } }, label = { Text(label) })
-                        }
-                }
+                val neonSpeed by prefs.neonSpeed.collectAsState(4)
+                val neonGlow by prefs.neonGlow.collectAsState(6)
+                ThemePicker(theme, neonSpeed, neonGlow,
+                    onTheme = { scope.launch { prefs.setTheme(it) } },
+                    onSpeed = { scope.launch { prefs.setNeonSpeed(it) } },
+                    onGlow = { scope.launch { prefs.setNeonGlow(it) } })
                 SizeSliders("Thai keyboard (ไทย)", thHeight, thLetter,
                     { scope.launch { prefs.setKeyHeightDp(Lang.TH, it) } },
                     { scope.launch { prefs.setLetterSizeSp(Lang.TH, it) } })
@@ -268,6 +267,27 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     Text(title.uppercase(), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
     Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    }
+}
+
+/** Theme chips; Neon RGB adds its lighting speed and glow sliders. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+fun ThemePicker(theme: ThemeMode, speed: Int, glow: Int, onTheme: (ThemeMode) -> Unit, onSpeed: (Int) -> Unit, onGlow: (Int) -> Unit) {
+    Text("Theme", fontSize = 14.sp)
+    androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        listOf(ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark", ThemeMode.NEON to "Neon RGB")
+            .forEach { (mode, label) -> FilterChip(selected = theme == mode, onClick = { onTheme(mode) }, label = { Text(label) }) }
+    }
+    if (theme == ThemeMode.NEON) {
+        Text("Rainbow lighting that flows across the keys. Runs only while the keyboard is open.",
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("Lighting speed: $speed", fontSize = 14.sp)
+        Slider(value = speed.toFloat(), onValueChange = { onSpeed(it.toInt()) }, valueRange = 1f..10f, steps = 8)
+        Text("Glow: $glow", fontSize = 14.sp)
+        Slider(value = glow.toFloat(), onValueChange = { onGlow(it.toInt()) }, valueRange = 0f..10f, steps = 9)
     }
 }
 

@@ -34,6 +34,7 @@ fun FixCard(state: FixState, colors: KeyboardColors, onApply: () -> Unit, onDism
         Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 2.dp)
             .background(Color(0xFF262A33), RoundedCornerShape(14.dp))
             .border(1.dp, Color(0xFF3B4555), RoundedCornerShape(14.dp))
+            .neon(RoundedCornerShape(14.dp), -1, recolor = false)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {

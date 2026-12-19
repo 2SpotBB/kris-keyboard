@@ -52,4 +52,12 @@ class PrefsTest {
         prefs.setKeyHeightDp(Lang.EN, 80); assertEquals(56, prefs.keyHeightDp(Lang.EN).first())
         prefs.setKeyHeightDp(Lang.EN, 10); assertEquals(40, prefs.keyHeightDp(Lang.EN).first())
     }
+
+    @Test fun neonThemeAndItsSettings() = scope.runTest {
+        assertEquals(4, prefs.neonSpeed.first()); assertEquals(6, prefs.neonGlow.first())
+        prefs.setTheme(ThemeMode.NEON); prefs.setNeonSpeed(9); prefs.setNeonGlow(0)
+        assertEquals(ThemeMode.NEON, prefs.theme.first())
+        assertEquals(9, prefs.neonSpeed.first()); assertEquals(0, prefs.neonGlow.first())
+        prefs.setNeonSpeed(50); assertEquals(10, prefs.neonSpeed.first())
+    }
 }

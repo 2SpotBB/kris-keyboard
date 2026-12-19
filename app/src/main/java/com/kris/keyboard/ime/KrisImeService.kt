@@ -62,6 +62,10 @@ import com.kris.keyboard.ui.EmojiPanel
 import com.kris.keyboard.settings.Prefs
 import com.kris.keyboard.ui.KeyboardView
 import com.kris.keyboard.ui.ThemeMode
+import androidx.compose.runtime.Composable
+import com.kris.keyboard.ui.ProvideLighting
+import com.kris.keyboard.ui.LightingClock
+import com.kris.keyboard.ui.Lighting
 import com.kris.keyboard.ui.keyboardColors
 
 class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
@@ -112,6 +116,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             now = { SystemClock.elapsedRealtime() },
         )
     }
+
+    private val lightingClock = LightingClock()
 
     // --- Emoji ---
     private val emojiData = MutableStateFlow<com.kris.keyboard.emoji.EmojiData?>(null)
@@ -215,8 +221,21 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             setViewTreeViewModelStoreOwner(this@KrisImeService)
             setViewTreeSavedStateRegistryOwner(this@KrisImeService)
             setContent {
-                val state by controller.state.collectAsState()
                 val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
+                val neonSpeed by prefs.neonSpeed.collectAsState(4)
+                val neonGlow by prefs.neonGlow.collectAsState(6)
+                val lighting = if (theme == ThemeMode.NEON) Lighting(neonSpeed, neonGlow) else null
+                // Neon RGB: one lighting clock for the whole keyboard; it runs only while the keyboard is shown.
+                ProvideLighting(lighting, lightingClock) { screen(theme, lighting) }
+            }
+        }
+        keyboardView = view
+        return view
+    }
+
+    @Composable
+    private fun screen(theme: ThemeMode, lighting: Lighting?) { run screen@{
+                val state by controller.state.collectAsState()
                 val autoStopMs by prefs.autoStopMs.collectAsState(Prefs.DEFAULT_AUTO_STOP)
                 val sizeLang = when (state.layout) {
                     LayoutId.EN, LayoutId.EN_SHIFT -> Lang.EN
@@ -235,7 +254,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val textThere by hasText.collectAsState()
                 val fixState by fixer.state.collectAsState()
                 val textField = state.field == FieldKind.TEXT
-                val colors = keyboardColors(theme)
+                val colors = keyboardColors(theme).let { if (lighting != null) it.copy(lighting = lighting) else it }
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
                 val mode by emoji.mode.collectAsState()
                 val data by emojiData.collectAsState()
@@ -259,7 +278,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         onKey = emoji::onSearchKey,
                         onHaptic = ::haptic,
                     )
-                    return@setContent
+                    return@screen
                 }
                 if (mode == EmojiSession.Mode.PANEL && !listening) {
                     val recent by emoji.shownRecents.collectAsState()
@@ -284,7 +303,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             )
                         },
                     )
-                    return@setContent
+                    return@screen
                 }
                 KeyboardView(
                     layout = Layouts.get(state.layout),
@@ -322,11 +341,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         )
                     } else null,
                 )
-            }
-        }
-        keyboardView = view
-        return view
-    }
+    } }
 
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)

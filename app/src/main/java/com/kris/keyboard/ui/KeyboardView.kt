@@ -76,6 +76,7 @@ fun KeyboardView(
                         rollover = rollover,
                         gap = gap,
                         keyFraction = spec.width / (spec.width + extra),
+                        lightRow = rowIndex,
                         keyAlign = when {
                             extra == 0f -> Alignment.Center
                             i == 0 && row.size > 1 -> Alignment.CenterEnd

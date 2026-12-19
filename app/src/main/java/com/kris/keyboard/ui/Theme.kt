@@ -4,7 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
+enum class ThemeMode { SYSTEM, LIGHT, DARK, NEON }
 
 data class KeyboardColors(
     val board: Color,
@@ -17,6 +17,8 @@ data class KeyboardColors(
     val shiftOnKey: Color,
     val shiftOnIcon: Color,
     val popup: Color,
+    /** Animated lighting (Neon RGB); null for the plain themes. */
+    val lighting: Lighting? = null,
 ) {
     companion object {
         val Dark = KeyboardColors(
@@ -30,6 +32,20 @@ data class KeyboardColors(
             shiftOnKey = Color(0xFFD3E3FD),
             shiftOnIcon = Color(0xFF0B1D3A),
             popup = Color(0xFF4A4C52),
+        )
+        /** Neon RGB: black keys with glowing rainbow outlines and letters; the colours come from [lighting]. */
+        val Neon = KeyboardColors(
+            board = Color(0xFF050507),
+            letterKey = Color(0xFF0C0C10),
+            functionKey = Color(0xFF0C0C10),
+            enterKey = Color(0xFF0C0C10),
+            enterIcon = Color.White,
+            text = Color.White,
+            hint = Color(0xFF9A9AA6),
+            shiftOnKey = Color(0xFF26262E),
+            shiftOnIcon = Color.White,
+            popup = Color(0xFF16161C),
+            lighting = Lighting(),
         )
         val Light = KeyboardColors(
             board = Color(0xFFEEF0F3),
@@ -50,5 +66,6 @@ data class KeyboardColors(
 fun keyboardColors(theme: ThemeMode): KeyboardColors = when (theme) {
     ThemeMode.LIGHT -> KeyboardColors.Light
     ThemeMode.DARK -> KeyboardColors.Dark
+    ThemeMode.NEON -> KeyboardColors.Neon
     ThemeMode.SYSTEM -> if (isSystemInDarkTheme()) KeyboardColors.Dark else KeyboardColors.Light
 }

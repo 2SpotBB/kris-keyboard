@@ -115,6 +115,8 @@ fun KeyButton(
     keyFraction: Float = 1f,
     /** Where the drawn key sits when it is narrower than its touch area. */
     keyAlign: Alignment = Alignment.Center,
+    /** Row number for the Neon RGB lighting (the strip is -1). */
+    lightRow: Int = 0,
 ) {
     if (spec.style == KeyStyle.Blank) {
         // Empty, untappable space; may carry a quiet label such as the app name.
@@ -239,7 +241,8 @@ fun KeyButton(
         contentAlignment = keyAlign,
     ) {
         Box(
-            Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).background(bg, shape),
+            Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).background(bg, shape)
+                .neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji),
             contentAlignment = Alignment.Center,
         ) {
             KeyContent(spec, face, fg, shiftOn)

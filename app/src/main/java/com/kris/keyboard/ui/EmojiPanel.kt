@@ -71,7 +71,7 @@ fun EmojiTopBar(colors: KeyboardColors, recents: List<String>, onSearch: () -> U
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(
-            Modifier.size(40.dp).background(colors.letterKey, RoundedCornerShape(50)).testTag("emoji:search")
+            Modifier.size(40.dp).background(colors.letterKey, RoundedCornerShape(50)).neon(RoundedCornerShape(50), -1).testTag("emoji:search")
                 .semantics { role = Role.Button; contentDescription = "Search emoji" }
                 .clickable(onClick = onSearch),
             contentAlignment = Alignment.Center,
@@ -189,7 +189,7 @@ fun EmojiPanel(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Box(
-                Modifier.height(34.dp).background(colors.functionKey, RoundedCornerShape(50)).testTag("emoji:abc")
+                Modifier.height(34.dp).background(colors.functionKey, RoundedCornerShape(50)).neon(RoundedCornerShape(50), 4).testTag("emoji:abc")
                     .clickable(onClick = onAbc).padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) { Text("ABC", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium) }
@@ -198,6 +198,7 @@ fun EmojiPanel(
                 Box(
                     Modifier.size(32.dp)
                         .background(if (selected) colors.functionKey else Color.Transparent, RoundedCornerShape(50))
+                        .neon(RoundedCornerShape(50), 4, outline = selected)
                         .testTag("tab:" + c.name)
                         .clickable { scope.launch { grid.scrollToItem(starts.getValue(c)) } },
                     contentAlignment = Alignment.Center,

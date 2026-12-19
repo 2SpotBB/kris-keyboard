@@ -76,7 +76,9 @@ fun VoicePanel(
         ) {
             levels.forEach { level ->
                 val h = if (state is VoiceState.Recording) (6 + level / 25).coerceIn(6, 68) else 6
-                Box(Modifier.width(5.dp).height(h.dp).background(accent, RoundedCornerShape(3.dp)))
+                // Under Neon RGB the bar is recoloured, so the lighting goes before its fill.
+                Box(Modifier.width(5.dp).height(h.dp).neon(RoundedCornerShape(3.dp), 1, outline = false)
+                    .background(if (LocalLighting.current != null) Color.White else accent, RoundedCornerShape(3.dp)))
             }
         }
         Row(
@@ -105,7 +107,7 @@ fun VoicePanel(
 @Composable
 private fun RoundButton(label: String, tag: String, sizeDp: Int, bg: Color, onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
-        Modifier.size(sizeDp.dp).background(bg, CircleShape).testTag(tag)
+        Modifier.size(sizeDp.dp).background(bg, CircleShape).neon(CircleShape, 2).testTag(tag)
             .semantics { role = Role.Button; contentDescription = label }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,

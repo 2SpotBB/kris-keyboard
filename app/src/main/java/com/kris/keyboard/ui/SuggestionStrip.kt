@@ -52,7 +52,7 @@ fun SuggestionStrip(
 ) {
     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).testTag("settings")
+            Modifier.size(40.dp).neon(CircleShape, -1).testTag("settings")
                 .semantics { role = Role.Button; contentDescription = "Keyboard settings" }
                 .clickable(onClick = onSettings),
             contentAlignment = Alignment.Center,
@@ -64,7 +64,7 @@ fun SuggestionStrip(
             )
             chip == VoiceChip.RETRY -> Chip("Retry", "chip:retry", colors, onRetry)
             showFix -> Box(
-                Modifier.testTag("chip:fix").background(Color(0xFF2B3547), RoundedCornerShape(17.dp))
+                Modifier.testTag("chip:fix").background(Color(0xFF2B3547), RoundedCornerShape(17.dp)).neon(RoundedCornerShape(17.dp), -1)
                     .semantics { role = Role.Button; contentDescription = "Fix spelling with Gemini" }
                     .clickable(onClick = onFix).padding(horizontal = 10.dp, vertical = 6.dp),
             ) {
@@ -90,7 +90,7 @@ fun SuggestionStrip(
                     if (pos > 0) Box(Modifier.width(1.dp).size(1.dp, 20.dp).background(colors.letterKey))
                     val w = words[idx]
                     Box(
-                        Modifier.weight(1f).fillMaxHeight().testTag("suggestion")
+                        Modifier.weight(1f).fillMaxHeight().neon(RoundedCornerShape(8.dp), -1, outline = false).testTag("suggestion")
                             .semantics { contentDescription = w; role = Role.Button }
                             .clickable { onPick(w) },
                         contentAlignment = Alignment.Center,
@@ -108,7 +108,7 @@ fun SuggestionStrip(
         }
         if (showMic) {
             Box(
-                Modifier.size(44.dp).background(colors.letterKey, CircleShape).testTag("mic")
+                Modifier.size(44.dp).background(colors.letterKey, CircleShape).neon(CircleShape, -1).testTag("mic")
                     .semantics { role = Role.Button; contentDescription = "Dictate" }
                     .clickable(onClick = onMic),
                 contentAlignment = Alignment.Center,
@@ -120,7 +120,7 @@ fun SuggestionStrip(
 @Composable
 private fun Chip(label: String, tag: String, colors: KeyboardColors, onClick: () -> Unit) {
     Box(
-        Modifier.testTag(tag).background(colors.functionKey, RoundedCornerShape(17.dp))
+        Modifier.testTag(tag).background(colors.functionKey, RoundedCornerShape(17.dp)).neon(RoundedCornerShape(17.dp), -1)
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
     ) { Text(label, color = colors.text, fontSize = 14.sp) }
 }

@@ -34,6 +34,12 @@ class Prefs(private val store: DataStore<Preferences>) {
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
 
     suspend fun setTheme(v: ThemeMode) = store.edit { it[THEME] = v.name }
+
+    /** Neon RGB: how fast the colours flow (1–10) and how strong the glow is (0–10). */
+    val neonSpeed: Flow<Int> = store.data.map { it[NEON_SPEED] ?: 4 }
+    val neonGlow: Flow<Int> = store.data.map { it[NEON_GLOW] ?: 6 }
+    suspend fun setNeonSpeed(v: Int) = store.edit { it[NEON_SPEED] = v.coerceIn(1, 10) }
+    suspend fun setNeonGlow(v: Int) = store.edit { it[NEON_GLOW] = v.coerceIn(0, 10) }
     suspend fun setKeyHeightDp(lang: Lang, v: Int) =
         store.edit { it[heightKey(lang)] = v.coerceIn(MIN_KEY_HEIGHT, MAX_KEY_HEIGHT) }
     suspend fun setLetterSizeSp(lang: Lang, v: Int) =
@@ -70,6 +76,8 @@ class Prefs(private val store: DataStore<Preferences>) {
         val DEFAULT_VOCABULARY = listOf("Example")
 
         private val THEME = stringPreferencesKey("theme")
+        private val NEON_SPEED = intPreferencesKey("neon_speed")
+        private val NEON_GLOW = intPreferencesKey("neon_glow")
         private val KEY_HEIGHT = intPreferencesKey("key_height_dp")
         private val VIBRATE = booleanPreferencesKey("vibrate")
         private val NEXT_WORD = booleanPreferencesKey("next_word")
