@@ -51,4 +51,14 @@ object KeyIcons {
         "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0",
         "M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01",
     )
+
+    val Recent = icon("recent", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M12 7v5l3 2")
+    val Leaf = icon("leaf", "M5 19c0-8 6-14 14-14 0 8-6 14-14 14zM5 19l8-8")
+    val Cup = icon("cup", "M5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 3v3M13 3v3")
+    val Ball = icon("ball", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M3.5 9.5c5 1.5 12 1.5 17 0M3.5 14.5c5-1.5 12-1.5 17 0")
+    val Car = icon("car", "M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2M4 12h16")
+    val Bulb = icon("bulb", "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z")
+    val Heart = icon("heart", "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z")
+    val Flag = icon("flag", "M5 21V4M5 4h11l-2 4 2 4H5")
+    val Search = icon("search", "M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0", "M20 20l-4-4")
 }
