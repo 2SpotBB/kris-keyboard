@@ -86,8 +86,8 @@ class LayoutsTest {
     @Test
     fun thaiShiftDropsTheUnusedSymbols() {
         val texts = Layouts.get(LayoutId.TH_SHIFT).rows.dropLast(1).flatten().mapNotNull { (it.action as? KeyAction.Text)?.text }
-        listOf("\u0E4D", "+", "-", ",", "\u0E3A").forEach { assertFalse("$it still there", it in texts) }
-        assertEquals(listOf(10, 10, 12, 11, 7), Layouts.get(LayoutId.TH_SHIFT).rows.map { it.size })
+        listOf("\u0E4D", "+", "-", ",", "\u0E3A", "ฅ").forEach { assertFalse("$it still there", it in texts) }
+        assertEquals(listOf(10, 10, 11, 11, 7), Layouts.get(LayoutId.TH_SHIFT).rows.map { it.size })
         assertEquals("๑๒๓๔๕๖๗๘๙๐".map { KeyAction.Text(it.toString()) }, Layouts.get(LayoutId.TH_SHIFT).rows[0].map { it.action })
     }
 

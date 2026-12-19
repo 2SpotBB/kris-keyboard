@@ -18,6 +18,12 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,28 +62,31 @@ private fun EmojiCategory.icon(): ImageVector = when (this) {
     EmojiCategory.FLAGS -> KeyIcons.Flag
 }
 
-/** The strip while the emoji panel is open: a search pill and ABC (back to letters). */
+/** The strip while the emoji panel is open: a search button, then recently used emoji (newest first). */
 @Composable
-fun EmojiTopBar(colors: KeyboardColors, onSearch: () -> Unit, onAbc: () -> Unit) {
+fun EmojiTopBar(colors: KeyboardColors, recents: List<String>, onSearch: () -> Unit, onEmoji: (String) -> Unit) {
     Row(
         Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Row(
-            Modifier.weight(1f).height(38.dp).background(colors.letterKey, RoundedCornerShape(50))
-                .clickable(onClick = onSearch).padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Icon(KeyIcons.Search, null, tint = colors.hint, modifier = Modifier.size(18.dp))
-            Text("Search emoji · ค้นหา", color = colors.hint, fontSize = 14.sp)
-        }
         Box(
-            Modifier.height(38.dp).background(colors.functionKey, RoundedCornerShape(50))
-                .clickable(onClick = onAbc).padding(horizontal = 16.dp),
+            Modifier.size(40.dp).background(colors.letterKey, RoundedCornerShape(50)).testTag("emoji:search")
+                .semantics { role = Role.Button; contentDescription = "Search emoji" }
+                .clickable(onClick = onSearch),
             contentAlignment = Alignment.Center,
-        ) { Text("ABC", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
+        ) { Icon(KeyIcons.Search, null, tint = colors.text, modifier = Modifier.size(20.dp)) }
+        if (recents.isEmpty()) {
+            Text("Recent emoji appear here", color = colors.hint, fontSize = 13.sp, modifier = Modifier.padding(start = 6.dp))
+        } else {
+            LazyRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                items(recents) { e ->
+                    Box(Modifier.size(44.dp).clickable { onEmoji(e) }, contentAlignment = Alignment.Center) {
+                        Text(e, fontSize = 26.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -90,13 +99,13 @@ private sealed interface Cell {
 @Composable
 fun EmojiPanel(
     data: EmojiData?,
-    recents: List<String>,
     toneOf: (String) -> String?,
     colors: KeyboardColors,
     height: Dp,
     onEmoji: (String) -> Unit,
     onTone: (base: String, toned: String) -> Unit,
     onDelete: () -> Unit,
+    onAbc: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().height(height)) {
         if (data == null) {
@@ -106,14 +115,9 @@ fun EmojiPanel(
             return@Column
         }
         // Flat list of headers and emoji; [starts] maps each tab to its header's index.
-        val (cells, starts) = remember(data, recents) {
+        val (cells, starts) = remember(data) {
             val cells = ArrayList<Cell>()
-            val starts = LinkedHashMap<EmojiCategory?, Int>()
-            if (recents.isNotEmpty()) {
-                starts[null] = 0
-                cells += Cell.Header("Recent")
-                recents.forEach { cells += Cell.Item(it, emptyList()) }
-            }
+            val starts = LinkedHashMap<EmojiCategory, Int>()
             EmojiCategory.entries.forEach { c ->
                 val list: List<Emoji> = data.byCategory(c)
                 if (list.isEmpty()) return@forEach
@@ -184,16 +188,21 @@ fun EmojiPanel(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            Box(
+                Modifier.height(34.dp).background(colors.functionKey, RoundedCornerShape(50)).testTag("emoji:abc")
+                    .clickable(onClick = onAbc).padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text("ABC", color = colors.text, fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             starts.keys.forEach { c ->
                 val selected = c == current
                 Box(
-                    Modifier.size(36.dp)
+                    Modifier.size(32.dp)
                         .background(if (selected) colors.functionKey else Color.Transparent, RoundedCornerShape(50))
-                        .testTag("tab:" + (c?.name ?: "RECENT"))
+                        .testTag("tab:" + c.name)
                         .clickable { scope.launch { grid.scrollToItem(starts.getValue(c)) } },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(c?.icon() ?: KeyIcons.Recent, c?.label ?: "Recent",
+                    Icon(c.icon(), c.label,
                         tint = if (selected) colors.text else colors.hint, modifier = Modifier.size(20.dp))
                 }
             }

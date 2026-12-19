@@ -270,16 +270,17 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         keyHeight = keyHeightDp.dp,
                         letterSize = letterSp.sp,
                         strip = {
-                            EmojiTopBar(colors, onSearch = { emoji.openSearch(controller.state.value.lang) }, onAbc = emoji::close)
+                            EmojiTopBar(colors, recent, onSearch = { emoji.openSearch(controller.state.value.lang) }, onEmoji = emoji::type)
                         },
                         onKey = ::onKey,
                         onHaptic = ::haptic,
                         overlay = { h ->
                             EmojiPanel(
-                                data = data, recents = recent, toneOf = { tones[it] }, colors = colors, height = h,
+                                data = data, toneOf = { tones[it] }, colors = colors, height = h,
                                 onEmoji = emoji::type,
                                 onTone = emoji::pickTone,
                                 onDelete = { haptic(); controller.onKey(KeyAction.Delete); refreshSuggestions() },
+                                onAbc = emoji::close,
                             )
                         },
                     )

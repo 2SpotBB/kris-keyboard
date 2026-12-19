@@ -1,5 +1,6 @@
 package com.kris.keyboard.ui
 
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.kris.keyboard.emoji.EmojiData
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,11 +32,12 @@ class EmojiPanelTest {
         ) + (1..60).map { "4\t🍎$it\t\tfood\tอาหาร" } + listOf("9\t🇹🇭\t\tflag Thailand\tธงไทย")).asSequence(),
     ) { true }
 
-    private fun show(d: EmojiData? = data, recents: List<String> = listOf("🔥"), toneOf: (String) -> String? = { null }) =
+    private var abc = 0
+    private fun show(d: EmojiData? = data, toneOf: (String) -> String? = { null }) =
         rule.setContent {
             EmojiPanel(
-                data = d, recents = recents, toneOf = toneOf, colors = KeyboardColors.Dark, height = 300.dp,
-                onEmoji = { typed += it }, onTone = { b, t -> tones += b to t }, onDelete = { deletes++ },
+                data = d, toneOf = toneOf, colors = KeyboardColors.Dark, height = 300.dp,
+                onEmoji = { typed += it }, onTone = { b, t -> tones += b to t }, onDelete = { deletes++ }, onAbc = { abc++ },
             )
         }
 
@@ -43,8 +46,19 @@ class EmojiPanelTest {
         assertEquals(listOf("😀"), typed)
     }
 
-    @Test fun recentsComeFirst() {
-        show(); rule.onNodeWithText("Recent").assertExists(); rule.onNodeWithText("🔥").assertExists()
+    @Test fun gridStartsWithCategoriesAndHasNoRecentTab() {
+        show(); rule.onNodeWithText("Smileys & people").assertExists()
+        rule.onNodeWithText("Recent").assertDoesNotExist(); rule.onNodeWithTag("tab:RECENT").assertDoesNotExist()
+    }
+
+    @Test fun abcSitsBottomLeftAndGoesBackToLetters() {
+        show()
+        val abcBox = rule.onNodeWithTag("emoji:abc").getBoundsInRoot()
+        val firstTab = rule.onNodeWithTag("tab:SMILEYS_PEOPLE").getBoundsInRoot()
+        assertTrue(abcBox.left < firstTab.left)
+        assertEquals(abcBox.top.value, firstTab.top.value, 8f)
+        rule.onNodeWithTag("emoji:abc").performClick(); rule.waitForIdle()
+        assertEquals(1, abc)
     }
 
     @Test fun tabScrollsToItsCategory() {
@@ -89,12 +103,17 @@ class EmojiPanelTest {
         show(d = null); rule.onNodeWithText("Loading…").assertExists()
     }
 
-    @Test fun topBarButtons() {
-        var search = 0; var abc = 0
-        rule.setContent { EmojiTopBar(KeyboardColors.Dark, onSearch = { search++ }, onAbc = { abc++ }) }
-        rule.onNodeWithText("Search emoji · ค้นหา").performClick()
-        rule.onNodeWithText("ABC").performClick(); rule.waitForIdle()
-        assertEquals(1, search); assertEquals(1, abc)
+    @Test fun topRowHasSearchAndRecentEmoji() {
+        var search = 0
+        rule.setContent { EmojiTopBar(KeyboardColors.Dark, listOf("🔥", "🙏"), onSearch = { search++ }, onEmoji = { typed += it }) }
+        rule.onNodeWithTag("emoji:search").performClick()
+        rule.onNodeWithText("🙏").performClick(); rule.waitForIdle()
+        assertEquals(1, search); assertEquals(listOf("🙏"), typed)
+    }
+
+    @Test fun topRowExplainsWhenThereAreNoRecents() {
+        rule.setContent { EmojiTopBar(KeyboardColors.Dark, emptyList(), onSearch = {}, onEmoji = {}) }
+        rule.onNodeWithText("Recent emoji appear here").assertExists()
     }
 }
 
