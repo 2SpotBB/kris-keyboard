@@ -1,0 +1,149 @@
+package com.kris.keyboard.voice
+
+import com.kris.keyboard.ime.FakeTextOutput
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+private class FakeRecorder : Recorder {
+    var pcm = ShortArray(16_000)          // 1 s
+    var speech = true
+    var started = 0
+    var cancelled = 0
+    var onAutoStop: (() -> Unit)? = null
+    override val heardSpeech get() = speech
+    override fun start(onLevel: (Int) -> Unit, onAutoStop: () -> Unit): Boolean {
+        started++; this.onAutoStop = onAutoStop; onLevel(3000); return true
+    }
+    override fun stop() = pcm
+    override fun cancel() { cancelled++ }
+}
+
+private class MemClips : ClipStore {
+    var clip: ByteArray? = null
+    override fun save(wav: ByteArray) { clip = wav }
+    override fun load() = clip
+    override fun clear() { clip = null }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class VoiceControllerTest {
+    private val scope = TestScope()
+    private val out = FakeTextOutput()
+    private val rec = FakeRecorder()
+    private val clips = MemClips()
+    private val results = ArrayDeque<TranscribeResult>()
+    private val sent = mutableListOf<ByteArray>()
+    private val vc = VoiceController(
+        scope, out, rec,
+        transcribe = { sent += it; results.removeFirst() },
+        clips = clips, now = { scope.testScheduler.currentTime },
+    )
+
+    private fun dictate(result: TranscribeResult) {
+        results += result; vc.start(); vc.stop(); scope.runCurrent()
+    }
+
+    @Test fun stopTranscribesAndInsertsText() {
+        results += TranscribeResult.Text("ประชุมพรุ่งนี้")
+        vc.start(); assertTrue(vc.state.value is VoiceState.Recording)
+        vc.stop(); scope.runCurrent()
+        assertEquals("ประชุมพรุ่งนี้", out.toString())
+        assertEquals(VoiceState.Idle, vc.state.value); assertEquals(VoiceChip.UNDO, vc.chip.value)
+        assertNull(clips.clip)
+    }
+
+    @Test fun thaiAfterThaiHasNoSpace() = assertEquals("ครับ", Spacing.withLeadingSpace("ประชุม", "ครับ"))
+    @Test fun englishAfterThaiGetsSpace() = assertEquals(" Zoom", Spacing.withLeadingSpace("ประชุม", "Zoom"))
+    @Test fun noSpaceAfterWhitespace() = assertEquals("hi", Spacing.withLeadingSpace("ok ", "hi"))
+    @Test fun noSpaceAtStart() = assertEquals("hi", Spacing.withLeadingSpace("", "hi"))
+
+    @Test fun undoRemovesInsertedText() {
+        out.commit("Hello"); dictate(TranscribeResult.Text("world."))
+        assertEquals("Hello world.", out.toString())
+        vc.undo(); assertEquals("Hello", out.toString()); assertNull(vc.chip.value)
+    }
+
+    @Test fun undoIgnoredIfTextChanged() {
+        dictate(TranscribeResult.Text("hello")); out.commit("!")
+        vc.undo(); assertEquals("hello!", out.toString())
+    }
+
+    @Test fun undoChipExpiresAfterFiveSeconds() {
+        results += TranscribeResult.Text("hi"); vc.start(); vc.stop(); scope.runCurrent()
+        assertEquals(VoiceChip.UNDO, vc.chip.value)
+        scope.advanceTimeBy(5_001); assertNull(vc.chip.value)
+    }
+
+    @Test fun networkFailureKeepsClipAndOffersRetry() {
+        dictate(TranscribeResult.Failed("Couldn't reach Gemini"))
+        assertTrue((vc.state.value as VoiceState.Error).canRetry)
+        assertEquals(VoiceChip.RETRY, vc.chip.value); assertTrue(clips.clip != null)
+        assertEquals("", out.toString())
+    }
+
+    @Test fun retrySendsSameClipOnce() {
+        dictate(TranscribeResult.Failed("x"))
+        results += TranscribeResult.Text("ok"); vc.retry(); scope.advanceUntilIdle()
+        assertEquals(2, sent.size); assertArrayEquals(sent[0], sent[1])
+        assertEquals("ok", out.toString())
+        vc.retry(); scope.advanceUntilIdle()
+        assertEquals(2, sent.size)
+    }
+
+    @Test fun badKeyShowsSettingsMessageNoRetry() {
+        dictate(TranscribeResult.BadKey)
+        val e = vc.state.value as VoiceState.Error
+        assertEquals("Check your Gemini key in Settings", e.message); assertEquals(false, e.canRetry)
+        assertNull(vc.chip.value)
+    }
+
+    @Test fun emptyResultShowsTryAgain() {
+        dictate(TranscribeResult.Empty)
+        assertEquals("Couldn't hear anything — try again", (vc.state.value as VoiceState.Error).message)
+    }
+
+    @Test fun cancelDeletesClipAndInsertsNothing() {
+        results += TranscribeResult.Text("late")
+        vc.start(); vc.cancel(); scope.advanceUntilIdle()
+        assertEquals(1, rec.cancelled); assertEquals(VoiceState.Idle, vc.state.value)
+        assertEquals("", out.toString()); assertTrue(sent.isEmpty()); assertNull(clips.clip)
+    }
+
+    @Test fun cancelWhileTranscribingInsertsNothing() {
+        results += TranscribeResult.Text("late")
+        vc.start(); vc.stop(); vc.cancel(); scope.advanceUntilIdle()
+        assertEquals("", out.toString()); assertEquals(VoiceState.Idle, vc.state.value)
+    }
+
+    @Test fun shortClipIsDiscarded() {
+        rec.pcm = ShortArray(4_000); vc.start(); vc.stop(); scope.advanceUntilIdle()
+        assertTrue(sent.isEmpty()); assertEquals(VoiceState.Idle, vc.state.value)
+    }
+
+    @Test fun silentClipIsDiscarded() {
+        rec.speech = false; vc.start(); vc.stop(); scope.advanceUntilIdle()
+        assertTrue(sent.isEmpty())
+    }
+
+    @Test fun autoStopTranscribes() {
+        results += TranscribeResult.Text("auto"); vc.start(); rec.onAutoStop!!.invoke(); scope.advanceUntilIdle()
+        assertEquals("auto", out.toString())
+    }
+
+    @Test fun cursorMovedTextGoesAtCurrentCursor() {
+        out.commit("ab")
+        results += TranscribeResult.Text("X")
+        vc.start(); vc.stop()
+        out.selStart = 1; out.selEnd = 1
+        scope.advanceUntilIdle()
+        assertEquals("a Xb", out.toString())
+    }
+}

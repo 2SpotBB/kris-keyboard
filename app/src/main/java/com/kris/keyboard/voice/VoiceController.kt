@@ -1,0 +1,136 @@
+package com.kris.keyboard.voice
+
+import com.kris.keyboard.ime.TextOutput
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+
+sealed interface VoiceState {
+    data object Idle : VoiceState
+    data class Recording(val level: Int, val elapsedMs: Long) : VoiceState
+    data object Transcribing : VoiceState
+    data class Error(val message: String, val canRetry: Boolean) : VoiceState
+}
+
+enum class VoiceChip { UNDO, RETRY }
+
+object Spacing {
+    private fun isThai(c: Char) = c in '\u0E00'..'\u0E7F'
+
+    /** Adds a space before [text] unless it follows whitespace, the field start, or Thai joins Thai. */
+    fun withLeadingSpace(before: String, text: String): String {
+        if (before.isEmpty() || text.isEmpty() || before.last().isWhitespace()) return text
+        if (isThai(before.last()) && isThai(text.first())) return text
+        return " $text"
+    }
+}
+
+class VoiceController(
+    private val scope: CoroutineScope,
+    private val out: TextOutput,
+    private val recorder: Recorder,
+    private val transcribe: suspend (ByteArray) -> TranscribeResult,
+    private val clips: ClipStore,
+    private val now: () -> Long,
+) {
+    private val _state = MutableStateFlow<VoiceState>(VoiceState.Idle)
+    val state: StateFlow<VoiceState> = _state
+    private val _chip = MutableStateFlow<VoiceChip?>(null)
+    val chip: StateFlow<VoiceChip?> = _chip
+
+    private var startedAt = 0L
+    private var job: Job? = null
+    private var lastInserted: String? = null
+
+    fun start() {
+        if (_state.value is VoiceState.Recording || _state.value is VoiceState.Transcribing) return
+        _chip.value = null
+        lastInserted = null
+        clips.clear()
+        startedAt = now()
+        _state.value = VoiceState.Recording(0, 0)
+        val ok = recorder.start(
+            onLevel = { level ->
+                if (_state.value is VoiceState.Recording) _state.value = VoiceState.Recording(level, now() - startedAt)
+            },
+            onAutoStop = { scope.launch { stop() } },
+        )
+        if (!ok) _state.value = VoiceState.Error("Microphone unavailable", canRetry = false)
+    }
+
+    fun stop() {
+        if (_state.value !is VoiceState.Recording) return
+        val pcm = recorder.stop()
+        if (!recorder.heardSpeech || pcm.size < MIN_SAMPLES) {
+            _state.value = VoiceState.Idle
+            return
+        }
+        val wav = WavEncoder.encode(pcm)
+        clips.save(wav)
+        send(wav)
+    }
+
+    fun retry() {
+        val wav = clips.load() ?: return
+        if (_state.value is VoiceState.Recording || _state.value is VoiceState.Transcribing) return
+        _chip.value = null
+        send(wav)
+    }
+
+    fun cancel() {
+        if (_state.value is VoiceState.Recording) recorder.cancel()
+        job?.cancel()
+        job = null
+        clips.clear()
+        _state.value = VoiceState.Idle
+        if (_chip.value == VoiceChip.RETRY) _chip.value = null
+    }
+
+    fun undo() {
+        val inserted = lastInserted
+        if (_chip.value == VoiceChip.UNDO && inserted != null &&
+            out.textBeforeCursor(inserted.length) == inserted
+        ) {
+            out.deleteChars(inserted.length)
+        }
+        lastInserted = null
+        _chip.value = null
+    }
+
+    private fun send(wav: ByteArray) {
+        _state.value = VoiceState.Transcribing
+        job = scope.launch {
+            when (val r = transcribe(wav)) {
+                is TranscribeResult.Text -> {
+                    val text = Spacing.withLeadingSpace(out.textBeforeCursor(1), r.text)
+                    out.commit(text)
+                    lastInserted = text
+                    clips.clear()
+                    _state.value = VoiceState.Idle
+                    _chip.value = VoiceChip.UNDO
+                    delay(UNDO_MS)
+                    if (_chip.value == VoiceChip.UNDO && lastInserted === text) _chip.value = null
+                }
+                TranscribeResult.Empty -> fail("Couldn't hear anything — try again", retry = true)
+                TranscribeResult.BadKey -> {
+                    clips.clear()
+                    fail("Check your Gemini key in Settings", retry = false)
+                }
+                is TranscribeResult.Failed -> fail(r.message, retry = true)
+            }
+        }
+    }
+
+    private fun fail(message: String, retry: Boolean) {
+        _state.value = VoiceState.Error(message, retry)
+        _chip.value = if (retry) VoiceChip.RETRY else null
+    }
+
+    private companion object {
+        const val MIN_SAMPLES = 8_000 // 0.5 s at 16 kHz
+        const val UNDO_MS = 5_000L
+    }
+}
