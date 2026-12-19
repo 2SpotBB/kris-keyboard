@@ -39,6 +39,12 @@ class Dictionary(entries: Sequence<Pair<String, Int>>) {
         return (if (contains(prefix)) listOf(prefix) + rest else rest).take(limit)
     }
 
+    /** True when some word starts with [prefix] (including the word itself). */
+    fun hasPrefix(prefix: String): Boolean {
+        val i = lowerBound(prefix)
+        return i < sorted.size && sorted[i].startsWith(prefix)
+    }
+
     private fun lowerBound(key: String): Int {
         var lo = 0
         var hi = sorted.size
