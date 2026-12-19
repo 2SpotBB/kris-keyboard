@@ -1,0 +1,36 @@
+package com.kris.keyboard.layout
+
+sealed interface KeyAction {
+    data class Text(val text: String) : KeyAction
+    data object Shift : KeyAction
+    data object Delete : KeyAction
+    data object Enter : KeyAction
+    data object Space : KeyAction
+    data object SwitchLanguage : KeyAction
+    data object ToSymbols : KeyAction
+    data object ToLetters : KeyAction
+    data object MoreSymbols : KeyAction
+    data object Emoji : KeyAction
+    data object Mic : KeyAction
+    data object None : KeyAction
+}
+
+enum class KeyStyle { Letter, Function, Enter, Pill, Blank }
+
+data class KeySpec(
+    val label: String,
+    val action: KeyAction,
+    val width: Float = 1f,
+    val hint: String? = null,
+    val longPress: List<String> = emptyList(),
+    val style: KeyStyle = KeyStyle.Letter,
+)
+
+enum class LayoutId { EN, EN_SHIFT, TH, TH_SHIFT, NUMPAD, SYMBOLS }
+
+/** [rowInset] is empty space, in key widths, on each side of row 1 (the English home row). */
+data class KeyboardLayout(
+    val id: LayoutId,
+    val rows: List<List<KeySpec>>,
+    val rowInset: Float = 0f,
+)
