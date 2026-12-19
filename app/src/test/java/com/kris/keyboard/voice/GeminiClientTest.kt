@@ -170,4 +170,22 @@ class GeminiClientTest {
         server.enqueue(MockResponse().setBody("not json"))
         assertTrue(call() is TranscribeResult.Failed)
     }
+
+    @Test fun reportsTokensAndClipLength() {
+        val seen = mutableListOf<com.kris.keyboard.usage.Usage>()
+        client.onUsage = { seen += it }
+        server.enqueue(MockResponse().setBody(
+            """{"candidates":[{"content":{"parts":[{"text":"hi"}]}}],"usageMetadata":{"promptTokenCount":80,"candidatesTokenCount":4}}"""))
+        val oneSecond = ByteArray(44 + 32_000)
+        runBlocking { client.transcribe(oneSecond, "K", "m", true, emptyList()) }
+        assertEquals(listOf(com.kris.keyboard.usage.Usage(80, 4, 1_000)), seen)
+    }
+
+    @Test fun noUsageReportedOnError() {
+        var called = false
+        client.onUsage = { called = true }
+        server.enqueue(MockResponse().setResponseCode(403))
+        call()
+        assertFalse(called)
+    }
 }

@@ -3,6 +3,8 @@ package com.kris.keyboard.ui
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -137,5 +139,12 @@ class KeyboardViewTest {
     @Test fun shiftKeyShowsOnState() {
         show(shift = ShiftState.ONCE, layout = LayoutId.TH_SHIFT)
         rule.onNodeWithTag("key:Shift").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "on"))
+    }
+
+    @Test fun numpadStripStaysShortAndKeysAreOnScreen() {
+        show(layout = LayoutId.NUMPAD)
+        rule.onNodeWithTag("key:5").assertIsDisplayed()
+        val b = rule.onNodeWithTag("key:฿").getBoundsInRoot()
+        assertTrue("strip key is ${b.bottom - b.top} tall", b.bottom - b.top <= 48.dp)
     }
 }

@@ -242,6 +242,17 @@ class SettingsActivity : ComponentActivity() {
                 )
             }
 
+            Section("Usage") {
+                UsageCard(
+                    store = remember { com.kris.keyboard.usage.UsageStore.get(this@SettingsActivity) },
+                    refresh = refresh,
+                    onOpenStudio = {
+                        startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://aistudio.google.com/usage")))
+                    },
+                )
+            }
+
             Section("Your data") {
                 Text("Learned words are stored on this phone only.", fontSize = 13.sp)
                 TextButton(onClick = {

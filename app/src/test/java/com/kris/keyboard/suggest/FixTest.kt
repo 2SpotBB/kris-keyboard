@@ -75,4 +75,16 @@ class FixTest {
         fc.start(); scope.runCurrent(); fc.dismiss()
         assertEquals("hi\nขออนุญาติเลื่อน", out.toString()); assertEquals(FixState.Idle, fc.state.value)
     }
+
+    @Test fun fixReportsTokens() {
+        val server = MockWebServer().apply { start() }
+        server.enqueue(okhttp3.mockwebserver.MockResponse().setBody(
+            """{"candidates":[{"content":{"parts":[{"text":"ขออนุญาต"}]}}],"usageMetadata":{"promptTokenCount":60,"candidatesTokenCount":6,"thoughtsTokenCount":2}}"""))
+        val c = GeminiFixClient(OkHttpClient(), server.url("/").toString())
+        var u: com.kris.keyboard.usage.Usage? = null
+        c.onUsage = { u = it }
+        runBlocking { c.fix("ขออนุญาติ", "K", "m") }
+        assertEquals(com.kris.keyboard.usage.Usage(60, 8), u)
+        server.shutdown()
+    }
 }

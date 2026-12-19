@@ -89,7 +89,7 @@ private fun faceLabel(spec: KeySpec, state: KeyboardState): String = when (spec.
 
 @Composable
 private fun NumpadStrip(colors: KeyboardColors, onKey: (KeyAction) -> Unit, onHaptic: () -> Unit) {
-    Row(Modifier.fillMaxWidth().fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
         Layouts.numpadStrip.forEach { spec ->
             KeyButton(
                 spec = spec,

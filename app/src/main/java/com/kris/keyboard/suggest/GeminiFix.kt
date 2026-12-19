@@ -31,6 +31,8 @@ sealed interface FixResult {
 /** Asks a Gemini text model to fix spelling only. */
 class GeminiFixClient(private val http: OkHttpClient, baseUrl: String = "https://generativelanguage.googleapis.com/") {
     private val base = baseUrl.trimEnd('/') + "/"
+    /** Called with the tokens each successful ✨ แก้ request used. */
+    @Volatile var onUsage: ((com.kris.keyboard.usage.Usage) -> Unit)? = null
 
     suspend fun fix(text: String, apiKey: String, model: String): FixResult {
         val body = JSONObject()
@@ -50,7 +52,9 @@ class GeminiFixClient(private val http: OkHttpClient, baseUrl: String = "https:/
                     r.code == 401 || r.code == 403 || raw.contains("API_KEY_INVALID") -> FixResult.BadKey
                     !r.isSuccessful -> FixResult.Failed("Gemini error ${r.code}")
                     else -> {
-                        val parts = JSONObject(raw).optJSONArray("candidates")?.optJSONObject(0)
+                        val reply = JSONObject(raw)
+                        com.kris.keyboard.usage.usageOf(reply)?.let { u -> runCatching { onUsage?.invoke(u) } }
+                        val parts = reply.optJSONArray("candidates")?.optJSONObject(0)
                             ?.optJSONObject("content")?.optJSONArray("parts")
                         val fixed = buildString { for (i in 0 until (parts?.length() ?: 0)) append(parts!!.getJSONObject(i).optString("text")) }.trim()
                         when {

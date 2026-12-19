@@ -87,7 +87,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private val http by lazy {
         OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).callTimeout(120, TimeUnit.SECONDS).build()
     }
-    private val gemini by lazy { GeminiClient(http) }
+    private val usage by lazy { com.kris.keyboard.usage.UsageStore.get(this) }
+    private val gemini by lazy { GeminiClient(http).also { c -> c.onUsage = { u -> usage.recordDictation(u) } } }
     private val mic = MicRecorder()
     private val voice by lazy {
         VoiceController(
@@ -139,7 +140,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private val suggestions = MutableStateFlow(Suggestions.NONE)
     private val hasText = MutableStateFlow(false)
     private var suggestJob: Job? = null
-    private val fixClient by lazy { GeminiFixClient(http) }
+    private val fixClient by lazy { GeminiFixClient(http).also { c -> c.onUsage = { u -> usage.recordFix(u) } } }
     private val fixer by lazy {
         FixController(lifecycleScope, output) { text ->
             withContext(Dispatchers.Default) {

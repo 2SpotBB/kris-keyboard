@@ -37,6 +37,8 @@ class GeminiClient(
 ) {
     private val base = baseUrl.trimEnd('/') + "/"
     @Volatile private var inlineRefused = false
+    /** Called with the tokens each successful transcription used. */
+    @Volatile var onUsage: ((com.kris.keyboard.usage.Usage) -> Unit)? = null
 
     suspend fun transcribe(
         wav: ByteArray,
@@ -108,19 +110,19 @@ class GeminiClient(
         if (!inlineRefused) {
             val inline = JSONObject().put("inlineData", JSONObject()
                 .put("mimeType", MIME).put("data", Base64.getEncoder().encodeToString(wav)))
-            val r = generate(key, model, inline, smart, vocab)
+            val r = generate(key, model, inline, smart, vocab, wav.size)
             if (r !is Outcome.Done || r.result != INLINE_REFUSED) return r
             inlineRefused = true
         }
         val uri = upload(wav, key) ?: return Outcome.Retryable("upload failed")
         val filePart = JSONObject().put("fileData", JSONObject().put("mimeType", MIME).put("fileUri", uri))
-        val r = generate(key, model, filePart, smart, vocab)
+        val r = generate(key, model, filePart, smart, vocab, wav.size)
         return if (r is Outcome.Done && r.result == INLINE_REFUSED) {
             Outcome.Done(TranscribeResult.Failed("Gemini refused the request"))
         } else r
     }
 
-    private suspend fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>): Outcome {
+    private suspend fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>, wavBytes: Int): Outcome {
         val cfg = JSONObject().put("mode", if (smart) "SMART" else "VERBATIM")
         if (vocab.isNotEmpty()) cfg.put("customVocabulary", JSONArray(vocab))
         val body = JSONObject()
@@ -138,7 +140,7 @@ class GeminiClient(
                 resp.code == 400 -> classify400(resp.body?.string().orEmpty())
                 resp.code >= 500 || resp.code == 429 -> Outcome.Retryable("HTTP ${resp.code}")
                 !resp.isSuccessful -> Outcome.Done(TranscribeResult.Failed("Gemini error ${resp.code}"))
-                else -> Outcome.Done(parse(resp.body?.string().orEmpty()))
+                else -> Outcome.Done(parse(resp.body?.string().orEmpty(), wavBytes))
             }
         }
     }
@@ -154,8 +156,13 @@ class GeminiClient(
         }
     }
 
-    private fun parse(json: String): TranscribeResult {
-        val candidates = JSONObject(json).optJSONArray("candidates") ?: return TranscribeResult.Empty
+    private fun parse(json: String, wavBytes: Int): TranscribeResult {
+        val reply = JSONObject(json)
+        com.kris.keyboard.usage.usageOf(reply)?.let { u ->
+            // 16 kHz mono 16-bit: 32 bytes per millisecond after the 44-byte header.
+            runCatching { onUsage?.invoke(u.copy(audioMs = ((wavBytes - 44).coerceAtLeast(0) / 32).toLong())) }
+        }
+        val candidates = reply.optJSONArray("candidates") ?: return TranscribeResult.Empty
         if (candidates.length() == 0) return TranscribeResult.Empty
         val parts = candidates.getJSONObject(0).optJSONObject("content")?.optJSONArray("parts")
             ?: return TranscribeResult.Empty
