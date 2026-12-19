@@ -117,6 +117,9 @@ class SettingsActivity : ComponentActivity() {
         LaunchedEffect(Unit) { fixModelText = prefs.fixModel.first() }
         var keyCheck by remember { mutableStateOf<String?>(null) }
         val gemini = remember { GeminiClient(OkHttpClient()) }
+        val usage = remember { com.kris.keyboard.usage.UsageStore.get(this@SettingsActivity) }
+        suspend fun loadModels(): com.kris.keyboard.voice.ModelList =
+            keyStore.load()?.let { gemini.listModels(it) } ?: com.kris.keyboard.voice.ModelList.BadKey
         val vibrate by prefs.vibrate.collectAsState(true)
         val cleanUp by prefs.cleanUpSpeech.collectAsState(true)
         var modelText by remember { mutableStateOf("") }
@@ -190,13 +193,11 @@ class SettingsActivity : ComponentActivity() {
                         }
                     }) { Text("Test key") }
                 }
-                OutlinedTextField(
-                    value = modelText,
-                    onValueChange = { v -> modelText = v; scope.launch { prefs.setModel(v) } },
-                    label = { Text("Model") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                ModelPicker("Dictation model", modelText, com.kris.keyboard.voice.Models::forDictation, load = ::loadModels) { id ->
+                    modelText = id
+                    scope.launch { prefs.setModel(id) }
+                    usage.setPricing(withDictationPrice(usage.pricing, id))
+                }
                 SwitchRow("Clean up speech", "Removes “umm”, fixes self-corrections", cleanUp) {
                     scope.launch { prefs.setCleanUpSpeech(it) }
                 }
@@ -233,19 +234,17 @@ class SettingsActivity : ComponentActivity() {
                 SwitchRow("Autocorrect", "Fixes typos when you press space; Delete undoes", autocorrect) {
                     scope.launch { prefs.setAutocorrect(it) }
                 }
-                OutlinedTextField(
-                    value = fixModelText,
-                    onValueChange = { v -> fixModelText = v; scope.launch { prefs.setFixModel(v) } },
-                    label = { Text("✨ แก้ model") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                ModelPicker("✨ แก้ model", fixModelText, com.kris.keyboard.voice.Models::forFix, load = ::loadModels) { id ->
+                    fixModelText = id
+                    scope.launch { prefs.setFixModel(id) }
+                    usage.setPricing(withFixPrice(usage.pricing, id))
+                }
             }
 
             Section("Usage") {
                 UsageCard(
-                    store = remember { com.kris.keyboard.usage.UsageStore.get(this@SettingsActivity) },
-                    refresh = refresh,
+                    store = usage,
+                    refresh = refresh + modelText.hashCode() + fixModelText.hashCode(),
                     onOpenStudio = {
                         startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
                             android.net.Uri.parse("https://aistudio.google.com/usage")))

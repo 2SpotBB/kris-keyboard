@@ -188,4 +188,46 @@ class GeminiClientTest {
         call()
         assertFalse(called)
     }
+
+    @Test fun ordinaryModelGetsAPromptInsteadOfTranscriptionConfig() {
+        server.enqueue(ok("hi"))
+        runBlocking { client.transcribe(wav, "K", "gemini-3.5-flash-lite", true, listOf("2Spot")) }
+        val req = server.takeRequest()
+        assertEquals("/v1beta/models/gemini-3.5-flash-lite:generateContent", req.path)
+        val body = JSONObject(req.body.readUtf8())
+        val parts = body.getJSONArray("contents").getJSONObject(0).getJSONArray("parts")
+        assertTrue(parts.getJSONObject(0).has("inlineData"))
+        val prompt = body.getJSONObject("systemInstruction").getJSONArray("parts").getJSONObject(0).getString("text")
+        assertTrue(prompt.contains("2Spot"))
+        assertTrue(prompt.contains("filler"))
+        val cfg = body.getJSONObject("generationConfig")
+        assertFalse(cfg.has("audioTranscriptionConfig"))
+        assertEquals(0, cfg.getInt("temperature"))
+    }
+
+    @Test fun verbatimPromptForOrdinaryModel() {
+        server.enqueue(ok("hi"))
+        runBlocking { client.transcribe(wav, "K", "gemini-3.5-flash", false, emptyList()) }
+        val prompt = JSONObject(server.takeRequest().body.readUtf8())
+            .getJSONObject("systemInstruction").getJSONArray("parts").getJSONObject(0).getString("text")
+        assertTrue(prompt.contains("word for word"))
+    }
+
+    @Test fun listsGenerateContentGeminiModels() {
+        server.enqueue(MockResponse().setBody("""{"models":[
+            {"name":"models/gemini-3.5-flash","supportedGenerationMethods":["generateContent","countTokens"]},
+            {"name":"models/gemini-embedding-2","supportedGenerationMethods":["embedContent"]},
+            {"name":"models/imagen-5","supportedGenerationMethods":["predict"]},
+            {"name":"models/gemini-3.5-transcribe","supportedGenerationMethods":["generateContent"]}]}"""))
+        val r = runBlocking { client.listModels("K") }
+        assertEquals(ModelList.Ok(listOf("gemini-3.5-flash", "gemini-3.5-transcribe")), r)
+        val req = server.takeRequest()
+        assertTrue(req.path!!.startsWith("/v1beta/models"))
+        assertEquals("K", req.getHeader("x-goog-api-key"))
+    }
+
+    @Test fun listModelsBadKey() {
+        server.enqueue(MockResponse().setResponseCode(400).setBody("""{"error":{"message":"API key not valid","status":"INVALID_ARGUMENT","details":[{"reason":"API_KEY_INVALID"}]}}"""))
+        assertEquals(ModelList.BadKey, runBlocking { client.listModels("K") })
+    }
 }

@@ -91,6 +91,30 @@ class GeminiClient(
         KeyCheck.Unreachable(e.message ?: "network error")
     }
 
+    /** The Gemini models this key can call with generateContent, without the "models/" prefix. */
+    suspend fun listModels(apiKey: String): ModelList = try {
+        val req = Request.Builder().url("${base}v1beta/models?pageSize=1000").header("x-goog-api-key", apiKey).get().build()
+        req.send().use { r ->
+            val body = r.body?.string().orEmpty()
+            when {
+                r.code == 401 || r.code == 403 || body.contains("API_KEY_INVALID") -> ModelList.BadKey
+                !r.isSuccessful -> ModelList.Unreachable("Gemini answered ${r.code}")
+                else -> {
+                    val arr = JSONObject(body).optJSONArray("models") ?: JSONArray()
+                    val ids = (0 until arr.length()).map { arr.getJSONObject(it) }.filter { m ->
+                        val methods = m.optJSONArray("supportedGenerationMethods")
+                        methods != null && (0 until methods.length()).any { methods.getString(it) == "generateContent" }
+                    }.map { it.optString("name").removePrefix("models/") }.filter { it.startsWith("gemini") }
+                    ModelList.Ok(ids)
+                }
+            }
+        }
+    } catch (e: IOException) {
+        ModelList.Unreachable(e.message ?: "network error")
+    } catch (e: org.json.JSONException) {
+        ModelList.Unreachable("Unexpected reply from Gemini")
+    }
+
     /** Runs the call off the main thread; cancelling the coroutine cancels the HTTP request. */
     private suspend fun Request.send(): Response = suspendCancellableCoroutine { cont ->
         val call = http.newCall(this)
@@ -123,11 +147,19 @@ class GeminiClient(
     }
 
     private suspend fun generate(key: String, model: String, part: JSONObject, smart: Boolean, vocab: List<String>, wavBytes: Int): Outcome {
-        val cfg = JSONObject().put("mode", if (smart) "SMART" else "VERBATIM")
-        if (vocab.isNotEmpty()) cfg.put("customVocabulary", JSONArray(vocab))
-        val body = JSONObject()
-            .put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(part))))
-            .put("generationConfig", JSONObject().put("audioTranscriptionConfig", cfg))
+        val body = if (Models.isTranscribe(model)) {
+            val cfg = JSONObject().put("mode", if (smart) "SMART" else "VERBATIM")
+            if (vocab.isNotEmpty()) cfg.put("customVocabulary", JSONArray(vocab))
+            JSONObject()
+                .put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(part))))
+                .put("generationConfig", JSONObject().put("audioTranscriptionConfig", cfg))
+        } else {
+            // Ordinary Gemini models have no transcription mode: ask for it in words.
+            JSONObject()
+                .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt(smart, vocab)))))
+                .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", JSONArray().put(part))))
+                .put("generationConfig", JSONObject().put("temperature", 0))
+        }
         val req = Request.Builder()
             .url("${base}v1beta/models/$model:generateContent")
             .header("x-goog-api-key", key)
@@ -143,6 +175,17 @@ class GeminiClient(
                 else -> Outcome.Done(parse(resp.body?.string().orEmpty(), wavBytes))
             }
         }
+    }
+
+    private fun prompt(smart: Boolean, vocab: List<String>): String = buildString {
+        append("Transcribe the audio. Reply with the transcript only: no quotes, labels, notes or translation. ")
+        append("Keep each part in the language it was spoken in; the speaker mixes Thai and English. ")
+        append(
+            if (smart) "Remove filler sounds (umm, uh, เอ่อ, อ่า), keep only the final version of self-corrections, and add normal punctuation. "
+            else "Write every word word for word as spoken, including fillers and repeats. ",
+        )
+        if (vocab.isNotEmpty()) append("Spell these names exactly like this: ").append(vocab.joinToString(", ")).append(". ")
+        append("If there is no speech, reply with nothing.")
     }
 
     /** A bad key comes back as 400; only a size complaint means "send the clip as a file". */
