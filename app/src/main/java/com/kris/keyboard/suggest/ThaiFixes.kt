@@ -1,5 +1,7 @@
 package com.kris.keyboard.suggest
 
+import kotlin.math.ln
+
 import com.kris.keyboard.ime.Lang
 import com.kris.keyboard.layout.KeyAction
 import com.kris.keyboard.layout.LayoutId
@@ -63,32 +65,61 @@ class Corrector(
     private val en: Dictionary,
     private val misspell: Map<String, String>,
     private val user: UserWords,
-    private val topRank: Int = 20_000,
+    private val topRank: Int = 40_000,
     private val misspellEn: Map<String, String> = emptyMap(),
+    private val margin: Double = MARGIN,
+    private val thaiMaxCost: Double = 0.6,
 ) {
-    /** The correction for a finished [word], or null to leave it alone. */
-    fun correct(word: String, lang: Lang): String? {
-        if (word.length < 2 || user.count(word) >= 2) return null
+    /** A dictionary word close to what was typed; [cost] in key mistakes, [score] higher is better. */
+    data class Candidate(val word: String, val cost: Double, val score: Double)
+
+    /** The confident correction for a finished [word], or null to leave it alone. */
+    fun correct(word: String, lang: Lang): String? = pick(word, lang, sure = true)
+
+    /** The best guess for [word] even when unsure; shown in the strip, never applied on its own. */
+    fun guess(word: String, lang: Lang): String? = pick(word, lang, sure = false)
+
+    private fun pick(word: String, lang: Lang, sure: Boolean): String? {
+        if (word.length < 2 || user.count(word) > 0) return null
         if (lang == Lang.EN && word.count(Char::isUpperCase) >= 2) return null   // acronyms: PIMS, KPMG
         val lower = if (lang == Lang.EN) word.lowercase() else word
         misspelling(lower, lang)?.let { return caseLike(word, it, lang) }
-        if (lang == Lang.TH && !canStartThaiWord(word[0])) return null
         val dict = if (lang == Lang.TH) th else en
-        if (dict.contains(lower) || user.count(word) > 0) return null
-        fun ok(w: String) = (dict.contains(w) && dict.rank(w) < topRank) || user.count(w) > 0
-        val cps = lower.codePoints().toArray().map { String(Character.toChars(it)) }
-        val neighbour = cps.indices.flatMap { i ->
-            Neighbours.of(cps[i]).map { n -> cps.toMutableList().also { it[i] = n }.joinToString("") }
-        }.filter(::ok).toSet()
-        val swaps = (0 until lower.length - 1).map { i ->
-            lower.substring(0, i) + lower[i + 1] + lower[i] + lower.substring(i + 2)
-        }.filter(::ok).toSet()
-        val all = neighbour + swaps
-        // Only act when exactly one word fits; prefer the more common word if a swap and a neighbour both fit.
-        val pick = all.singleOrNull() ?: all.minByOrNull { dict.rank(it) }?.takeIf { best ->
-            all.all { it == best || dict.rank(it).toLong() + 1 > (dict.rank(best).toLong() + 1) * 20 }
+        if (dict.contains(lower)) {
+            // The English list has some common typos in it (realy, recieve). A rare listed word that is one
+            // slip from a far more common word is treated as a typo; Thai listed words are always kept.
+            if (lang == Lang.TH || dict.rank(lower) < RARE) return null
+            val self = -ln(1.0 + dict.rank(lower))
+            val fix = candidates(lower, lang).firstOrNull { it.word != lower } ?: return null
+            return if (fix.cost <= EditCost.NEIGHBOUR && fix.score - self >= REAL_WORD_LEAD) caseLike(word, fix.word, lang) else null
         }
-        return pick?.let { caseLike(word, it, lang) }
+        val ranked = candidates(lower, lang)
+        val best = ranked.firstOrNull() ?: return null
+        if (sure) {
+            if (dict.rank(best.word) >= topRank && user.count(best.word) == 0) return null
+            if (lang == Lang.TH && best.cost > thaiMaxCost) return null
+            // Thai: the fix must be a common word (the list has many rare ones a slip can land on), and a
+            // three-letter typo only when it is one slipped key from exactly one word.
+            if (lang == Lang.TH && dict.rank(best.word) >= THAI_TOP_RANK) return null
+            // Thai typed letters that begin a real word are more likely a word cut short than a slip.
+            if (lang == Lang.TH && dict.hasPrefix(lower)) return null
+            if (lang == Lang.TH && lower.length < 4 && (ranked.size > 1 || best.cost > EditCost.NEIGHBOUR)) return null
+            // A missing letter is the riskiest guess (many words are one letter longer), so it needs a bigger lead.
+            val need = if (best.cost <= 0.6) margin else margin * RISKY
+            val second = ranked.getOrNull(1)
+            if (second != null && best.score - second.score < need) return null
+        }
+        return caseLike(word, best.word, lang)
+    }
+
+    /** Close dictionary words, best first: few mistakes, common, and words Kris uses. */
+    fun candidates(lower: String, lang: Lang): List<Candidate> {
+        val dict = if (lang == Lang.TH) th else en
+        return dict.within(lower, EditCost.limit(lower.length)).map { (w, cost) ->
+            val r = dict.rank(w)
+            val freq = if (r == Int.MAX_VALUE) -12.0 else -ln(1.0 + r)
+            Candidate(w, cost, freq - PER_MISTAKE * cost + 3 * ln(1.0 + user.count(w)) / ln(2.0))
+        }.sortedByDescending { it.score }
     }
 
     fun misspelling(word: String, lang: Lang): String? =
@@ -98,6 +129,17 @@ class Corrector(
         if (lang == Lang.EN && typed[0].isUpperCase()) fix.replaceFirstChar(Char::uppercaseChar) else fix
 
     companion object {
+        /** Score lost per whole key mistake (about a 50x drop in how common the word must be). */
+        const val PER_MISTAKE = 4.0
+        /** How far ahead the best guess must be to replace a word on its own. */
+        const val MARGIN = 1.25
+        /** Lead multiplier when the best guess needs a whole mistake or more. */
+        const val RISKY = 2.5
+        const val THAI_TOP_RANK = 8_000
+        /** Listed English words rarer than this can still be treated as typos of a much more common word. */
+        const val RARE = 30_000
+        const val REAL_WORD_LEAD = 3.0
+
         /** Thai words begin with a consonant or a leading vowel, never with a mark or a following vowel. */
         fun canStartThaiWord(c: Char) = c in '\u0E01'..'\u0E2E' || c in "\u0E40\u0E41\u0E42\u0E43\u0E44\u0E24\u0E26"
     }

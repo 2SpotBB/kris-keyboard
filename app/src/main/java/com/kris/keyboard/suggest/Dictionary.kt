@@ -45,6 +45,20 @@ class Dictionary(entries: Sequence<Pair<String, Int>>) {
         return i < sorted.size && sorted[i].startsWith(prefix)
     }
 
+    internal fun sortedWords(): Array<String> = sorted
+
+    /** Index of the first word that does not start with [prefix], at or after where [prefix] would sort. */
+    internal fun upperBound(prefix: String): Int {
+        var i = lowerBound(prefix)
+        var lo = i
+        var hi = sorted.size
+        while (lo < hi) {
+            val mid = (lo + hi) ushr 1
+            if (sorted[mid].startsWith(prefix)) lo = mid + 1 else hi = mid
+        }
+        return lo
+    }
+
     private fun lowerBound(key: String): Int {
         var lo = 0
         var hi = sorted.size

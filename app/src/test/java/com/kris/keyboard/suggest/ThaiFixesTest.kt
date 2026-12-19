@@ -15,7 +15,8 @@ class ThaiFixesTest {
     }
 
     private val th = Dictionary(sequenceOf("ปลา" to 9, "ไป" to 8, "อนุญาต" to 7, "สังเกต" to 6, "โอกาส" to 5))
-    private val en = Dictionary(sequenceOf("the" to 9, "ten" to 5, "hello" to 4))
+    // Ranks follow list order; "ten" sits far below "the", as in the real list.
+    private val en = Dictionary(sequenceOf("the" to 9, "hello" to 4) + (1..60).map { "filler$it" to 1 } + sequenceOf("ten" to 1))
     private val user = UserWords(null)
     private val misspell = mapOf("อนุญาติ" to "อนุญาต", "สังเกตุ" to "สังเกต", "โอกาศ" to "โอกาส")
     private val c = Corrector(th, en, misspell, user)

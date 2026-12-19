@@ -30,7 +30,7 @@ class SuggestionEngine(
         if (piece.isEmpty()) return nextWords(before, limit)
         val words = merge(th.complete(piece, limit) { score(th, it) }, user.withPrefix(piece, limit), th, limit)
         val correction = if (th.hasPrefix(piece) || user.withPrefix(piece, 1).isNotEmpty()) null
-            else finished(before, Lang.TH)?.takeIf { it.target == piece }?.replacement
+            else finished(before, Lang.TH, sure = false)?.replacement
         return Suggestions(withCorrection(words, correction, limit), correction, piece)
     }
 
@@ -39,20 +39,31 @@ class SuggestionEngine(
         if (lang == Lang.EN) englishToken(before) else segmenter.currentPiece(before)
 
     /** What to do with the word just finished by a space, punctuation or Enter. Cheap: no completion search. */
-    fun finished(before: String, lang: Lang): Finished? {
+    fun finished(before: String, lang: Lang, sure: Boolean = true): Finished? {
         if (lang == Lang.EN) {
             val token = englishToken(before).ifEmpty { return null }
-            return Finished(token, corrector.correct(token, Lang.EN), listOf(token))
+            val fix = if (sure) corrector.correct(token, Lang.EN) else corrector.guess(token, Lang.EN)
+            return Finished(token, fix, listOf(token))
         }
         val run = segmenter.run(before).ifEmpty { return null }
         val piece = segmenter.currentPiece(before)
         val (words, allKnown) = segmenter.words(run)
         corrector.misspelling(run, Lang.TH)?.let { return Finished(run, it, listOf(it)) }
         corrector.misspelling(piece, Lang.TH)?.let { return Finished(piece, it, words.dropLast(1) + it) }
-        // Neighbour-key fixes only for a run that is one unknown word on its own, never for a fragment
-        // after known words (brand names and loanwords split into fragments that look like typos).
-        val fix = if (!allKnown && words.isEmpty() && !th.contains(run)) corrector.correct(run, Lang.TH) else null
-        return Finished(run, fix, if (fix != null) listOf(fix) else words)
+        if (allKnown || th.contains(run)) return Finished(run, null, words)
+        // Fix the unknown tail after a stretch of known words. Fewest mistakes wins; on a near tie the
+        // longer tail wins, so a typo early in a long word isn't "fixed" by trimming its end.
+        var best: Triple<Int, String, Double>? = null
+        for (b in segmenter.knownPrefixEnds(run)) {
+            val tail = run.substring(b)
+            if (tail.length < 3 || !Corrector.canStartThaiWord(tail[0])) continue
+            val fix = (if (sure) corrector.correct(tail, Lang.TH) else corrector.guess(tail, Lang.TH)) ?: continue
+            val cost = corrector.candidates(tail, Lang.TH).firstOrNull { it.word == fix }?.cost ?: 0.0
+            if (best == null || cost < best.third - 0.15) best = Triple(b, fix, cost)
+        }
+        val (b, fix) = best?.let { it.first to it.second } ?: return Finished(run, null, words)
+        val head = segmenter.words(run.substring(0, b)).first
+        return Finished(run.substring(b), fix, head + fix)
     }
 
     private fun englishToken(before: String): String {
@@ -68,7 +79,7 @@ class SuggestionEngine(
         val words = merge(en.complete(lower, limit) { score(en, it) }, user.withPrefix(token, limit), en, limit)
             .map { if (token[0].isUpperCase() && it[0].isLowerCase()) it.replaceFirstChar(Char::uppercaseChar) else it }
         val correction = if (en.hasPrefix(lower) || user.withPrefix(token, 1).isNotEmpty()) null
-            else corrector.correct(token, Lang.EN)
+            else corrector.guess(token, Lang.EN)
         return Suggestions(withCorrection(words, correction, limit), correction, token)
     }
 

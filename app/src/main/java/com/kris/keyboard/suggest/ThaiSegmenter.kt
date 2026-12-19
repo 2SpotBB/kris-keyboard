@@ -57,4 +57,11 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         }
         return starts
     }
+
+    /** Positions b where run[0 until b] splits completely into dictionary words (0 always counts). */
+    fun knownPrefixEnds(run: String): List<Int> {
+        val ok = BooleanArray(run.length + 1).also { it[0] = true }
+        for (b in 1..run.length) for (a in 0 until b) if (ok[a] && dict.contains(run.substring(a, b))) { ok[b] = true; break }
+        return (0..run.length).filter { ok[it] }
+    }
 }
