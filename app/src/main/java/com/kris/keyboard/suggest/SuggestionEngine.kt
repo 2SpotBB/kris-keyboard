@@ -11,6 +11,9 @@ data class Suggestions(val words: List<String>, val correction: String? = null, 
 /** A finished word: [target] is the text to replace with [replacement] (if any); [learn] lists words to learn. */
 data class Finished(val target: String, val replacement: String?, val learn: List<String>)
 
+/** Longest unknown Thai stretch worth trying to fix. */
+private const val MAX_SPAN = 14
+
 class SuggestionEngine(
     private val th: Dictionary,
     private val en: Dictionary,
@@ -51,19 +54,26 @@ class SuggestionEngine(
         corrector.misspelling(run, Lang.TH)?.let { return Finished(run, it, listOf(it)) }
         corrector.misspelling(piece, Lang.TH)?.let { return Finished(piece, it, words.dropLast(1) + it) }
         if (allKnown || th.contains(run)) return Finished(run, null, words)
-        // Fix the unknown tail after a stretch of known words. Fewest mistakes wins; on a near tie the
-        // longer tail wins, so a typo early in a long word isn't "fixed" by trimming its end.
-        var best: Triple<Int, String, Double>? = null
-        for (b in segmenter.knownPrefixEnds(run)) {
-            val tail = run.substring(b)
-            if (tail.length < 3 || !Corrector.canStartThaiWord(tail[0])) continue
-            val fix = (if (sure) corrector.correct(tail, Lang.TH) else corrector.guess(tail, Lang.TH)) ?: continue
-            val cost = corrector.candidates(tail, Lang.TH).firstOrNull { it.word == fix }?.cost ?: 0.0
-            if (best == null || cost < best.third - 0.15) best = Triple(b, fix, cost)
+        // Thai has no spaces, so a typo can sit anywhere in the run. Try each unknown stretch that has
+        // known words (or the run's edges) on both sides. Fewest mistakes wins; on a near tie the longer
+        // stretch wins, so a typo early in a long word isn't "fixed" by trimming its end.
+        val starts = segmenter.knownPrefixEnds(run)
+        val ends = segmenter.knownSuffixStarts(run).toSet()
+        var best: Triple<Pair<Int, Int>, String, Double>? = null
+        val spans = starts.flatMap { b -> ends.filter { it > b }.map { b to it } }
+            .filter { (b, e) -> e - b in 3..MAX_SPAN && Corrector.canStartThaiWord(run[b]) }
+            .sortedByDescending { (b, e) -> e - b }
+        for ((b, e) in spans) {
+            val bit = run.substring(b, e)
+            val fix = (if (sure) corrector.correct(bit, Lang.TH) else corrector.guess(bit, Lang.TH)) ?: continue
+            val cost = corrector.candidates(bit, Lang.TH).firstOrNull { it.word == fix }?.cost ?: 0.0
+            if (best == null || cost < best.third - 0.15) best = Triple(b to e, fix, cost)
         }
-        val (b, fix) = best?.let { it.first to it.second } ?: return Finished(run, null, words)
+        val (span, fix) = best?.let { it.first to it.second } ?: return Finished(run, null, words)
+        val (b, e) = span
         val head = segmenter.words(run.substring(0, b)).first
-        return Finished(run.substring(b), fix, head + fix)
+        val tail = run.substring(e)
+        return Finished(run.substring(b), fix + tail, head + fix + segmenter.words(tail).first)
     }
 
     private fun englishToken(before: String): String {

@@ -11,4 +11,7 @@ class FuzzyTest {
     @Test fun doubledLetterTypedOnceIsCheap() = assertEquals(0.4, d.within("helo", 1.0).toMap()["hello"]!!, 1e-9)
     @Test fun neighbourKeyIsHalf() = assertEquals(0.5, d.within("helo", 1.0).toMap()["help"]!!, 1e-9)
     @Test fun missingLetter() = assertEquals(1.0, d.within("pleae", 1.0).toMap()["please"]!!, 1e-9)
+
+    @Test fun missingThaiMarkIsCheap() =
+        assertEquals(0.3, Dictionary(sequenceOf("นั่ง" to 1)).within("น่ง", 0.6).toMap()["นั่ง"]!!, 1e-9)
 }

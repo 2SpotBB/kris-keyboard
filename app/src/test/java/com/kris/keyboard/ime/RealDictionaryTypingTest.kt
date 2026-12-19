@@ -62,4 +62,22 @@ class RealDictionaryTypingTest {
         assist.autocorrect = false; c.onStartInput(FieldKind.TEXT, false); type("ก\u0E48\u0E34")
         assertEquals("ก\u0E48\u0E34", out.toString())
     }
+
+    @Test fun typoInTheMiddleOfAnUnspacedThaiSentenceIsFixed() {
+        assertEquals("วันนี้ประชาชนมาเยอะ ", thai("วันนี้ประชาขนมาเยอะ"))
+    }
+
+    @Test fun deleteUndoesAMidSentenceFix() {
+        thai("วันนี้ประชาขนมาเยอะ")
+        c.onKey(Delete)
+        assertEquals("วันนี้ประชาขนมาเยอะ", out.toString())
+    }
+
+    @Test fun ambiguousShortWordIsOfferedNotChanged() {
+        // น่ง is one slip from ส่ง, นั่ง, นาง and นิ่ง: too close to call alone, so it is offered, not forced.
+        c.onStartInput(FieldKind.TEXT, false); type("ฉันน่ง")
+        assertEquals("นั่ง", assist.suggest(out.textBeforeCursor(64), Lang.TH).correction)
+        c.onKey(Space)
+        assertEquals("ฉันน่ง ", out.toString())
+    }
 }

@@ -64,4 +64,12 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         for (b in 1..run.length) for (a in 0 until b) if (ok[a] && dict.contains(run.substring(a, b))) { ok[b] = true; break }
         return (0..run.length).filter { ok[it] }
     }
+
+    /** Positions a where run[a until end] splits completely into dictionary words (the end always counts). */
+    fun knownSuffixStarts(run: String): List<Int> {
+        val n = run.length
+        val ok = BooleanArray(n + 1).also { it[n] = true }
+        for (a in n - 1 downTo 0) for (b in n downTo a + 1) if (ok[b] && dict.contains(run.substring(a, b))) { ok[a] = true; break }
+        return (0..n).filter { ok[it] }
+    }
 }

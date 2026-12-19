@@ -10,6 +10,10 @@ object EditCost {
     const val MISSING = 1.0
     /** A doubled letter typed once (helo → hello). */
     const val MISSING_DOUBLE = 0.4
+    /** A Thai vowel or tone mark left out (น่ง → นั่ง): small marks are easy to miss. */
+    const val MISSING_MARK = 0.3
+
+    fun isThaiMark(c: Char) = c == '\u0E31' || c in '\u0E34'..'\u0E3A' || c in '\u0E47'..'\u0E4E'
     const val EXTRA_NEAR = 0.5
     const val EXTRA = 1.0
     const val SWAP = 0.4
@@ -56,7 +60,11 @@ fun Dictionary.within(typed: String, maxCost: Double): List<Pair<String, Double>
             val c = w[d - 1]
             val up = rows[d - 1]
             val row = if (rows.size > d) rows[d] else DoubleArray(n + 1).also { rows += it }
-            val missing = if (d > 1 && w[d - 2] == c) EditCost.MISSING_DOUBLE else EditCost.MISSING
+            val missing = when {
+                d > 1 && w[d - 2] == c -> EditCost.MISSING_DOUBLE
+                EditCost.isThaiMark(c) -> EditCost.MISSING_MARK
+                else -> EditCost.MISSING
+            }
             row[0] = up[0] + missing
             var best = row[0]
             for (j in 1..n) {
