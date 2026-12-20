@@ -34,3 +34,9 @@ JDK 21 and the Android SDK (platform 36). Put the key in `keystore/` and the pas
 ## Data sources
 
 See `app/src/main/assets/dict/SOURCES.md` and `app/src/main/assets/emoji/SOURCES.md`.
+
+## License
+
+The code is under the [MIT License](LICENSE): use, change and share it, also commercially, as long as you keep the
+copyright notice. The word lists, emoji data and Bloody Bunny picture have their own terms; see
+[THIRD_PARTY.md](THIRD_PARTY.md).
