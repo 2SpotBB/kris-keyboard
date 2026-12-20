@@ -103,8 +103,12 @@ private fun ClipRow(clip: Clip, colors: KeyboardColors, onPaste: (String) -> Uni
                 .clickable { onPin(clip.text, !clip.pinned) },
             contentAlignment = Alignment.Center,
         ) {
-            Icon(if (clip.pinned) KeyIcons.PinOn else KeyIcons.Pin, null,
-                tint = if (clip.pinned) colors.shiftOnKey else colors.hint, modifier = Modifier.size(20.dp))
+            Box(
+                Modifier.size(32.dp).background(if (clip.pinned) colors.shiftOnKey else androidx.compose.ui.graphics.Color.Transparent, CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(KeyIcons.Pin, null, tint = if (clip.pinned) colors.shiftOnIcon else colors.hint, modifier = Modifier.size(19.dp))
+            }
         }
         Box(
             Modifier.size(40.dp).testTag("clip:remove")

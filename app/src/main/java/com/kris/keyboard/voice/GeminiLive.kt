@@ -77,9 +77,11 @@ class GeminiLive(
         private fun handle(raw: String) {
             lastMessageAt = System.nanoTime()
             val m = runCatching { JSONObject(raw) }.getOrNull() ?: return
-            if (m.has("setupComplete")) {
-                val pending = synchronized(lock) { ready = true; ArrayList(waiting).also { waiting.clear() } }
-                pending.forEach { socket?.send(it) }
+            if (m.has("setupComplete")) synchronized(lock) {
+                // Sent under the lock so audio that arrives meanwhile can't overtake the queued chunks.
+                ready = true
+                waiting.forEach { socket?.send(it) }
+                waiting.clear()
             }
             m.optJSONObject("usageMetadata")?.let { u ->
                 synchronized(lock) {
@@ -108,17 +110,15 @@ class GeminiLive(
             val msg = JSONObject().put("realtimeInput", JSONObject().put("audio", JSONObject()
                 .put("data", Base64.getEncoder().encodeToString(bytes))
                 .put("mimeType", "audio/pcm;rate=16000"))).toString()
-            val now = synchronized(lock) {
+            synchronized(lock) {
                 samples += n
-                if (!ready) { waiting += msg; false } else true
+                if (ready) socket?.send(msg) else waiting += msg
             }
-            if (now) socket?.send(msg)
         }
 
         override suspend fun finish(timeoutMs: Long): String? {
             val end = JSONObject().put("realtimeInput", JSONObject().put("audioStreamEnd", true)).toString()
-            val sendNow = synchronized(lock) { if (ready) true else { waiting += end; false } }
-            if (sendNow) socket?.send(end)
+            synchronized(lock) { if (ready) socket?.send(end) else waiting += end }
             val sentAt = System.nanoTime()
             val deadline = sentAt + timeoutMs * 1_000_000
             // Done once no guess is pending and the server has been quiet for a moment.

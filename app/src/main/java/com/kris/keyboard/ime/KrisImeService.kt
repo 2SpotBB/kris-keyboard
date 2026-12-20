@@ -211,6 +211,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private fun onKey(action: KeyAction) {
         notice.value = null
         pasteOffer.value = null
+        if (fixer.state.value is FixState.Choosing) fixer.dismiss()
         voice.dismissMessage()
         if (action == KeyAction.Emoji) { openEmoji(); return }
         controller.onKey(action)
