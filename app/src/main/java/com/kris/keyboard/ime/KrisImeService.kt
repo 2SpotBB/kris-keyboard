@@ -168,10 +168,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private var suggestJob: Job? = null
     private val fixClient by lazy { GeminiFixClient(http).also { c -> c.onUsage = { u -> usage.recordFix(u) } } }
     private val fixer by lazy {
-        FixController(lifecycleScope, output) { text ->
+        FixController(lifecycleScope, output) { text, mode ->
             withContext(Dispatchers.Default) {
                 val key = keyStore.load()
-                if (key == null) FixResult.BadKey else fixClient.fix(text, key, prefs.fixModel.first())
+                if (key == null) FixResult.BadKey else fixClient.fix(text, key, prefs.fixModel.first(), mode)
             }
         }
     }
@@ -254,6 +254,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val sugg by suggestions.collectAsState()
                 val textThere by hasText.collectAsState()
                 val fixState by fixer.state.collectAsState()
+                val fixMode by fixer.mode.collectAsState()
                 val textField = state.field == FieldKind.TEXT
                 val colors = keyboardColors(theme).let { if (lighting != null) it.copy(lighting = lighting) else it }
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
@@ -313,8 +314,12 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                     keyHeight = keyHeightDp.dp,
                     letterSize = letterSp.sp,
                     strip = {
-                        if (fixState != FixState.Idle) FixCard(
-                            state = fixState, colors = colors,
+                        val choosing = fixState as? FixState.Choosing
+                        if (choosing != null) com.kris.keyboard.ui.FixActions(
+                            translate = choosing.translate, colors = colors,
+                            onPick = { m -> fixer.start(m) }, onClose = fixer::dismiss,
+                        ) else if (fixState != FixState.Idle) FixCard(
+                            state = fixState, colors = colors, mode = fixMode,
                             onApply = { fixer.apply(); refreshSuggestions() }, onDismiss = fixer::dismiss,
                         ) else SuggestionStrip(
                             chip = chip,
@@ -329,7 +334,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             words = if (textField) sugg.words else emptyList(),
                             onPick = ::onPick,
                             showFix = textField && textThere && !listening,
-                            onFix = fixer::start,
+                            onFix = fixer::open,
                         )
                     },
                     onKey = ::onKey,

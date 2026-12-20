@@ -28,15 +28,35 @@ sealed interface FixResult {
     data class Failed(val message: String) : FixResult
 }
 
-/** Asks a Gemini text model to fix spelling only. */
+/** What ✨ does to the line: fix spelling, or translate it between Thai and English. */
+enum class FixMode {
+    SPELLING, TO_ENGLISH, TO_THAI;
+
+    companion object {
+        private fun isThai(c: Char) = c in '\u0E00'..'\u0E7F'
+        /** Mostly-Thai text goes to English; anything else goes to Thai. */
+        fun translateFor(text: String): FixMode {
+            val thai = text.count(::isThai)
+            val latin = text.count { it in 'a'..'z' || it in 'A'..'Z' }
+            return if (thai >= latin && thai > 0) TO_ENGLISH else TO_THAI
+        }
+    }
+}
+
+/** Asks a Gemini text model to fix spelling, or to translate between Thai and English. */
 class GeminiFixClient(private val http: OkHttpClient, baseUrl: String = "https://generativelanguage.googleapis.com/") {
     private val base = baseUrl.trimEnd('/') + "/"
     /** Called with the tokens each successful ✨ แก้ request used. */
     @Volatile var onUsage: ((com.kris.keyboard.usage.Usage) -> Unit)? = null
 
-    suspend fun fix(text: String, apiKey: String, model: String): FixResult {
+    suspend fun fix(text: String, apiKey: String, model: String, mode: FixMode = FixMode.SPELLING): FixResult {
+        val prompt = when (mode) {
+            FixMode.SPELLING -> PROMPT
+            FixMode.TO_ENGLISH -> TO_ENGLISH
+            FixMode.TO_THAI -> TO_THAI
+        }
         val body = JSONObject()
-            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", PROMPT))))
+            .put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt))))
             .put("contents", JSONArray().put(JSONObject().put("role", "user")
                 .put("parts", JSONArray().put(JSONObject().put("text", text)))))
             .put("generationConfig", JSONObject().put("temperature", 0))
@@ -86,6 +106,12 @@ class GeminiFixClient(private val http: OkHttpClient, baseUrl: String = "https:/
             "The text may mix Thai and English. Fix only spelling, typos, wrong tone marks and missing ์. " +
             "Do not change the wording, tone, formality, punctuation style or language mix. Do not translate. " +
             "Return only the corrected text, nothing else."
+        const val TO_ENGLISH = "Translate this message, typed on a phone, into natural English as the writer would say it. " +
+            "Keep names, brands, numbers, emoji and the tone (casual or polite) as they are. " +
+            "Return only the translation, nothing else."
+        const val TO_THAI = "Translate this message, typed on a phone, into natural Thai as the writer would say it. " +
+            "Keep names, brands, numbers, emoji and the tone (casual or polite) as they are; " +
+            "use ครับ where a Thai speaker would add a polite particle. Return only the translation, nothing else."
     }
 }
 
@@ -126,7 +152,9 @@ fun diff(old: String, new: String): Diff {
 sealed interface FixState {
     data object Idle : FixState
     data object Working : FixState
-    data class Ready(val original: String, val fixed: String, val diff: Diff) : FixState
+    /** The ✨ action row is open; [translate] is the direction the Translate button will use. */
+    data class Choosing(val translate: FixMode) : FixState
+    data class Ready(val original: String, val fixed: String, val diff: Diff, val mode: FixMode = FixMode.SPELLING) : FixState
     data object NoChanges : FixState
     data class Error(val message: String) : FixState
 }
@@ -135,25 +163,38 @@ sealed interface FixState {
 class FixController(
     private val scope: CoroutineScope,
     private val out: TextOutput,
-    private val fix: suspend (String) -> FixResult,
+    private val fix: suspend (String, FixMode) -> FixResult,
 ) {
     private val _state = MutableStateFlow<FixState>(FixState.Idle)
     val state: StateFlow<FixState> = _state
+    private val _mode = MutableStateFlow(FixMode.SPELLING)
+    /** What the last ✨ request was for, so the card can say "checking" or "translating". */
+    val mode: StateFlow<FixMode> = _mode
     private var job: Job? = null
 
-    fun start() {
+    /** ✨ tapped: offer the actions for the current line. */
+    fun open() {
+        val text = currentLine(out)
+        if (text.trim().length < 2) return
+        _state.value = FixState.Choosing(FixMode.translateFor(text))
+    }
+
+    fun start(mode: FixMode = FixMode.SPELLING) {
         val text = currentLine(out)
         if (text.trim().length < 2) return
         val lead = text.takeWhile(Char::isWhitespace)
         val trail = text.takeLastWhile(Char::isWhitespace)
         job?.cancel()
+        _mode.value = mode
         _state.value = FixState.Working
         job = scope.launch {
-            val r = try { fix(text.trim()) } catch (e: CancellationException) { throw e } catch (e: Exception) {
+            val r = try { fix(text.trim(), mode) } catch (e: CancellationException) { throw e } catch (e: Exception) {
                 FixResult.Failed("Couldn't reach Gemini")
             }
             _state.value = when (r) {
-                is FixResult.Fixed -> (lead + r.text + trail).let { fixed -> FixState.Ready(text, fixed, diff(text, fixed)) }
+                is FixResult.Fixed -> (lead + r.text + trail).let { fixed ->
+                    FixState.Ready(text, fixed, if (mode == FixMode.SPELLING) diff(text, fixed) else Diff(emptyList(), 1), mode)
+                }
                 FixResult.Unchanged -> FixState.NoChanges
                 FixResult.BadKey -> FixState.Error("Check your Gemini key in Settings")
                 is FixResult.Failed -> FixState.Error(r.message)

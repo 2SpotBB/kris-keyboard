@@ -81,6 +81,32 @@ class VoiceUiTest {
         assertEquals(listOf("apply", "dismiss"), calls)
     }
 
+    @Test fun translationCardHeader() {
+        rule.setContent {
+            FixCard(
+                state = com.kris.keyboard.suggest.FixState.Ready("ขอบคุณ", "Thank you",
+                    com.kris.keyboard.suggest.diff("ขอบคุณ", "Thank you"), com.kris.keyboard.suggest.FixMode.TO_ENGLISH),
+                colors = KeyboardColors.Dark, onApply = {}, onDismiss = {},
+            )
+        }
+        rule.onNodeWithText("แปลเป็นภาษาอังกฤษ").assertExists()
+        rule.onNodeWithText("Thank you").assertExists()
+    }
+
+    @Test fun actionRowOffersSpellingAndTranslate() {
+        rule.setContent {
+            FixActions(
+                translate = com.kris.keyboard.suggest.FixMode.TO_ENGLISH, colors = KeyboardColors.Dark,
+                onPick = { calls += it.name }, onClose = { calls += "close" },
+            )
+        }
+        rule.onNodeWithText("แปล → EN").assertExists()
+        rule.onNodeWithTag("fix:spelling").performClick()
+        rule.onNodeWithTag("fix:translate").performClick()
+        rule.onNodeWithTag("fix:close").performClick()
+        assertEquals(listOf("SPELLING", "TO_ENGLISH", "close"), calls)
+    }
+
     @Test fun tapMicCallsStart() {
         strip(); rule.onNodeWithTag("mic").performClick(); assertEquals(listOf("mic"), calls)
     }

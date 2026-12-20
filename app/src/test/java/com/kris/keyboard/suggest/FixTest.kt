@@ -42,11 +42,11 @@ class FixTest {
 
     private val scope = TestScope()
     private val out = FakeTextOutput("hi\nขออนุญาติเลื่อน")
-    private val fc = FixController(scope, out) { FixResult.Fixed("ขออนุญาตเลื่อน") }
+    private val fc = FixController(scope, out) { _, _ -> FixResult.Fixed("ขออนุญาตเลื่อน") }
 
     @Test fun sendsOnlyCurrentLine() {
         var sent = ""
-        FixController(scope, out) { sent = it; FixResult.Unchanged }.start(); scope.runCurrent()
+        FixController(scope, out) { t, _ -> sent = t; FixResult.Unchanged }.start(); scope.runCurrent()
         assertEquals("ขออนุญาติเลื่อน", sent)
     }
 
@@ -67,7 +67,7 @@ class FixTest {
 
     @Test fun trailingSpaceKept() {
         val o = FakeTextOutput("ขออนุญาติ ")
-        val f = FixController(scope, o) { FixResult.Fixed("ขออนุญาต") }
+        val f = FixController(scope, o) { _, _ -> FixResult.Fixed("ขออนุญาต") }
         f.start(); scope.runCurrent(); f.apply(); assertEquals("ขออนุญาต ", o.toString())
     }
 
@@ -85,6 +85,42 @@ class FixTest {
         c.onUsage = { u = it }
         runBlocking { c.fix("ขออนุญาติ", "K", "m") }
         assertEquals(com.kris.keyboard.usage.Usage(60, 8), u)
+        server.shutdown()
+    }
+
+    // --- 0.7.0: ✨ action row and translation ---
+    @Test fun translateDirection() {
+        assertEquals(FixMode.TO_ENGLISH, FixMode.translateFor("ขอบคุณครับ"))
+        assertEquals(FixMode.TO_THAI, FixMode.translateFor("thank you"))
+        assertEquals(FixMode.TO_ENGLISH, FixMode.translateFor("ok ขอบคุณมาก"))
+    }
+
+    @Test fun openShowsActionsWithDirection() {
+        fc.open(); assertEquals(FixState.Choosing(FixMode.TO_ENGLISH), fc.state.value)
+    }
+
+    @Test fun openNeedsText() {
+        val f = FixController(scope, FakeTextOutput("a")) { _, _ -> FixResult.Unchanged }
+        f.open(); assertEquals(FixState.Idle, f.state.value)
+    }
+
+    @Test fun translateSendsModeAndApplies() {
+        var mode: FixMode? = null
+        val o = FakeTextOutput("hi\nขอบคุณครับ")
+        val f = FixController(scope, o) { _, m -> mode = m; FixResult.Fixed("Thank you") }
+        f.open(); f.start(FixMode.TO_ENGLISH); scope.runCurrent()
+        assertEquals(FixMode.TO_ENGLISH, mode)
+        assertEquals(FixMode.TO_ENGLISH, (f.state.value as FixState.Ready).mode)
+        f.apply(); assertEquals("hi\nThank you", o.toString())
+    }
+
+    @Test fun translatePrompt() {
+        val server = MockWebServer().apply { start() }
+        server.enqueue(MockResponse().setBody("""{"candidates":[{"content":{"parts":[{"text":"Thank you"}]}}]}"""))
+        val r = runBlocking { GeminiFixClient(OkHttpClient(), server.url("/").toString()).fix("ขอบคุณ", "K", "m", FixMode.TO_ENGLISH) }
+        assertEquals(FixResult.Fixed("Thank you"), r)
+        val sys = JSONObject(server.takeRequest().body.readUtf8()).getJSONObject("systemInstruction").toString()
+        assertTrue(sys, sys.contains("Translate") && sys.contains("English"))
         server.shutdown()
     }
 }
