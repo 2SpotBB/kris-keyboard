@@ -358,7 +358,7 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
         // Bloody Bunny (2Spot's own character) instead of a smiley; it keeps its colours in every theme.
         KeyAction.Emoji -> androidx.compose.foundation.Image(
             androidx.compose.ui.res.painterResource(com.kris.keyboard.R.drawable.bb_key), null,
-            modifier = Modifier.size(30.dp).testTag("emoji:bb"),
+            modifier = Modifier.size(22.dp).testTag("emoji:bb"),
         )
         else -> run {
             val small = spec.action == KeyAction.Space || spec.style == KeyStyle.Pill || face.label.length > 2
