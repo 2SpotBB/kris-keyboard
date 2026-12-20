@@ -38,6 +38,12 @@ class KeyboardController(
 
     private val assistOn: Boolean get() = assist != null && _state.value.field == FieldKind.TEXT
 
+    /** False in a field that asked for no learning (incognito): suggestions still work, nothing typed is remembered. */
+    var learning = true
+        private set
+
+    private fun learnWord(word: String, previous: String?) { if (learning) assist?.learn(word, previous) }
+
     /** Looks up a text shortcut for a typed token; null when there is none. */
     var shortcuts: ((String) -> String?)? = null
     private val shortcutsOn: Boolean get() = _state.value.field in SHORTCUT_FIELDS
@@ -86,7 +92,7 @@ class KeyboardController(
         out.deleteChars(piece.length)
         out.commit(word)
         if (_state.value.lang == Lang.EN) out.commit(" ")
-        if (assistOn) assist?.learn(word, prev)
+        if (assistOn) learnWord(word, prev)
         lastCorrection = null
         if (_state.value.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
         maybeAutoCap()
@@ -107,14 +113,15 @@ class KeyboardController(
             lastCorrection = Correction(f.target, fix, separator)
         }
         val learn = if (fix != null) f.learn.map { if (it == f.target) fix else it } else f.learn
-        for (w in learn) { a.learn(w, prev); prev = w }
+        for (w in learn) { learnWord(w, prev); prev = w }
     }
 
     private fun previousWord(text: String): String? =
         text.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() }
 
     /** A field opened; [lang] (when given) is the language to start in, otherwise the current one stays. */
-    fun onStartInput(field: FieldKind, startOfField: Boolean, lang: Lang? = null) {
+    fun onStartInput(field: FieldKind, startOfField: Boolean, lang: Lang? = null, learning: Boolean = true) {
+        this.learning = learning
         val s = _state.value.let { if (lang != null) it.copy(lang = lang) else it }
         val numeric = field == FieldKind.NUMBER || field == FieldKind.PHONE || field == FieldKind.PIN
         lastSpaceAt = Long.MIN_VALUE / 2
@@ -151,8 +158,8 @@ class KeyboardController(
                     out.commit(undo.original)
                     rejected += undo.original
                     if (!undo.shortcut) {
-                        assist?.unlearn(undo.corrected)
-                        assist?.learn(undo.original, null)
+                        if (learning) assist?.unlearn(undo.corrected)
+                        learnWord(undo.original, null)
                     }
                     return
                 }

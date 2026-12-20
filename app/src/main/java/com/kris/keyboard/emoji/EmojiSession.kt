@@ -9,9 +9,13 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Emoji panel and search state, kept out of the service so it can be tested.
- * [type] puts an emoji into the app's text field.
+ * [type] puts an emoji into the app's text field; nothing is remembered while [learning] is false (incognito).
  */
-class EmojiSession(private val prefs: EmojiPrefs, private val type: (String) -> Unit) {
+class EmojiSession(
+    private val prefs: EmojiPrefs,
+    private val learning: () -> Boolean = { true },
+    private val type: (String) -> Unit,
+) {
     enum class Mode { OFF, PANEL, SEARCH }
 
     private val _mode = MutableStateFlow(Mode.OFF)
@@ -64,12 +68,14 @@ class EmojiSession(private val prefs: EmojiPrefs, private val type: (String) -> 
 
     fun type(emoji: String) {
         type.invoke(emoji)
-        prefs.used(emoji)
+        if (learning()) prefs.used(emoji)
     }
 
     fun pickTone(base: String, toned: String) {
-        prefs.setTone(base, toned)
-        _tones.value = prefs.allTones()
+        if (learning()) {
+            prefs.setTone(base, toned)
+            _tones.value = prefs.allTones()
+        }
         type(toned)
     }
 }

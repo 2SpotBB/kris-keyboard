@@ -52,6 +52,14 @@ class EmojiSessionTest {
         assertEquals(listOf("👋", "❤️", "🔥"), s.shownRecents.value)
     }
 
+    @Test fun incognitoTypesEmojiButRemembersNothing() {
+        val hidden = EmojiSession(prefs, learning = { false }, type = main::insert)
+        hidden.open(); hidden.type("🔥"); hidden.pickTone("👋", "👋🏽")
+        assertEquals("Hi 🔥👋🏽", app.toString())
+        assertEquals(emptyList<String>(), prefs.recents())
+        assertEquals(emptyMap<String, String>(), prefs.allTones())
+    }
+
     @Test fun closeResetsEverything() {
         s.open(); s.openSearch(Lang.TH); s.onSearchKey(KeyAction.Text("ห"))
         s.close()

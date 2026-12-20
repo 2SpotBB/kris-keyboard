@@ -58,6 +58,25 @@ class AssistedTypingTest {
     @Test fun noLearningInPasswordField() {
         english(FieldKind.PASSWORD); type("secret"); c.onKey(Space); assertEquals(0, user.count("secret"))
     }
+    private fun incognito() { c.onStartInput(FieldKind.TEXT, false, lang = Lang.EN, learning = false) }
+
+    @Test fun incognitoLearnsNothingButStillHelps() {
+        incognito(); type("world"); c.onKey(Space); type("hellp"); c.onKey(Space)
+        assertEquals("world hello ", out.toString())
+        type("mee"); c.pickSuggestion("meeting")
+        assertEquals(0, user.size)
+    }
+    @Test fun incognitoUndoLeavesLearnedWordsAlone() {
+        user.learn("hello", null)
+        incognito(); type("hellp"); c.onKey(Space); c.onKey(Delete)
+        assertEquals("hellp", out.toString())
+        assertEquals(1, user.count("hello")); assertEquals(0, user.count("hellp"))
+    }
+    @Test fun learningResumesInTheNextOrdinaryField() {
+        incognito(); type("world"); c.onKey(Space)
+        c.onStartInput(FieldKind.TEXT, false, lang = Lang.EN); type("world"); c.onKey(Space)
+        assertEquals(1, user.count("world"))
+    }
     @Test fun learnsCommittedWords() {
         english(); type("world"); c.onKey(Space); type("hello"); c.onKey(Space)
         assertEquals(1, user.count("world")); assertEquals(listOf("hello"), user.next("world", 3))

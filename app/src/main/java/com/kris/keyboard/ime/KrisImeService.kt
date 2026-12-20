@@ -133,7 +133,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     // --- Emoji ---
     private val emojiData = MutableStateFlow<com.kris.keyboard.emoji.EmojiData?>(null)
     private val emoji by lazy {
-        com.kris.keyboard.emoji.EmojiSession(com.kris.keyboard.emoji.EmojiPrefs.get(this)) { e ->
+        com.kris.keyboard.emoji.EmojiSession(com.kris.keyboard.emoji.EmojiPrefs.get(this), { controller.learning }) { e ->
             haptic(); controller.insert(e); refreshSuggestions()
         }
     }
@@ -461,6 +461,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         controller.onStartInput(
             fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty(),
             lang = if (restarting) null else Lang.EN,
+            learning = learningAllowed(info.imeOptions),
         )
         refreshSuggestions()
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)

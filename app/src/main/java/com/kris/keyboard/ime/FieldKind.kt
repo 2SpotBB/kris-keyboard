@@ -1,8 +1,12 @@
 package com.kris.keyboard.ime
 
 import android.text.InputType
+import android.view.inputmethod.EditorInfo
 
 enum class FieldKind { TEXT, EMAIL, URL, PASSWORD, NUMBER, PHONE, PIN }
+
+/** False when the app asks the keyboard not to learn from this field, as incognito tabs do. */
+fun learningAllowed(imeOptions: Int): Boolean = imeOptions and EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING == 0
 
 fun fieldKindOf(inputType: Int): FieldKind {
     val cls = inputType and InputType.TYPE_MASK_CLASS
