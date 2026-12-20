@@ -1,0 +1,66 @@
+package com.kris.keyboard.ui
+
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.dp
+import com.kris.keyboard.clipboard.Clip
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class ClipboardPanelTest {
+    @get:Rule val rule = createComposeRule()
+    private val calls = mutableListOf<String>()
+
+    private fun show(items: List<Clip>) = rule.setContent {
+        ClipboardPanel(
+            items = items, colors = KeyboardColors.Dark, height = 260.dp,
+            onPaste = { calls += "paste $it" }, onPin = { t, p -> calls += "pin $t $p" },
+            onRemove = { calls += "remove $it" }, onAbc = { calls += "abc" },
+        )
+    }
+
+    @Test fun emptyShowsHint() {
+        show(emptyList()); rule.onNodeWithText("Copied text appears here").assertExists()
+    }
+
+    @Test fun tapPastesPinTogglesRemoveDeletes() {
+        show(listOf(Clip("44 Rama 1 Rd.", pinned = true, at = 2), Clip("https://2-spot.com", pinned = false, at = 1)))
+        rule.onAllNodesWithTag("clip:item").assertCountEquals(2)
+        rule.onNodeWithText("https://2-spot.com").performClick()
+        rule.onAllNodesWithTag("clip:pin")[0].performClick()
+        rule.onAllNodesWithTag("clip:pin")[1].performClick()
+        rule.onAllNodesWithTag("clip:remove")[1].performClick()
+        rule.onNodeWithTag("clip:abc").performClick()
+        assertEquals(listOf("paste https://2-spot.com", "pin 44 Rama 1 Rd. false", "pin https://2-spot.com true",
+            "remove https://2-spot.com", "abc"), calls)
+    }
+
+    @Test fun topBarClearAndClose() {
+        rule.setContent { ClipboardTopBar(KeyboardColors.Dark, onClear = { calls += "clear" }, onClose = { calls += "close" }) }
+        rule.onNodeWithTag("clip:clear").performClick(); rule.onNodeWithTag("clip:close").performClick()
+        assertEquals(listOf("clear", "close"), calls)
+    }
+
+    @Test fun pasteChipInStrip() {
+        rule.setContent {
+            SuggestionStrip(
+                chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
+                onMic = {}, onUndo = {}, onRetry = {}, onSettings = {},
+                showClipboard = true, onClipboard = { calls += "open" },
+                pasteChip = "hello world", onPasteChip = { calls += "pasteChip" },
+            )
+        }
+        rule.onNodeWithTag("chip:paste").performClick(); rule.onNodeWithTag("clipboard").performClick()
+        assertEquals(listOf("pasteChip", "open"), calls)
+    }
+}

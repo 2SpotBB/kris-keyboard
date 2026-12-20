@@ -130,7 +130,48 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     private fun openEmoji() {
         fixer.dismiss()
+        clipOpen.value = false
         emoji.open()
+    }
+
+    // --- Clipboard history ---
+    private val clips by lazy { com.kris.keyboard.clipboard.ClipHistory.get(this) }
+    private val clipOpen = MutableStateFlow(false)
+    private val pasteOffer = MutableStateFlow<String?>(null)
+    private var offerJob: Job? = null
+    private val clipListener = android.content.ClipboardManager.OnPrimaryClipChangedListener { onClipChanged() }
+
+    private fun onClipChanged() {
+        val cm = getSystemService(android.content.ClipboardManager::class.java) ?: return
+        val clip = runCatching { cm.primaryClip }.getOrNull() ?: return
+        if (clip.itemCount == 0) return
+        val sensitive = clip.description?.extras?.getBoolean(android.content.ClipDescription.EXTRA_IS_SENSITIVE) == true
+        val field = controller.state.value.field
+        val text = com.kris.keyboard.clipboard.ClipFilter.accept(
+            runCatching { clip.getItemAt(0).text }.getOrNull(), sensitive,
+            inPasswordField = field == FieldKind.PASSWORD || field == FieldKind.PIN,
+        ) ?: return
+        lifecycleScope.launch(Dispatchers.IO) { clips.add(text) }
+        pasteOffer.value = text
+        offerJob?.cancel()
+        offerJob = lifecycleScope.launch {
+            kotlinx.coroutines.delay(PASTE_OFFER_MS)
+            if (pasteOffer.value == text) pasteOffer.value = null
+        }
+    }
+
+    private fun paste(text: String) {
+        haptic()
+        pasteOffer.value = null
+        clipOpen.value = false
+        controller.insert(text)
+        refreshSuggestions()
+    }
+
+    private fun openClipboard() {
+        fixer.dismiss()
+        emoji.close()
+        clipOpen.value = true
     }
 
     private fun openSettings() {
@@ -140,6 +181,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private fun onMic() {
         notice.value = null
         emoji.close()
+        clipOpen.value = false
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             startActivity(Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return
@@ -156,6 +198,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     private fun onKey(action: KeyAction) {
         notice.value = null
+        pasteOffer.value = null
         voice.dismissMessage()
         if (action == KeyAction.Emoji) { openEmoji(); return }
         controller.onKey(action)
@@ -209,6 +252,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             }
         }
         controller.shortcuts = { token -> shortcutStore.find(token)?.text }
+        getSystemService(android.content.ClipboardManager::class.java)?.addPrimaryClipChangedListener(clipListener)
         lifecycleScope.launch {
             val assist = withContext(Dispatchers.IO) { AssistHolder.load(this@KrisImeService) }
             controller.assist = assist
@@ -259,6 +303,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val sugg by suggestions.collectAsState()
                 val textThere by hasText.collectAsState()
                 val shortcut by shortcutHit.collectAsState()
+                val offer by pasteOffer.collectAsState()
                 val fixState by fixer.state.collectAsState()
                 val fixMode by fixer.mode.collectAsState()
                 val textField = state.field == FieldKind.TEXT
@@ -285,6 +330,35 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                         },
                         onKey = emoji::onSearchKey,
                         onHaptic = ::haptic,
+                    )
+                    return@screen
+                }
+                val clipboardOpen by clipOpen.collectAsState()
+                val canClip = state.field != FieldKind.PASSWORD && state.field != FieldKind.PIN
+                if (clipboardOpen && canClip && !listening && mode == EmojiSession.Mode.OFF) {
+                    val clipItems by clips.items.collectAsState()
+                    KeyboardView(
+                        layout = Layouts.get(state.layout),
+                        state = state,
+                        colors = colors,
+                        keyHeight = keyHeightDp.dp,
+                        letterSize = letterSp.sp,
+                        strip = {
+                            com.kris.keyboard.ui.ClipboardTopBar(colors,
+                                onClear = { lifecycleScope.launch(Dispatchers.IO) { clips.clearUnpinned() } },
+                                onClose = { clipOpen.value = false })
+                        },
+                        onKey = ::onKey,
+                        onHaptic = ::haptic,
+                        overlay = { h ->
+                            com.kris.keyboard.ui.ClipboardPanel(
+                                items = clipItems, colors = colors, height = h,
+                                onPaste = ::paste,
+                                onPin = { t, on -> lifecycleScope.launch(Dispatchers.IO) { clips.pin(t, on) } },
+                                onRemove = { t -> lifecycleScope.launch(Dispatchers.IO) { clips.remove(t) } },
+                                onAbc = { clipOpen.value = false },
+                            )
+                        },
                     )
                     return@screen
                 }
@@ -341,6 +415,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             onPick = ::onPick,
                             showFix = textField && textThere && !listening,
                             onFix = fixer::open,
+                            showClipboard = canClip && !listening,
+                            onClipboard = ::openClipboard,
+                            pasteChip = if (canClip) offer?.let(com.kris.keyboard.clipboard.ClipFilter::preview) else null,
+                            onPasteChip = { offer?.let(::paste) },
                         )
                     },
                     onKey = ::onKey,
@@ -380,12 +458,14 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         voice.cancel()
         fixer.dismiss()
         emoji.close()
+        clipOpen.value = false
         notice.value = null
         lifecycleScope.launch(Dispatchers.IO) { AssistHolder.userWords(this@KrisImeService).save() }
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE)
     }
 
     override fun onDestroy() {
+        getSystemService(android.content.ClipboardManager::class.java)?.removePrimaryClipChangedListener(clipListener)
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_DESTROY)
         store.clear()
         super.onDestroy()
@@ -393,5 +473,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     private fun haptic() {
         if (vibrate) keyboardView?.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+    }
+
+    private companion object {
+        /** How long the paste chip is offered after something is copied. */
+        const val PASTE_OFFER_MS = 90_000L
     }
 }

@@ -49,6 +49,11 @@ fun SuggestionStrip(
     onPick: (String) -> Unit = {},
     showFix: Boolean = false,
     onFix: () -> Unit = {},
+    showClipboard: Boolean = false,
+    onClipboard: () -> Unit = {},
+    /** Preview of text just copied; tapping the chip pastes it. */
+    pasteChip: String? = null,
+    onPasteChip: () -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -57,12 +62,28 @@ fun SuggestionStrip(
                 .clickable(onClick = onSettings),
             contentAlignment = Alignment.Center,
         ) { Icon(KeyIcons.Settings, null, tint = colors.hint, modifier = Modifier.size(22.dp)) }
+        if (showClipboard) Box(
+            Modifier.size(40.dp).neon(CircleShape, -1).testTag("clipboard")
+                .semantics { role = Role.Button; contentDescription = "Clipboard" }
+                .clickable(onClick = onClipboard),
+            contentAlignment = Alignment.Center,
+        ) { Icon(KeyIcons.Clipboard, null, tint = colors.hint, modifier = Modifier.size(21.dp)) }
         when {
             chip == VoiceChip.UNDO -> Chip(
                 if (tookMs == null) "Undo" else "Undo · %.1f s".format(java.util.Locale.US, tookMs / 1000.0),
                 "chip:undo", colors, onUndo,
             )
             chip == VoiceChip.RETRY -> Chip("Retry", "chip:retry", colors, onRetry)
+            pasteChip != null -> Box(
+                Modifier.testTag("chip:paste").background(colors.functionKey, RoundedCornerShape(17.dp)).neon(RoundedCornerShape(17.dp), -1)
+                    .semantics { role = Role.Button; contentDescription = "Paste $pasteChip" }
+                    .clickable(onClick = onPasteChip).padding(horizontal = 10.dp, vertical = 6.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(KeyIcons.Clipboard, null, tint = colors.text, modifier = Modifier.size(15.dp))
+                    Text(" $pasteChip", color = colors.text, fontSize = 14.sp, maxLines = 1)
+                }
+            }
             showFix -> Box(
                 Modifier.testTag("chip:fix").background(Color(0xFF2B3547), RoundedCornerShape(17.dp)).neon(RoundedCornerShape(17.dp), -1)
                     .semantics { role = Role.Button; contentDescription = "Fix spelling with Gemini" }
