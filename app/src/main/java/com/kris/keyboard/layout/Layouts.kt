@@ -12,13 +12,12 @@ object Layouts {
         KeySpec(c, KeyAction.Text(c), hint = hint, longPress = listOfNotNull(hint))
 
     /** Combining Thai mark: shown after a no-break space, commits the bare mark. */
-    private fun m(c: String) = KeySpec(NBSP + c, KeyAction.Text(c))
+    private fun m(c: String, hint: String? = null) =
+        KeySpec(NBSP + c, KeyAction.Text(c), hint = hint, longPress = listOfNotNull(hint))
 
     private fun fn(label: String, action: KeyAction, width: Float = 1f, style: KeyStyle = KeyStyle.Function) =
         KeySpec(label, action, width = width, style = style)
 
-    /** Empty, untappable cell; a label is drawn centred in it. */
-    private fun blank(label: String = "", width: Float = 1f) = KeySpec(label, KeyAction.None, width = width, style = KeyStyle.Blank)
     private val shift = fn("Shift", KeyAction.Shift)
     private val delete = fn("Delete", KeyAction.Delete)
 
@@ -40,7 +39,8 @@ object Layouts {
         LayoutId.TH,
         listOf(
             // ๆ moved up beside ภ and ฃ dropped (Kris); rows with fewer keys widen to fill the width.
-            listOf(blank("KKB v1", width = 2f), k("ๆ"), k("ภ", "4"), k("ถ", "5"), m("ุ"), m("ึ"),
+            // Ten keys fill the top row; hold one for the digit 1–0 in its corner.
+            listOf(k("ๆ", "1"), k("ภ", "2"), k("ถ", "3"), m("ุ", "4"), m("ึ", "5"),
                 k("ค", "6"), k("ต", "7"), k("จ", "8"), k("ข", "9"), k("ช", "0")),
             listOf(k("ไ"), m("ำ"), k("พ"), k("ะ"), m("ั"), m("ี"),
                 k("ร"), k("น"), k("ย"), k("บ"), k("ล")),

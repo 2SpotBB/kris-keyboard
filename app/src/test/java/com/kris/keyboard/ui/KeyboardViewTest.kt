@@ -4,6 +4,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -57,16 +58,17 @@ class KeyboardViewTest {
         assertEquals(listOf<KeyAction>(KeyAction.Text("ก")), actions)
     }
 
-    @Test fun kkbLabelIsShownAndIgnoresTaps() {
+    @Test fun noBlankCellOnTheThaiKeyboard() {
         show()
-        rule.onNodeWithText("KKB v1").assertExists()
-        rule.onAllNodesWithTag("blank")[0].performClick(); rule.waitForIdle()
-        assertTrue(actions.isEmpty())
+        rule.onAllNodesWithTag("blank").assertCountEquals(0)
+        rule.onNodeWithText("KKB v1").assertDoesNotExist()
     }
 
-    @Test fun blankKeysIgnoreTaps() {
-        show(); rule.onAllNodesWithTag("blank")[0].performClick(); rule.waitForIdle()
-        assertTrue(actions.isEmpty())
+    @Test fun holdingAThaiMarkKeyTypesItsDigit() {
+        show(); rule.onNodeWithTag("key:\u00A0ุ").performTouchInput { longClick(durationMillis = 800) }; rule.waitForIdle()
+        rule.onNodeWithTag("key:ๆ").performTouchInput { longClick(durationMillis = 800) }; rule.waitForIdle()
+        rule.onNodeWithTag("key:\u00A0ุ").performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text("4"), KeyAction.Text("1"), KeyAction.Text("ุ")), actions)
     }
 
     @Test fun longPressShowsDigitAndCommitsIt() {

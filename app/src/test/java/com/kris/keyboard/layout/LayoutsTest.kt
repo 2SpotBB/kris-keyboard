@@ -2,6 +2,7 @@ package com.kris.keyboard.layout
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LayoutsTest {
@@ -105,11 +106,17 @@ class LayoutsTest {
     @Test
     fun thaiTopRowHasMaiYamokLeftOfPhoSamphao() {
         val row = Layouts.get(LayoutId.TH).rows[0]
-        assertEquals("KKB v1", row[0].label)
-        assertEquals(2f, row[0].width, 0f)                    // one quiet blank where the three unused keys were
-        assertEquals(KeyAction.Text("ๆ"), row[1].action)
-        assertEquals(KeyAction.Text("ภ"), row[2].action)
-        assertEquals(12f, row.sumOf { it.width.toDouble() }.toFloat(), 0.001f)
+        assertEquals(KeyAction.Text("ๆ"), row[0].action)
+        assertEquals(KeyAction.Text("ภ"), row[1].action)
+    }
+
+    @Test
+    fun thaiTopRowFillsTheRowAndHoldsDigitsOneToZero() {
+        val row = Layouts.get(LayoutId.TH).rows[0]
+        assertEquals("ๆภถุึคตจขช".map { KeyAction.Text(it.toString()) }, row.map { it.action })
+        assertTrue(row.all { it.width == 1f && it.style == KeyStyle.Letter })   // no blank cell: ten equal keys
+        assertEquals("1234567890".map { it.toString() }, row.map { it.hint })
+        assertEquals("1234567890".map { listOf(it.toString()) }, row.map { it.longPress })
     }
 
     @Test
