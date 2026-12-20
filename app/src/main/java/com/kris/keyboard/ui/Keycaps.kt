@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shape
@@ -29,6 +30,7 @@ import com.kris.keyboard.layout.KeyStyle
 fun keyShape(style: KeyStyle, keycap: Keycap): Shape = when (keycap) {
     Keycap.APPLE -> RoundedCornerShape(6.dp)
     Keycap.MECHANICAL -> RoundedCornerShape(7.dp)
+    Keycap.KEYCAP_3D -> RoundedCornerShape(8.dp)
     Keycap.FLAT -> if (style == KeyStyle.Pill || style == KeyStyle.Enter) RoundedCornerShape(50) else RoundedCornerShape(9.dp)
 }
 
@@ -92,3 +94,49 @@ fun Modifier.appleKey(shape: Shape, fill: Color, shadow: Color): Modifier = this
         translate(top = 1.dp.toPx()) { drawOutline(shape.createOutline(size, layoutDirection, this), shadow) }
     }
     .background(fill, shape)
+
+/**
+ * A sculpted 3D gaming keycap: a big halo of the key's rainbow colour spilling out from underneath, shaded sloping
+ * sides, and a smaller top face that catches the light at its upper edge. Letters take the key's colour.
+ */
+fun Modifier.keycap3d(shape: Shape, row: Int, recolor: Boolean = true): Modifier = composed {
+    val ctx = LocalLighting.current
+    val centre = remember { FloatArray(1) { 0.5f } }
+    val glow = ctx?.lighting?.glow?.coerceIn(0, 10) ?: 4
+    fun colour(): Color = ctx?.let { Color.hsv(neonHue(centre[0], row, it.clock.phase.floatValue), 0.9f, 1f) } ?: Color.White
+    var m = this
+        .onGloballyPositioned { c ->
+            val rootWidth = c.findRootCoordinates().size.width.coerceAtLeast(1)
+            centre[0] = (c.positionInRoot().x + c.size.width / 2f) / rootWidth
+        }
+        .drawBehind {
+            val col = colour()
+            val body = shape.createOutline(size, layoutDirection, this)
+            // Light from underneath: wide soft rings that fill the gaps between keys, strongest at the bottom.
+            translate(top = 3.dp.toPx()) {
+                for (i in 7 downTo 1) {
+                    if (glow == 0) break
+                    drawOutline(body, col.copy(alpha = 0.075f * glow / 6f / (0.5f + i * 0.5f)), style = Stroke(width = (2f + i * glow * 0.6f).dp.toPx()))
+                }
+            }
+            // Sloping sides: lit a little on top, falling into shadow at the base; a faint coloured rim.
+            drawOutline(body, Brush.verticalGradient(listOf(Color(0xFF2C2C33), Color(0xFF09090B)), startY = 0f, endY = size.height))
+            drawOutline(body, col.copy(alpha = 0.30f), style = Stroke(width = 1.dp.toPx()))
+            // The top face: narrower and higher than the base, lighter at its upper edge.
+            val side = 3.5.dp.toPx()
+            val topGap = 2.dp.toPx()
+            val bottomGap = 7.dp.toPx()
+            val capSize = Size(size.width - side * 2, size.height - topGap - bottomGap)
+            val cap = RoundedCornerShape(6.dp).createOutline(capSize, layoutDirection, this)
+            translate(left = side, top = topGap) {
+                drawOutline(cap, Brush.verticalGradient(listOf(Color(0xFF34343C), Color(0xFF1A1A1F)), startY = 0f, endY = capSize.height))
+                drawOutline(cap, Color.White.copy(alpha = 0.10f), style = Stroke(width = 1.dp.toPx()))
+            }
+        }
+        .padding(bottom = 5.dp)
+    if (recolor && ctx != null) {
+        m = m.graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+            .drawWithContent { drawContent(); drawRect(colour(), blendMode = BlendMode.SrcIn) }
+    }
+    m
+}

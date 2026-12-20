@@ -318,10 +318,11 @@ fun ThemePicker(theme: ThemeMode, speed: Int, glow: Int, onTheme: (ThemeMode) ->
         listOf(
             ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark",
             ThemeMode.NEON to "Neon RGB", ThemeMode.APPLE_LIGHT to "Apple light", ThemeMode.APPLE_DARK to "Apple dark",
+            ThemeMode.NEON_3D to "Neon 3D",
         )
             .forEach { (mode, label) -> FilterChip(selected = theme == mode, onClick = { onTheme(mode) }, label = { Text(label) }) }
     }
-    if (theme == ThemeMode.NEON) {
+    if (theme == ThemeMode.NEON || theme == ThemeMode.NEON_3D) {
         Text("Rainbow lighting that flows across the keys. Runs only while the keyboard is open.",
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text("Lighting speed: $speed", fontSize = 14.sp)

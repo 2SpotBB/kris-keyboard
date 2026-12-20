@@ -306,13 +306,14 @@ fun KeyButton(
             Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).let { m ->
                 when (colors.keycap) {
                     Keycap.MECHANICAL -> m.mechanicalKey(shape, bg, lightRow, recolor = spec.action != KeyAction.Emoji)
+                    Keycap.KEYCAP_3D -> m.keycap3d(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
                     Keycap.APPLE -> m.appleKey(shape, bg, colors.keyShadow)
                     Keycap.FLAT -> m.background(bg, shape).neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
                 }
             },
             contentAlignment = Alignment.Center,
         ) {
-            KeyContent(spec, face, fg, shiftOn)
+            KeyContent(spec, face, fg, shiftOn, colors.boldLetters)
             spec.hint?.let {
                 Text(
                     it,
@@ -342,7 +343,7 @@ fun KeyButton(
 }
 
 @Composable
-private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean) {
+private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean, bold: Boolean = false) {
     when (spec.action) {
         KeyAction.Shift -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(if (shiftOn) KeyIcons.ShiftOn else KeyIcons.Shift, null, tint = fg, modifier = Modifier.size(24.dp))
@@ -360,7 +361,11 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
                 face.label,
                 color = if (spec.action == KeyAction.Space) fg.copy(alpha = 0.75f) else fg,
                 fontSize = if (small) 15.sp else face.letterSize,
-                fontWeight = if (spec.style == KeyStyle.Pill) FontWeight.Medium else FontWeight.Normal,
+                fontWeight = when {
+                    bold -> FontWeight.Bold
+                    spec.style == KeyStyle.Pill -> FontWeight.Medium
+                    else -> FontWeight.Normal
+                },
                 textAlign = TextAlign.Center,
                 maxLines = 1,
                 modifier = Modifier.wrapContentSize(),

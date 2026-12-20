@@ -287,7 +287,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val theme by prefs.theme.collectAsState(ThemeMode.SYSTEM)
                 val neonSpeed by prefs.neonSpeed.collectAsState(4)
                 val neonGlow by prefs.neonGlow.collectAsState(6)
-                val lighting = if (theme == ThemeMode.NEON) Lighting(neonSpeed, neonGlow) else null
+                val lighting = if (theme == ThemeMode.NEON || theme == ThemeMode.NEON_3D) Lighting(neonSpeed, neonGlow) else null
                 // Neon RGB: one lighting clock for the whole keyboard; it runs only while the keyboard is shown.
                 ProvideLighting(lighting, lightingClock) { screen(theme, lighting) }
             }

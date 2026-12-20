@@ -4,10 +4,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK, NEON, APPLE_LIGHT, APPLE_DARK }
+enum class ThemeMode { SYSTEM, LIGHT, DARK, NEON, APPLE_LIGHT, APPLE_DARK, NEON_3D }
 
 /** How a key is drawn: flat (Gboard-like), mechanical keycap (Neon RGB), or iPhone-style with a hairline shadow. */
-enum class Keycap { FLAT, MECHANICAL, APPLE }
+enum class Keycap { FLAT, MECHANICAL, APPLE, KEYCAP_3D }
 
 data class KeyboardColors(
     val board: Color,
@@ -25,6 +25,8 @@ data class KeyboardColors(
     val keycap: Keycap = Keycap.FLAT,
     /** Apple keys: the 1 dp shadow under each key. */
     val keyShadow: Color = Color.Transparent,
+    /** Heavier letters on the keys (Neon 3D). */
+    val boldLetters: Boolean = false,
 ) {
     companion object {
         val Dark = KeyboardColors(
@@ -53,6 +55,15 @@ data class KeyboardColors(
             popup = Color(0xFF16161C),
             lighting = Lighting(),
             keycap = Keycap.MECHANICAL,
+        )
+        /** Neon 3D: sculpted gaming keycaps with a shaded top and sides, lit from underneath by the flowing rainbow. */
+        val Neon3D = Neon.copy(
+            board = Color(0xFF030304),
+            letterKey = Color(0xFF1D1D22),
+            functionKey = Color(0xFF1D1D22),
+            enterKey = Color(0xFF1D1D22),
+            keycap = Keycap.KEYCAP_3D,
+            boldLetters = true,
         )
         /** iPhone keyboard, light: white keys on grey, grey function keys, a hairline shadow under each key. */
         val AppleLight = KeyboardColors(
@@ -106,5 +117,6 @@ fun keyboardColors(theme: ThemeMode): KeyboardColors = when (theme) {
     ThemeMode.NEON -> KeyboardColors.Neon
     ThemeMode.APPLE_LIGHT -> KeyboardColors.AppleLight
     ThemeMode.APPLE_DARK -> KeyboardColors.AppleDark
+    ThemeMode.NEON_3D -> KeyboardColors.Neon3D
     ThemeMode.SYSTEM -> if (isSystemInDarkTheme()) KeyboardColors.Dark else KeyboardColors.Light
 }

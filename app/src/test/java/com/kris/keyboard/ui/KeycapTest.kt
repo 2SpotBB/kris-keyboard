@@ -22,4 +22,11 @@ class KeycapTest {
         assertEquals(RoundedCornerShape(6.dp), keyShape(KeyStyle.Pill, Keycap.APPLE))
         assertEquals(RoundedCornerShape(7.dp), keyShape(KeyStyle.Pill, Keycap.MECHANICAL))
     }
+
+    @Test fun neon3d() {
+        assertEquals(Keycap.KEYCAP_3D, KeyboardColors.Neon3D.keycap)
+        assertEquals(true, KeyboardColors.Neon3D.lighting != null)
+        assertEquals(true, KeyboardColors.Neon3D.boldLetters)
+        assertEquals(RoundedCornerShape(8.dp), keyShape(KeyStyle.Pill, Keycap.KEYCAP_3D))
+    }
 }

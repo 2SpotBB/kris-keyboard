@@ -37,4 +37,12 @@ class ThemePickerTest {
         rule.onNodeWithText("Apple dark").performClick(); rule.waitForIdle()
         assertEquals(ThemeMode.APPLE_DARK, theme)
     }
+
+    @Test fun neon3dHasTheLightingSliders() {
+        var theme by mutableStateOf(ThemeMode.DARK)
+        rule.setContent { ThemePicker(theme, 4, 6, onTheme = { theme = it }, onSpeed = {}, onGlow = {}) }
+        rule.onNodeWithText("Neon 3D").performClick(); rule.waitForIdle()
+        assertEquals(ThemeMode.NEON_3D, theme)
+        rule.onNodeWithText("Lighting speed: 4").assertExists()
+    }
 }
