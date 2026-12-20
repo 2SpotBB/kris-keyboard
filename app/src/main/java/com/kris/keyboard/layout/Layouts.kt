@@ -22,18 +22,18 @@ object Layouts {
     private val shift = fn("Shift", KeyAction.Shift)
     private val delete = fn("Delete", KeyAction.Delete)
 
-    /** Every page's bottom row: the smiley opens emoji on a tap; comma has its own key beside the full stop. */
+    /** Every page's bottom row: the smiley opens emoji on a tap; @ has its own key; hold the full stop for a comma. */
     private fun bottomRow(first: KeySpec, spaceLabel: String) = listOf(
         first,
         KeySpec(EMOJI, KeyAction.Emoji, style = KeyStyle.Function),
         fn("Globe", KeyAction.SwitchLanguage),
         KeySpec(spaceLabel, KeyAction.Space, width = 3.9f),
-        fn(",", KeyAction.Text(",")),
-        fn(".", KeyAction.Text(".")),
+        fn("@", KeyAction.Text("@")),
+        fn(".", KeyAction.Text(".")).copy(hint = ",", longPress = listOf(",")),
         fn("Enter", KeyAction.Enter, 1.75f, KeyStyle.Enter),
     )
 
-    private fun letterBottomRow(spaceLabel: String) = bottomRow(fn("?123", KeyAction.ToSymbols, 1.75f, KeyStyle.Pill), spaceLabel)
+    private fun letterBottomRow(spaceLabel: String) = bottomRow(fn("!123", KeyAction.ToSymbols, 1.75f, KeyStyle.Pill), spaceLabel)
     private fun symbolBottomRow() = bottomRow(fn("ABC", KeyAction.ToLetters, 1.75f, KeyStyle.Pill), "space")
 
     private val th = KeyboardLayout(

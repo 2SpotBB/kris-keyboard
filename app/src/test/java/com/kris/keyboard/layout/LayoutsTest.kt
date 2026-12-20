@@ -84,13 +84,14 @@ class LayoutsTest {
     }
 
     @Test
-    fun englishBottomRowHasItsOwnCommaAndATapForEmoji() {
-        val bottom = Layouts.get(LayoutId.EN).rows.last().map { it.action }
+    fun englishBottomRowHasAtSignAndATapForEmoji() {
+        val bottom = Layouts.get(LayoutId.EN).rows.last()
         assertEquals(
             listOf(KeyAction.ToSymbols, KeyAction.Emoji, KeyAction.SwitchLanguage, KeyAction.Space,
-                KeyAction.Text(","), KeyAction.Text("."), KeyAction.Enter),
-            bottom,
+                KeyAction.Text("@"), KeyAction.Text("."), KeyAction.Enter),
+            bottom.map { it.action },
         )
+        assertEquals("!123", bottom.first().label)
     }
 
     @Test
@@ -121,11 +122,17 @@ class LayoutsTest {
     }
 
     @Test
-    fun everyBottomRowHasASmileyAndItsOwnComma() {
+    fun everyBottomRowHasAtSignAndFullStopWithCommaOnHold() {
         listOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT, LayoutId.SYMBOLS).forEach { id ->
-            val bottom = Layouts.get(id).rows.last().map { it.action }
-            assertEquals(id.toString(), KeyAction.Emoji, bottom[1])
-            assertEquals(id.toString(), listOf(KeyAction.Text(","), KeyAction.Text("."), KeyAction.Enter), bottom.takeLast(3))
+            val bottom = Layouts.get(id).rows.last()
+            assertEquals(id.toString(), KeyAction.Emoji, bottom[1].action)
+            assertEquals(id.toString(), listOf(KeyAction.Text("@"), KeyAction.Text("."), KeyAction.Enter), bottom.takeLast(3).map { it.action })
+            val stop = bottom[bottom.size - 2]
+            assertEquals(listOf(","), stop.longPress)
+            assertEquals(",", stop.hint)
+        }
+        listOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT).forEach { id ->
+            assertEquals("!123", Layouts.get(id).rows.last().first().label)
         }
     }
 }

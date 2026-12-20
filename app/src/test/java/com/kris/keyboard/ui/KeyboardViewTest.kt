@@ -241,4 +241,12 @@ class KeyboardViewTest {
         rule.waitForIdle()
         assertEquals(KeyAction.Text("l"), actions.last())
     }
+
+    @Test fun fullStopTapAndHoldForComma() {
+        show(layout = LayoutId.EN)
+        rule.onNodeWithTag("key:.").performClick(); rule.waitForIdle()
+        rule.onNodeWithTag("key:.").performTouchInput { longClick(durationMillis = 800) }; rule.waitForIdle()
+        rule.onNodeWithTag("key:@").performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Text("."), KeyAction.Text(","), KeyAction.Text("@")), actions)
+    }
 }
