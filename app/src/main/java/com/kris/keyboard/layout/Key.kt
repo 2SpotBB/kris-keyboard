@@ -32,6 +32,8 @@ data class KeySpec(
     val style: KeyStyle = KeyStyle.Letter,
     /** Sent instead of the key's action when the key is held (used when there's no long-press popup). */
     val holdAction: KeyAction? = null,
+    /** Empty space after the key, in key widths; it is drawn as a gap but taps there still go to this key. */
+    val padEnd: Float = 0f,
 )
 
 enum class LayoutId { EN, EN_SHIFT, TH, TH_SHIFT, NUMPAD, SYMBOLS }

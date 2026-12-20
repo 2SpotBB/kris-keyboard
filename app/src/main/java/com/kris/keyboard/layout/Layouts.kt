@@ -76,7 +76,8 @@ object Layouts {
                 // Number row, like Gboard's: hold a digit for the symbol above it on a PC keyboard.
                 "1234567890".mapIndexed { i, ch -> KeySpec(ch.toString(), KeyAction.Text(ch.toString()), longPress = listOf(shifted[i])) },
                 "qwertyuiop".map { k(c(it.toString())) },
-                "asdfghjkl".map { k(c(it.toString())) } + k("?"),
+                // ? is narrower, with a gap before it that still types l, so l is hard to miss.
+                "asdfghjk".map { k(c(it.toString())) } + k(c("l")).copy(padEnd = 0.25f) + k("?").copy(width = 0.75f),
                 listOf(fn("Shift", KeyAction.Shift, 1.5f)) +
                     "zxcvbnm".map { k(c(it.toString())) } +
                     fn("Delete", KeyAction.Delete, 1.5f),

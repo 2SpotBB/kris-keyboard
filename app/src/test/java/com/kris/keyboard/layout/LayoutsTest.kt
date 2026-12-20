@@ -46,7 +46,7 @@ class LayoutsTest {
             val layout = Layouts.get(id)
             layout.rows.dropLast(1).forEachIndexed { i, row ->
                 val inset = if (i == layout.insetRow) layout.rowInset * 2 else 0f
-                assertEquals(10f, row.sumOf { it.width.toDouble() }.toFloat() + inset, 0.001f)
+                assertEquals(10f, row.sumOf { (it.width + it.padEnd).toDouble() }.toFloat() + inset, 0.001f)
             }
         }
     }
@@ -70,6 +70,16 @@ class LayoutsTest {
             assertEquals(KeyAction.Text("?"), row.last().action)
             assertEquals(10, row.size)
             assertEquals(0f, Layouts.get(id).rowInset, 0f)      // 10 keys fill the row, like q-p
+        }
+    }
+
+    @Test
+    fun questionMarkIsNarrowerWithRoomBeforeIt() {
+        listOf(LayoutId.EN, LayoutId.EN_SHIFT).forEach { id ->
+            val row = Layouts.get(id).rows[2]
+            assertEquals(0.75f, row.last().width, 0f)
+            assertEquals(0.25f, row[8].padEnd, 0f)                // the gap after l belongs to l
+            assertEquals(10f, row.sumOf { (it.width + it.padEnd).toDouble() }.toFloat(), 0.001f)
         }
     }
 

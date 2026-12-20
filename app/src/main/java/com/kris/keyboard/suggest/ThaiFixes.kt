@@ -61,11 +61,11 @@ object Neighbours {
         val layout = Layouts.get(id)
         return layout.rows.dropLast(1).mapIndexed { r, row ->
             val inset = if (r == layout.insetRow) layout.rowInset.toDouble() else 0.0
-            val total = row.sumOf { it.width.toDouble() } + 2 * inset
+            val total = row.sumOf { (it.width + it.padEnd).toDouble() } + 2 * inset
             var left = inset
             row.map { k ->
                 val p = Placed((k.action as? KeyAction.Text)?.text, (left + k.width / 2) / total, k.width / total)
-                left += k.width
+                left += k.width + k.padEnd
                 p
             }
         }

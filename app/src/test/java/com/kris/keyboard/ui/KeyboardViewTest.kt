@@ -231,4 +231,14 @@ class KeyboardViewTest {
         assertEquals(KeyAction.SelectWordsBack(0), actions.filterIsInstance<KeyAction.SelectWordsBack>().last())
         assertEquals(KeyAction.DeleteSelectedWords, actions.last())
     }
+
+    @Test fun tapInTheGapAfterLTypesL() {
+        show(layout = LayoutId.EN)
+        val l = rule.onNodeWithTag("key:l").fetchSemanticsNode().boundsInRoot
+        val q = rule.onNodeWithTag("key:?").fetchSemanticsNode().boundsInRoot
+        assertTrue("? should be narrower than l's area", q.width < l.width * 0.7f)
+        rule.onNodeWithTag("key:l").performTouchInput { click(androidx.compose.ui.geometry.Offset(width - 3f, centerY)) }
+        rule.waitForIdle()
+        assertEquals(KeyAction.Text("l"), actions.last())
+    }
 }

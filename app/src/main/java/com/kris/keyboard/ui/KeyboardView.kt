@@ -65,7 +65,7 @@ fun KeyboardView(
                 val inset = if (rowIndex == layout.insetRow) layout.rowInset else 0f
                 row.forEachIndexed { i, spec ->
                     // An inset row's empty edges belong to its first and last keys.
-                    val extra = (if (i == 0) inset else 0f) + (if (i == row.lastIndex) inset else 0f)
+                    val extra = (if (i == 0) inset else 0f) + (if (i == row.lastIndex) inset else 0f) + spec.padEnd
                     KeyButton(
                         spec = spec,
                         face = KeyFace(faceLabel(spec, state), state.shift, letterSize),
@@ -79,6 +79,7 @@ fun KeyboardView(
                         lightRow = rowIndex,
                         keyAlign = when {
                             extra == 0f -> Alignment.Center
+                            spec.padEnd > 0f -> Alignment.CenterStart
                             i == 0 && row.size > 1 -> Alignment.CenterEnd
                             else -> Alignment.CenterStart
                         },
