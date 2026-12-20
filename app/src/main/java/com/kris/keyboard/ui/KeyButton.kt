@@ -115,6 +115,8 @@ data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF, va
 object KeyLook {
     /** Size of the small digit shown in a key's corner. */
     val HINT_SIZE = 12.sp
+    /** Size of the hold-for punctuation mark drawn beside a key's main mark. */
+    val MARK_HINT_SIZE = 18.sp
     /** Space between keys; it belongs to the keys' touch areas, so taps there still count. */
     val GAP_X = 4.dp
     val GAP_Y = 9.dp
@@ -314,8 +316,10 @@ fun KeyButton(
             },
             contentAlignment = Alignment.Center,
         ) {
-            KeyContent(spec, face, fg, shiftOn, colors.boldLetters)
-            spec.hint?.let {
+            KeyContent(spec, face, fg, shiftOn, colors.boldLetters, sideHint = spec.hint?.takeIf { it.none(Char::isLetterOrDigit) })
+            // A digit hint sits in the corner. A punctuation hint (the comma on the full-stop key) is drawn
+            // beside the main mark on the same baseline instead: up in the corner a comma reads as an apostrophe.
+            spec.hint?.takeIf { it.any(Char::isLetterOrDigit) }?.let {
                 Text(
                     it,
                     color = colors.hint,
@@ -344,7 +348,7 @@ fun KeyButton(
 }
 
 @Composable
-private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean, bold: Boolean = false) {
+private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean, bold: Boolean = false, sideHint: String? = null) {
     when (spec.action) {
         KeyAction.Shift -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(if (shiftOn) KeyIcons.ShiftOn else KeyIcons.Shift, null, tint = fg, modifier = Modifier.size(24.dp))
@@ -361,11 +365,29 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
             modifier = Modifier.size(22.dp).testTag("emoji:bb"),
         )
         else -> run {
+            if (KeyLabels.inkCentred(face.label)) {
+                // Thai marks and floating symbols: centred on the key by their drawn shape, marks enlarged.
+                val scale = KeyLabels.scale(face.label)
+                InkCentredLabel(
+                    face.label, fg, face.letterSize * scale, bold, Modifier.fillMaxSize(),
+                    minInk = if (scale > 1f) KeyLabels.MARK_MIN_INK else 0f,
+                )
+                return@run
+            }
+            if (sideHint != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(face.label, color = fg, fontSize = face.letterSize, maxLines = 1, modifier = Modifier.alignByBaseline(),
+                        fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal)
+                    Text(sideHint, color = fg.copy(alpha = 0.6f), fontSize = KeyLook.MARK_HINT_SIZE, maxLines = 1,
+                        modifier = Modifier.alignByBaseline().testTag("hint:$sideHint"))
+                }
+                return@run
+            }
             val small = spec.action == KeyAction.Space || spec.style == KeyStyle.Pill || face.label.length > 2
             Text(
                 face.label,
                 color = if (spec.action == KeyAction.Space) fg.copy(alpha = 0.75f) else fg,
-                fontSize = if (small) 15.sp else face.letterSize,
+                fontSize = if (small) 15.sp else face.letterSize * KeyLabels.scale(face.label),
                 fontWeight = when {
                     bold -> FontWeight.Bold
                     spec.style == KeyStyle.Pill -> FontWeight.Medium

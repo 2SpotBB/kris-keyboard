@@ -256,4 +256,14 @@ class KeyboardViewTest {
         rule.onNodeWithTag("key:emoji").performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
     }
+
+    @Test fun fullStopKeyShowsItsCommaOnBothKeyboards() {
+        show(layout = LayoutId.EN)
+        rule.onNodeWithTag("hint:,", useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun thaiFullStopKeyShowsItsComma() {
+        show(layout = LayoutId.TH)
+        rule.onNodeWithTag("hint:,", useUnmergedTree = true).assertExists()
+    }
 }
