@@ -164,6 +164,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
 
     // --- Suggestions, autocorrect, ✨ แก้ ---
     private val suggestions = MutableStateFlow(Suggestions.NONE)
+    private val shortcutHit = MutableStateFlow<String?>(null)
+    private val shortcutStore by lazy { com.kris.keyboard.shortcuts.ShortcutStore.get(this) }
     private val hasText = MutableStateFlow(false)
     private var suggestJob: Job? = null
     private val fixClient by lazy { GeminiFixClient(http).also { c -> c.onUsage = { u -> usage.recordFix(u) } } }
@@ -185,10 +187,12 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             }
             suggestions.value = s
             hasText.value = text
+            shortcutHit.value = controller.shortcutHere()
         }
     }
 
     private fun onPick(word: String) {
+        if (word == shortcutHit.value && controller.pickShortcut()) { refreshSuggestions(); return }
         controller.pickSuggestion(word)
         refreshSuggestions()
     }
@@ -204,6 +208,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                     .getOrElse { com.kris.keyboard.emoji.EmojiData(emptyList()) }
             }
         }
+        controller.shortcuts = { token -> shortcutStore.find(token)?.text }
         lifecycleScope.launch {
             val assist = withContext(Dispatchers.IO) { AssistHolder.load(this@KrisImeService) }
             controller.assist = assist
@@ -253,6 +258,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val note by notice.collectAsState()
                 val sugg by suggestions.collectAsState()
                 val textThere by hasText.collectAsState()
+                val shortcut by shortcutHit.collectAsState()
                 val fixState by fixer.state.collectAsState()
                 val fixMode by fixer.mode.collectAsState()
                 val textField = state.field == FieldKind.TEXT
@@ -331,7 +337,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             onUndo = voice::undo,
                             onRetry = voice::retry,
                             onSettings = ::openSettings,
-                            words = if (textField) sugg.words else emptyList(),
+                            words = (listOfNotNull(shortcut) + if (textField) sugg.words.filter { it != shortcut } else emptyList()).take(3),
                             onPick = ::onPick,
                             showFix = textField && textThere && !listening,
                             onFix = fixer::open,

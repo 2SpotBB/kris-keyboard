@@ -233,11 +233,17 @@ class SettingsActivity : ComponentActivity() {
                 SwitchRow("Autocorrect", "Fixes typos when you press space; Delete undoes", autocorrect) {
                     scope.launch { prefs.setAutocorrect(it) }
                 }
-                ModelPicker("✨ แก้ model", fixModelText, com.kris.keyboard.voice.Models::forFix, load = ::loadModels) { id ->
+                ModelPicker("✨ model (spelling fix, translate)", fixModelText, com.kris.keyboard.voice.Models::forFix, load = ::loadModels) { id ->
                     fixModelText = id
                     scope.launch { prefs.setFixModel(id) }
                     usage.setPricing(withFixPrice(usage.pricing, id))
                 }
+            }
+
+            Section("Shortcuts") {
+                val shortcuts = remember { com.kris.keyboard.shortcuts.ShortcutStore.get(this@SettingsActivity) }
+                val items by shortcuts.items.collectAsState()
+                ShortcutsSection(items, onSave = shortcuts::put, onRemove = shortcuts::remove)
             }
 
             Section("Usage") {

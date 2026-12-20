@@ -32,11 +32,39 @@ class KeyboardController(
     private var spaceFollowedLetter = false
 
     /** The last autocorrection, so Delete straight after it can put back what Kris typed. */
-    private data class Correction(val original: String, val corrected: String, val separator: String)
+    private data class Correction(val original: String, val corrected: String, val separator: String, val shortcut: Boolean = false)
     private var lastCorrection: Correction? = null
     private val rejected = HashSet<String>()
 
     private val assistOn: Boolean get() = assist != null && _state.value.field == FieldKind.TEXT
+
+    /** Looks up a text shortcut for a typed token; null when there is none. */
+    var shortcuts: ((String) -> String?)? = null
+    private val shortcutsOn: Boolean get() = _state.value.field in SHORTCUT_FIELDS
+
+    private fun shortcutToken(): String? {
+        if (!shortcutsOn || out.hasSelection()) return null
+        val token = out.textBeforeCursor(SHORTCUT_WINDOW).takeLastWhile { !it.isWhitespace() }
+        return token.takeIf { it.isNotEmpty() && it.length <= SHORTCUT_WINDOW - 1 && it !in rejected }
+    }
+
+    /** The expansion for the token at the cursor, to offer in the strip. */
+    fun shortcutHere(): String? = shortcutToken()?.let { t -> shortcuts?.invoke(t) }
+
+    /** Replaces the token at the cursor with its expansion and a space; Delete straight after undoes it. */
+    fun pickShortcut(): Boolean {
+        val token = shortcutToken() ?: return false
+        val text = shortcuts?.invoke(token) ?: return false
+        out.deleteChars(token.length)
+        out.commit(text)
+        out.commit(" ")
+        lastCorrection = Correction(token, text, " ", shortcut = true)
+        lastSpaceAt = Long.MIN_VALUE / 2
+        spaceFollowedLetter = false
+        if (_state.value.shift == ShiftState.ONCE) setShift(ShiftState.OFF)
+        maybeAutoCap()
+        return true
+    }
 
     /** Suggestions for the text before the cursor; empty where suggestions are off. */
     fun suggestions(): Suggestions =
@@ -121,8 +149,10 @@ class KeyboardController(
                     out.deleteChars(undo.corrected.length + undo.separator.length)
                     out.commit(undo.original)
                     rejected += undo.original
-                    assist?.unlearn(undo.corrected)
-                    assist?.learn(undo.original, null)
+                    if (!undo.shortcut) {
+                        assist?.unlearn(undo.corrected)
+                        assist?.learn(undo.original, null)
+                    }
                     return
                 }
                 if (!(out.hasSelection() && out.deleteSelection())) {
@@ -172,6 +202,8 @@ class KeyboardController(
     }
 
     private fun onSpace(s: KeyboardState) {
+        // A shortcut wins over autocorrect: the trigger is never "fixed" first.
+        if (pickShortcut()) return
         finishWord(" ")
         val t = now()
         val englishText = s.lang == Lang.EN && s.field == FieldKind.TEXT
@@ -231,6 +263,8 @@ class KeyboardController(
         const val DOUBLE_TAP_MS = 300L
         const val DOUBLE_SPACE_MS = 400L
         const val SLIDE_WINDOW = 1000
+        const val SHORTCUT_WINDOW = 24
+        val SHORTCUT_FIELDS = setOf(FieldKind.TEXT, FieldKind.EMAIL, FieldKind.URL)
         val SENTENCE_END = setOf("\n")
         val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":")
         val LETTER_LAYOUTS = setOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT)

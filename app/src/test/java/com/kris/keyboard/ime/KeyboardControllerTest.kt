@@ -168,3 +168,54 @@ class SlideEditTest {
         assertEquals("hello big world", out.toString())
     }
 }
+
+class ShortcutTypingTest {
+    private var now = 0L
+    private val out = FakeTextOutput()
+    private val c = KeyboardController(out, { now }).also {
+        it.shortcuts = { t -> mapOf("@@" to "me@mail.com", "addr" to "44 Rama 1 Rd.")[t.lowercase()] }
+    }
+    private fun type(s: String) = s.forEach { c.onKey(com.kris.keyboard.layout.KeyAction.Text(it.toString())); now += 100 }
+
+    @Test fun spaceExpandsTrigger() {
+        c.onStartInput(FieldKind.TEXT, true)
+        type("mail @@"); c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        assertEquals("mail me@mail.com ", out.toString())
+    }
+
+    @Test fun deleteRightAfterPutsTriggerBack() {
+        c.onStartInput(FieldKind.TEXT, true)
+        type("addr"); c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        c.onKey(com.kris.keyboard.layout.KeyAction.Delete)
+        assertEquals("addr", out.toString())
+        c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        assertEquals("addr ", out.toString())
+    }
+
+    @Test fun notInsideAWord() {
+        c.onStartInput(FieldKind.TEXT, true)
+        type("xaddr"); c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        assertEquals("xaddr ", out.toString())
+    }
+
+    @Test fun neverInPasswordFields() {
+        c.onStartInput(FieldKind.PASSWORD, true)
+        type("@@"); c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        assertEquals("@@ ", out.toString())
+    }
+
+    @Test fun worksInEmailFields() {
+        c.onStartInput(FieldKind.EMAIL, true)
+        type("@@"); c.onKey(com.kris.keyboard.layout.KeyAction.Space)
+        assertEquals("me@mail.com ", out.toString())
+    }
+
+    @Test fun offeredAsSuggestionAndPicked() {
+        c.onStartInput(FieldKind.TEXT, true)
+        type("@@")
+        assertEquals("me@mail.com", c.shortcutHere())
+        c.pickShortcut()
+        assertEquals("me@mail.com ", out.toString())
+        assertEquals(null, c.shortcutHere())
+    }
+}
