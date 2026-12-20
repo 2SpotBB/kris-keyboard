@@ -318,6 +318,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val textThere by hasText.collectAsState()
                 val shortcut by shortcutHit.collectAsState()
                 val offer by pasteOffer.collectAsState()
+                val quickAddress by prefs.quickAddress.collectAsState("")
+                val quickPayment by prefs.quickPayment.collectAsState("")
                 val fixState by fixer.state.collectAsState()
                 val fixMode by fixer.mode.collectAsState()
                 val textField = state.field == FieldKind.TEXT
@@ -433,6 +435,8 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             onClipboard = ::openClipboard,
                             pasteChip = if (canClip) offer?.let(com.kris.keyboard.clipboard.ClipFilter::preview) else null,
                             onPasteChip = { offer?.let(::paste) },
+                            quickAddress = quickAddress, quickPayment = quickPayment,
+                            onQuick = { t -> haptic(); controller.insert(t); refreshSuggestions() },
                         )
                     },
                     onKey = ::onKey,
@@ -453,7 +457,11 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         if (!restarting) emoji.close()
         selStart = info.initialSelStart
         selEnd = info.initialSelEnd
-        controller.onStartInput(fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty())
+        // Every newly opened field starts in English; 🌐 switches to Thai.
+        controller.onStartInput(
+            fieldKindOf(info.inputType), startOfField = output.textBeforeCursor(1).isEmpty(),
+            lang = if (restarting) null else Lang.EN,
+        )
         refreshSuggestions()
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
     }

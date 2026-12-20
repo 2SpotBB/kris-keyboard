@@ -113,8 +113,9 @@ class KeyboardController(
     private fun previousWord(text: String): String? =
         text.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() }
 
-    fun onStartInput(field: FieldKind, startOfField: Boolean) {
-        val s = _state.value
+    /** A field opened; [lang] (when given) is the language to start in, otherwise the current one stays. */
+    fun onStartInput(field: FieldKind, startOfField: Boolean, lang: Lang? = null) {
+        val s = _state.value.let { if (lang != null) it.copy(lang = lang) else it }
         val numeric = field == FieldKind.NUMBER || field == FieldKind.PHONE || field == FieldKind.PIN
         lastSpaceAt = Long.MIN_VALUE / 2
         lastCorrection = null

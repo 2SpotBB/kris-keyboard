@@ -69,4 +69,12 @@ class PrefsTest {
         assertEquals("gemini-transcribe-live-1", prefs.liveModel.first())
         prefs.setLiveModel(""); assertEquals("gemini-3.5-transcribe-live", prefs.liveModel.first())
     }
+
+    @Test fun quickButtons() = scope.runTest {
+        assertEquals("1 Example Road", prefs.quickAddress.first())
+        assertEquals("", prefs.quickPayment.first())
+        prefs.setQuickPayment(" 123-4-56789-0 "); prefs.setQuickAddress("")
+        assertEquals("123-4-56789-0", prefs.quickPayment.first())
+        assertEquals("", prefs.quickAddress.first())
+    }
 }

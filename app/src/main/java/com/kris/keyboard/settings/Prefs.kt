@@ -32,6 +32,11 @@ class Prefs(private val store: DataStore<Preferences>) {
     val autocorrect: Flow<Boolean> = store.data.map { it[AUTOCORRECT] ?: true }
     val fixModel: Flow<String> = store.data.map { it[FIX_MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_FIX_MODEL }
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
+    /** Quick buttons in the strip: one tap types these. Empty hides the button. */
+    val quickAddress: Flow<String> = store.data.map { it[QUICK_ADDRESS] ?: DEFAULT_ADDRESS }
+    val quickPayment: Flow<String> = store.data.map { it[QUICK_PAYMENT] ?: "" }
+    suspend fun setQuickAddress(v: String) = store.edit { it[QUICK_ADDRESS] = v.trim() }
+    suspend fun setQuickPayment(v: String) = store.edit { it[QUICK_PAYMENT] = v.trim() }
     /** Live dictation: words appear while speaking (Gemini Live API). */
     val liveDictation: Flow<Boolean> = store.data.map { it[LIVE] ?: true }
     val liveModel: Flow<String> = store.data.map { it[LIVE_MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_LIVE_MODEL }
@@ -67,6 +72,9 @@ class Prefs(private val store: DataStore<Preferences>) {
         const val MAX_KEY_HEIGHT = 56
         const val DEFAULT_FIX_MODEL = "gemini-3.5-flash-lite"
         const val DEFAULT_LIVE_MODEL = "gemini-3.5-transcribe-live"
+        const val DEFAULT_ADDRESS = "1 Example Road"
+        private val QUICK_ADDRESS = stringPreferencesKey("quick_address")
+        private val QUICK_PAYMENT = stringPreferencesKey("quick_payment")
         private val LIVE = booleanPreferencesKey("live_dictation")
         private val LIVE_MODEL = stringPreferencesKey("live_model")
         private val AUTOCORRECT = booleanPreferencesKey("autocorrect")

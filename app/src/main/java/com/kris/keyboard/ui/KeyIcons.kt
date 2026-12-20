@@ -52,6 +52,7 @@ object KeyIcons {
         "M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5h.01M15 9.5h.01",
     )
 
+    val Home = icon("home", "M4 11l8-6.5 8 6.5", "M6 9.5V20h12V9.5", "M10 20v-5h4v5")
     val Clipboard = icon("clipboard", "M9 3.5h6v3H9z", "M8.5 5H6v15.5h12V5h-2.5", "M9 11h6M9 15h4")
     val Pin = icon("pin", "M9 4h6l-1 6 3 3H7l3-3zM12 13v7")
     val Recent = icon("recent", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0", "M12 7v5l3 2")

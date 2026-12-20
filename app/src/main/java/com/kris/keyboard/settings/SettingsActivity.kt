@@ -261,6 +261,22 @@ class SettingsActivity : ComponentActivity() {
                 ShortcutsSection(items, onSave = shortcuts::put, onRemove = shortcuts::remove)
             }
 
+            Section("Quick buttons") {
+                Text("🏠 and $ sit next to 📋 in the keyboard; one tap types this text. Leave one empty to hide it.", fontSize = 13.sp)
+                var address by remember { mutableStateOf<String?>(null) }
+                var payment by remember { mutableStateOf<String?>(null) }
+                LaunchedEffect(Unit) { address = prefs.quickAddress.first(); payment = prefs.quickPayment.first() }
+                OutlinedTextField(
+                    value = address ?: "", onValueChange = { v -> address = v; scope.launch { prefs.setQuickAddress(v) } },
+                    label = { Text("🏠 Address") }, modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = payment ?: "", onValueChange = { v -> payment = v; scope.launch { prefs.setQuickPayment(v) } },
+                    label = { Text("$ Payment number (bank account or PromptPay)") }, singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
             Section("Usage") {
                 UsageCard(
                     store = usage,

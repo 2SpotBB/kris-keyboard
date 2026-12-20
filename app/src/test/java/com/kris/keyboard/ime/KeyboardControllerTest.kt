@@ -219,3 +219,25 @@ class ShortcutTypingTest {
         assertEquals(null, c.shortcutHere())
     }
 }
+
+class StartLanguageTest {
+    private val out = FakeTextOutput()
+    private val c = KeyboardController(out, { 0L })
+
+    @Test fun newFieldStartsInEnglish() {
+        c.onStartInput(FieldKind.TEXT, true, lang = Lang.EN)
+        assertEquals(Lang.EN, c.state.value.lang)
+        c.onKey(com.kris.keyboard.layout.KeyAction.SwitchLanguage)
+        assertEquals(Lang.TH, c.state.value.lang)
+        c.onStartInput(FieldKind.TEXT, true, lang = Lang.EN)
+        assertEquals(Lang.EN, c.state.value.lang)
+        assertEquals(com.kris.keyboard.layout.LayoutId.EN_SHIFT, c.state.value.layout)
+    }
+
+    @Test fun restartKeepsTheLanguage() {
+        c.onStartInput(FieldKind.TEXT, true, lang = Lang.EN)
+        c.onKey(com.kris.keyboard.layout.KeyAction.SwitchLanguage)
+        c.onStartInput(FieldKind.TEXT, false)
+        assertEquals(Lang.TH, c.state.value.lang)
+    }
+}

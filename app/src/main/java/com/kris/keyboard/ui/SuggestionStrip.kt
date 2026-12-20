@@ -54,6 +54,10 @@ fun SuggestionStrip(
     /** Preview of text just copied; tapping the chip pastes it. */
     pasteChip: String? = null,
     onPasteChip: () -> Unit = {},
+    /** Quick buttons: tapping types the text; null or blank hides the button. */
+    quickAddress: String? = null,
+    quickPayment: String? = null,
+    onQuick: (String) -> Unit = {},
 ) {
     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -68,6 +72,18 @@ fun SuggestionStrip(
                 .clickable(onClick = onClipboard),
             contentAlignment = Alignment.Center,
         ) { Icon(KeyIcons.Clipboard, null, tint = colors.hint, modifier = Modifier.size(21.dp)) }
+        if (showClipboard && !quickAddress.isNullOrBlank()) Box(
+            Modifier.size(40.dp).neon(CircleShape, -1).testTag("quick:address")
+                .semantics { role = Role.Button; contentDescription = "Type address" }
+                .clickable { onQuick(quickAddress) },
+            contentAlignment = Alignment.Center,
+        ) { Icon(KeyIcons.Home, null, tint = colors.hint, modifier = Modifier.size(21.dp)) }
+        if (showClipboard && !quickPayment.isNullOrBlank()) Box(
+            Modifier.size(40.dp).neon(CircleShape, -1).testTag("quick:pay")
+                .semantics { role = Role.Button; contentDescription = "Type payment number" }
+                .clickable { onQuick(quickPayment) },
+            contentAlignment = Alignment.Center,
+        ) { Text("$", color = colors.hint, fontSize = 19.sp, fontWeight = FontWeight.Medium) }
         when {
             chip == VoiceChip.UNDO -> Chip(
                 if (tookMs == null) "Undo" else "Undo · %.1f s".format(java.util.Locale.US, tookMs / 1000.0),

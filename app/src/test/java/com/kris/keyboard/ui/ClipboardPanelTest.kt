@@ -63,4 +63,28 @@ class ClipboardPanelTest {
         rule.onNodeWithTag("chip:paste").performClick(); rule.onNodeWithTag("clipboard").performClick()
         assertEquals(listOf("pasteChip", "open"), calls)
     }
+
+    @Test fun quickButtonsTypeTheirText() {
+        rule.setContent {
+            SuggestionStrip(
+                chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
+                onMic = {}, onUndo = {}, onRetry = {}, onSettings = {},
+                showClipboard = true, quickAddress = "44 Rama 1", quickPayment = "123-4",
+                onQuick = { calls += it },
+            )
+        }
+        rule.onNodeWithTag("quick:address").performClick(); rule.onNodeWithTag("quick:pay").performClick()
+        assertEquals(listOf("44 Rama 1", "123-4"), calls)
+    }
+
+    @Test fun emptyQuickButtonsAreHidden() {
+        rule.setContent {
+            SuggestionStrip(
+                chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
+                onMic = {}, onUndo = {}, onRetry = {}, onSettings = {},
+                showClipboard = true, quickAddress = "", quickPayment = null,
+            )
+        }
+        rule.onNodeWithTag("quick:address").assertDoesNotExist(); rule.onNodeWithTag("quick:pay").assertDoesNotExist()
+    }
 }
