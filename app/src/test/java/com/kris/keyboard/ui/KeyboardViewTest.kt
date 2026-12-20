@@ -249,4 +249,11 @@ class KeyboardViewTest {
         rule.onNodeWithTag("key:@").performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Text("."), KeyAction.Text(","), KeyAction.Text("@")), actions)
     }
+
+    @Test fun emojiKeyShowsBloodyBunny() {
+        show(layout = LayoutId.EN)
+        rule.onNodeWithTag("emoji:bb", useUnmergedTree = true).assertExists()
+        rule.onNodeWithTag("key:emoji").performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
+    }
 }

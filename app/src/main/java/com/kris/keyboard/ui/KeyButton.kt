@@ -355,7 +355,11 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
         KeyAction.Delete -> Icon(KeyIcons.Delete, null, tint = fg, modifier = Modifier.size(24.dp))
         KeyAction.SwitchLanguage -> Icon(KeyIcons.Globe, null, tint = fg, modifier = Modifier.size(22.dp))
         KeyAction.Enter -> Icon(KeyIcons.Enter, null, tint = fg, modifier = Modifier.size(24.dp))
-        KeyAction.Emoji -> Text("\uD83D\uDE42", fontSize = 22.sp)   // 🙂 drawn by the phone's emoji font
+        // Bloody Bunny (2Spot's own character) instead of a smiley; it keeps its colours in every theme.
+        KeyAction.Emoji -> androidx.compose.foundation.Image(
+            androidx.compose.ui.res.painterResource(com.kris.keyboard.R.drawable.bb_key), null,
+            modifier = Modifier.size(30.dp).testTag("emoji:bb"),
+        )
         else -> run {
             val small = spec.action == KeyAction.Space || spec.style == KeyStyle.Pill || face.label.length > 2
             Text(
