@@ -315,7 +315,10 @@ fun ThemePicker(theme: ThemeMode, speed: Int, glow: Int, onTheme: (ThemeMode) ->
     androidx.compose.foundation.layout.FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        listOf(ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark", ThemeMode.NEON to "Neon RGB")
+        listOf(
+            ThemeMode.SYSTEM to "Follow system", ThemeMode.LIGHT to "Light", ThemeMode.DARK to "Dark",
+            ThemeMode.NEON to "Neon RGB", ThemeMode.APPLE_LIGHT to "Apple light", ThemeMode.APPLE_DARK to "Apple dark",
+        )
             .forEach { (mode, label) -> FilterChip(selected = theme == mode, onClick = { onTheme(mode) }, label = { Text(label) }) }
     }
     if (theme == ThemeMode.NEON) {

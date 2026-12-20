@@ -166,7 +166,7 @@ fun KeyButton(
         spec.style == KeyStyle.Enter -> colors.enterIcon
         else -> colors.text
     }
-    val shape = if (spec.style == KeyStyle.Pill || spec.style == KeyStyle.Enter) RoundedCornerShape(50) else RoundedCornerShape(9.dp)
+    val shape = keyShape(spec.style, colors.keycap)
 
     Box(
         modifier
@@ -303,8 +303,13 @@ fun KeyButton(
         contentAlignment = keyAlign,
     ) {
         Box(
-            Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).background(bg, shape)
-                .neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji),
+            Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).let { m ->
+                when (colors.keycap) {
+                    Keycap.MECHANICAL -> m.mechanicalKey(shape, bg, lightRow, recolor = spec.action != KeyAction.Emoji)
+                    Keycap.APPLE -> m.appleKey(shape, bg, colors.keyShadow)
+                    Keycap.FLAT -> m.background(bg, shape).neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
+                }
+            },
             contentAlignment = Alignment.Center,
         ) {
             KeyContent(spec, face, fg, shiftOn)

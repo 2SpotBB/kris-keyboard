@@ -28,4 +28,13 @@ class ThemePickerTest {
         rule.onNodeWithText("Lighting speed: 4").assertExists()
         rule.onNodeWithText("Glow: 6").assertExists()
     }
+
+    @Test fun appleThemesAreOffered() {
+        var theme by mutableStateOf(ThemeMode.DARK)
+        rule.setContent { ThemePicker(theme, 4, 6, onTheme = { theme = it }, onSpeed = {}, onGlow = {}) }
+        rule.onNodeWithText("Apple light").performClick(); rule.waitForIdle()
+        assertEquals(ThemeMode.APPLE_LIGHT, theme)
+        rule.onNodeWithText("Apple dark").performClick(); rule.waitForIdle()
+        assertEquals(ThemeMode.APPLE_DARK, theme)
+    }
 }

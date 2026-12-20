@@ -4,7 +4,10 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK, NEON }
+enum class ThemeMode { SYSTEM, LIGHT, DARK, NEON, APPLE_LIGHT, APPLE_DARK }
+
+/** How a key is drawn: flat (Gboard-like), mechanical keycap (Neon RGB), or iPhone-style with a hairline shadow. */
+enum class Keycap { FLAT, MECHANICAL, APPLE }
 
 data class KeyboardColors(
     val board: Color,
@@ -19,6 +22,9 @@ data class KeyboardColors(
     val popup: Color,
     /** Animated lighting (Neon RGB); null for the plain themes. */
     val lighting: Lighting? = null,
+    val keycap: Keycap = Keycap.FLAT,
+    /** Apple keys: the 1 dp shadow under each key. */
+    val keyShadow: Color = Color.Transparent,
 ) {
     companion object {
         val Dark = KeyboardColors(
@@ -33,12 +39,12 @@ data class KeyboardColors(
             shiftOnIcon = Color(0xFF0B1D3A),
             popup = Color(0xFF4A4C52),
         )
-        /** Neon RGB: black keys with glowing rainbow outlines and letters; the colours come from [lighting]. */
+        /** Neon RGB: dark mechanical keycaps lit from below in a flowing rainbow; the colours come from [lighting]. */
         val Neon = KeyboardColors(
             board = Color(0xFF050507),
-            letterKey = Color(0xFF0C0C10),
-            functionKey = Color(0xFF0C0C10),
-            enterKey = Color(0xFF0C0C10),
+            letterKey = Color(0xFF17171D),
+            functionKey = Color(0xFF17171D),
+            enterKey = Color(0xFF17171D),
             enterIcon = Color.White,
             text = Color.White,
             hint = Color(0xFF9A9AA6),
@@ -46,6 +52,37 @@ data class KeyboardColors(
             shiftOnIcon = Color.White,
             popup = Color(0xFF16161C),
             lighting = Lighting(),
+            keycap = Keycap.MECHANICAL,
+        )
+        /** iPhone keyboard, light: white keys on grey, grey function keys, a hairline shadow under each key. */
+        val AppleLight = KeyboardColors(
+            board = Color(0xFFD1D3D9),
+            letterKey = Color(0xFFFFFFFF),
+            functionKey = Color(0xFFABB0BA),
+            enterKey = Color(0xFFABB0BA),
+            enterIcon = Color(0xFF000000),
+            text = Color(0xFF000000),
+            hint = Color(0xFF6B6E75),
+            shiftOnKey = Color(0xFFFFFFFF),
+            shiftOnIcon = Color(0xFF000000),
+            popup = Color(0xFFFFFFFF),
+            keycap = Keycap.APPLE,
+            keyShadow = Color(0xFF898A8D),
+        )
+        /** iPhone keyboard, dark. */
+        val AppleDark = KeyboardColors(
+            board = Color(0xFF2B2B2D),
+            letterKey = Color(0xFF6B6B6E),
+            functionKey = Color(0xFF464648),
+            enterKey = Color(0xFF464648),
+            enterIcon = Color(0xFFFFFFFF),
+            text = Color(0xFFFFFFFF),
+            hint = Color(0xFFB4B4B9),
+            shiftOnKey = Color(0xFFFFFFFF),
+            shiftOnIcon = Color(0xFF000000),
+            popup = Color(0xFF6B6B6E),
+            keycap = Keycap.APPLE,
+            keyShadow = Color(0xFF000000),
         )
         val Light = KeyboardColors(
             board = Color(0xFFEEF0F3),
@@ -67,5 +104,7 @@ fun keyboardColors(theme: ThemeMode): KeyboardColors = when (theme) {
     ThemeMode.LIGHT -> KeyboardColors.Light
     ThemeMode.DARK -> KeyboardColors.Dark
     ThemeMode.NEON -> KeyboardColors.Neon
+    ThemeMode.APPLE_LIGHT -> KeyboardColors.AppleLight
+    ThemeMode.APPLE_DARK -> KeyboardColors.AppleDark
     ThemeMode.SYSTEM -> if (isSystemInDarkTheme()) KeyboardColors.Dark else KeyboardColors.Light
 }
