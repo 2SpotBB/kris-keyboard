@@ -235,7 +235,7 @@ Wiring: `onCreateInputView` returns a `ComposeView` whose window tree gets a `Li
 **Interfaces:**
 - Produces:
   - `enum class ThemeMode { SYSTEM, LIGHT, DARK }`
-  - `class Prefs(context: Context)` exposing flows and setters for: `theme` (SYSTEM), `keyHeightDp` (46, clamped 40–56), `vibrate` (true), `nextWord` (true), `cleanUpSpeech` (true), `model` (`"gemini-3.5-transcribe"`), `vocabulary: List<String>` (`Example`).
+  - `class Prefs(context: Context)` exposing flows and setters for: `theme` (SYSTEM), `keyHeightDp` (46, clamped 40–56), `vibrate` (true), `nextWord` (true), `cleanUpSpeech` (true), `model` (`"gemini-3.5-transcribe"`), `vocabulary: List<String>` (empty by default since 0.8.2).
   - `interface KeyProvider { fun key(): javax.crypto.SecretKey }`; `class AndroidKeystoreProvider : KeyProvider` (alias `kris_gemini_key`, AES-256-GCM, created on first use).
   - `class SecureKeyStore(private val prefs: Prefs, private val keys: KeyProvider)` with `suspend fun save(apiKey: String)`, `suspend fun load(): String?`, `suspend fun clear()`; stores Base64 of 12-byte IV + ciphertext.
 
