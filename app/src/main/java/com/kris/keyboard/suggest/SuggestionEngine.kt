@@ -39,6 +39,19 @@ class SuggestionEngine(
     }
 
     /** The word being typed: cheap, for replacing it with a picked suggestion. */
+    /** Breaks a token into words, peeling Thai words off its end; other text stays one word. */
+    fun split(token: String): List<String> {
+        val parts = ArrayDeque<String>()
+        var rest = token
+        while (rest.isNotEmpty()) {
+            val p = segmenter.currentPiece(rest)
+            if (p.isEmpty() || p.length == rest.length) { parts.addFirst(rest); break }
+            parts.addFirst(p)
+            rest = rest.dropLast(p.length)
+        }
+        return parts.toList()
+    }
+
     fun piece(before: String, lang: Lang): String =
         if (lang == Lang.EN) englishToken(before) else segmenter.currentPiece(before)
 

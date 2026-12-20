@@ -26,5 +26,15 @@ open class FakeTextOutput(initial: String = "") : TextOutput {
     open fun before(max: Int): String = text.substring((selStart - max).coerceAtLeast(0), selStart)
     override fun textBeforeCursor(max: Int): String = before(max)
     override fun hasSelection() = selStart != selEnd
+    var cursorMoves = 0
+    override fun moveCursor(by: Int) {
+        cursorMoves += by
+        val p = ((if (by < 0) selStart else selEnd) + by).coerceIn(0, text.length)
+        selStart = p; selEnd = p
+    }
+    override fun selectBack(chars: Int): Boolean {
+        selStart = (selEnd - chars).coerceAtLeast(0)
+        return true
+    }
     override fun toString() = text.toString()
 }

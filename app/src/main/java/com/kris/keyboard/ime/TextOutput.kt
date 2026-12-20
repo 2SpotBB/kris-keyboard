@@ -11,4 +11,8 @@ interface TextOutput {
     fun sendBackspace()
     fun textBeforeCursor(max: Int): String
     fun hasSelection(): Boolean
+    /** Moves the cursor [by] characters (negative = left), like arrow keys. */
+    fun moveCursor(by: Int) {}
+    /** Selects the [chars] characters before the cursor's anchor end; 0 clears. False when the field can't. */
+    fun selectBack(chars: Int): Boolean = false
 }

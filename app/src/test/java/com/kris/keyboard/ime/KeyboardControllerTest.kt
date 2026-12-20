@@ -123,3 +123,48 @@ class KeyboardControllerTest {
         assertEquals("Hi ", out.text.toString())
     }
 }
+
+class SlideEditTest {
+    private val out = FakeTextOutput("hello big world")
+    private val c = KeyboardController(out, { 0L })
+
+    @Test fun moveCursorLeftAndRight() {
+        c.onKey(com.kris.keyboard.layout.KeyAction.MoveCursor(-3))
+        assertEquals(12, out.selStart)
+        c.onKey(com.kris.keyboard.layout.KeyAction.MoveCursor(1))
+        assertEquals(13, out.selStart)
+    }
+
+    @Test fun slideSelectsWordsBackThenDeletes() {
+        c.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(1))
+        assertEquals(10 to 15, out.selStart to out.selEnd)
+        c.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(2))
+        assertEquals(6 to 15, out.selStart to out.selEnd)
+        c.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(1))
+        assertEquals(10 to 15, out.selStart to out.selEnd)
+        c.onKey(com.kris.keyboard.layout.KeyAction.DeleteSelectedWords)
+        assertEquals("hello big ", out.toString())
+        assertEquals(10 to 10, out.selStart to out.selEnd)
+    }
+
+    @Test fun releaseAtZeroDeletesNothing() {
+        c.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(1))
+        c.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(0))
+        c.onKey(com.kris.keyboard.layout.KeyAction.DeleteSelectedWords)
+        assertEquals("hello big world", out.toString())
+        assertEquals(15 to 15, out.selStart to out.selEnd)
+    }
+
+    @Test fun fieldThatCannotSelectStillDeletesWords() {
+        val blind = object : FakeTextOutput("one two") { override fun selectBack(chars: Int) = false }
+        val k = KeyboardController(blind, { 0L })
+        k.onKey(com.kris.keyboard.layout.KeyAction.SelectWordsBack(1))
+        k.onKey(com.kris.keyboard.layout.KeyAction.DeleteSelectedWords)
+        assertEquals("one ", blind.toString())
+    }
+
+    @Test fun deleteWithoutSlideIsIgnored() {
+        c.onKey(com.kris.keyboard.layout.KeyAction.DeleteSelectedWords)
+        assertEquals("hello big world", out.toString())
+    }
+}

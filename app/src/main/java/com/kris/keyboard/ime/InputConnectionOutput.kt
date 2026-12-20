@@ -9,7 +9,25 @@ class InputConnectionOutput(
     private val ic: () -> InputConnection?,
     private val editorInfo: () -> EditorInfo?,
     private val selection: () -> Boolean? = { null },
+    /** Where the cursor (or the selection's end) is, from cursor updates; -1 when unknown. */
+    private val cursorEnd: () -> Int = { -1 },
 ) : TextOutput {
+
+    override fun moveCursor(by: Int) {
+        val c = ic() ?: return
+        val code = if (by < 0) KeyEvent.KEYCODE_DPAD_LEFT else KeyEvent.KEYCODE_DPAD_RIGHT
+        repeat(kotlin.math.abs(by)) {
+            c.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code))
+            c.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
+        }
+    }
+
+    override fun selectBack(chars: Int): Boolean {
+        val c = ic() ?: return false
+        val end = cursorEnd()
+        if (end < 0) return false
+        return c.setSelection((end - chars).coerceAtLeast(0), end)
+    }
 
     override fun sendBackspace() {
         val c = ic() ?: return

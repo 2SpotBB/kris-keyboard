@@ -142,8 +142,33 @@ class KeyboardController(
             KeyAction.MoreSymbols ->
                 set(s.copy(layout = if (s.layout == LayoutId.SYMBOLS) LayoutId.NUMPAD else LayoutId.SYMBOLS))
             KeyAction.ToLetters -> set(s.copy(layout = letters(s.lang, ShiftState.OFF), shift = ShiftState.OFF))
+            is KeyAction.MoveCursor -> { lastCorrection = null; out.moveCursor(action.by) }
+            is KeyAction.SelectWordsBack -> selectWords(action.count)
+            KeyAction.DeleteSelectedWords -> deleteSlideWords()
             KeyAction.Emoji, KeyAction.Mic, KeyAction.None -> Unit
         }
+    }
+
+    // --- Delete slide: select words back while sliding, delete them on release ---
+    private var slideBefore: String? = null
+    private var slideChars = 0
+
+    private fun selectWords(count: Int) {
+        val before = slideBefore ?: if (out.hasSelection()) return else out.textBeforeCursor(SLIDE_WINDOW).also { slideBefore = it }
+        slideChars = TextEdits.wordsBack(before, count) { token -> assist?.split(token) ?: listOf(token) }
+        out.selectBack(slideChars)
+    }
+
+    private fun deleteSlideWords() {
+        val chars = slideChars
+        if (slideBefore == null) return
+        slideBefore = null
+        slideChars = 0
+        lastCorrection = null
+        // Collapse the preview selection at its end first, so the delete is exact whatever the app reports.
+        out.selectBack(0)
+        out.deleteChars(chars)
+        maybeAutoCap()
     }
 
     private fun onSpace(s: KeyboardState) {
@@ -205,6 +230,7 @@ class KeyboardController(
     private companion object {
         const val DOUBLE_TAP_MS = 300L
         const val DOUBLE_SPACE_MS = 400L
+        const val SLIDE_WINDOW = 1000
         val SENTENCE_END = setOf("\n")
         val WORD_ENDS = setOf(".", ",", "!", "?", ";", ":")
         val LETTER_LAYOUTS = setOf(LayoutId.EN, LayoutId.EN_SHIFT, LayoutId.TH, LayoutId.TH_SHIFT)

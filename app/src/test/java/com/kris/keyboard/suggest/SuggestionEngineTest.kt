@@ -13,6 +13,8 @@ class SuggestionEngineTest {
     private fun engine(t: Dictionary = th, e: Dictionary = en) =
         SuggestionEngine(t, e, user, ThaiSegmenter(t), Corrector(t, e, emptyMap(), user))
 
+    @Test fun splitPeelsThaiWords() = assertEquals(listOf("พรุ่งนี้", "ไป", "ประชุม"), engine().split("พรุ่งนี้ไปประชุม"))
+    @Test fun splitKeepsEnglishWhole() = assertEquals(listOf("meeting"), engine().split("meeting"))
     @Test fun englishCompletions() = assertEquals(listOf("meeting", "meet", "meetup"), engine().suggest("See you at the mee", Lang.EN).words)
     @Test fun capitalisedStaysCapitalised() = assertEquals("Meeting", engine().suggest("Mee", Lang.EN).words[0])
     @Test fun thaiCompletionsUseSegmenter() =

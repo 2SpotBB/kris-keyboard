@@ -27,6 +27,10 @@ private class FakeConnection : InputConnectionWrapper(null, false) {
     override fun beginBatchEdit() = true
     override fun endBatchEdit() = true
     override fun getExtractedText(r: ExtractedTextRequest?, f: Int): ExtractedText? = null
+    val keys = mutableListOf<Int>()
+    var selection: Pair<Int, Int>? = null
+    override fun sendKeyEvent(e: android.view.KeyEvent): Boolean { if (e.action == android.view.KeyEvent.ACTION_DOWN) keys += e.keyCode; return true }
+    override fun setSelection(start: Int, end: Int): Boolean { selection = start to end; return true }
 }
 
 @RunWith(RobolectricTestRunner::class)
@@ -35,6 +39,22 @@ class InputConnectionOutputTest {
     private val ic = FakeConnection()
     private val info = EditorInfo()
     private val out = InputConnectionOutput({ ic }, { info })
+
+    @Test fun moveCursorSendsArrowKeys() {
+        out.moveCursor(-2); out.moveCursor(1)
+        assertEquals(listOf(android.view.KeyEvent.KEYCODE_DPAD_LEFT, android.view.KeyEvent.KEYCODE_DPAD_LEFT,
+            android.view.KeyEvent.KEYCODE_DPAD_RIGHT), ic.keys)
+    }
+
+    @Test fun selectBackUsesTheCursorEnd() {
+        val o = InputConnectionOutput({ ic }, { info }, { false }, { 15 })
+        assertEquals(true, o.selectBack(5)); assertEquals(10 to 15, ic.selection)
+        assertEquals(true, o.selectBack(0)); assertEquals(15 to 15, ic.selection)
+    }
+
+    @Test fun selectBackWithoutKnownCursorFails() {
+        assertFalse(out.selectBack(3)); assertEquals(null, ic.selection)
+    }
 
     @Test fun commitWritesText() {
         out.commit("สวัสดี"); assertEquals("สวัสดี", ic.text.toString())

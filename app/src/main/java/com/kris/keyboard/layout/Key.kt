@@ -12,6 +12,12 @@ sealed interface KeyAction {
     data object MoreSymbols : KeyAction
     data object Emoji : KeyAction
     data object Mic : KeyAction
+    /** Space-bar slide: move the cursor [by] characters. */
+    data class MoveCursor(val by: Int) : KeyAction
+    /** Delete slide: select the last [count] words (0 clears). */
+    data class SelectWordsBack(val count: Int) : KeyAction
+    /** Delete slide released: delete the words selected by [SelectWordsBack]. */
+    data object DeleteSelectedWords : KeyAction
     data object None : KeyAction
 }
 

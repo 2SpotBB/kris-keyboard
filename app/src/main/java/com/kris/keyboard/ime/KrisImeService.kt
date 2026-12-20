@@ -84,6 +84,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
         { currentInputConnection },
         { currentInputEditorInfo },
         { if (selStart < 0 || selEnd < 0) null else selStart != selEnd },
+        { selEnd },
     )
     private val controller = KeyboardController(output, { System.currentTimeMillis() })
     private var keyboardView: View? = null
