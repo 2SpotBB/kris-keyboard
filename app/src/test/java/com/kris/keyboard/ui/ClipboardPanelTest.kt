@@ -7,6 +7,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.width
+import org.junit.Assert.assertTrue
 import com.kris.keyboard.clipboard.Clip
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -86,5 +88,52 @@ class ClipboardPanelTest {
             )
         }
         rule.onNodeWithTag("quick:address").assertDoesNotExist(); rule.onNodeWithTag("quick:pay").assertDoesNotExist()
+    }
+
+    @Config(sdk = [35], qualifiers = "w392dp-h800dp")
+    @Test fun compactStripLeavesRoomForWords() {
+        rule.setContent {
+            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.width(392.dp)) {
+                SuggestionStrip(
+                    chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
+                    onMic = {}, onUndo = {}, onRetry = {}, onSettings = { calls += "settings" },
+                    words = listOf("meeting", "the", "tomorrow"), showFix = true, onFix = { calls += "fix" },
+                    showClipboard = true, quickAddress = "a", quickPayment = "1",
+                )
+            }
+        }
+        val d = rule.density.density
+        val first = rule.onNodeWithTag("settings").fetchSemanticsNode().boundsInRoot
+        val pay = rule.onNodeWithTag("quick:pay").fetchSemanticsNode().boundsInRoot
+        val fix = rule.onNodeWithTag("chip:fix").fetchSemanticsNode().boundsInRoot
+        assertTrue("four icons take ${(pay.right - first.left) / d} dp", (pay.right - first.left) / d <= 124f)
+        assertTrue("fix button is ${fix.width / d} dp wide", fix.width / d <= 34f)
+        rule.onNodeWithText("แก้", substring = true).assertDoesNotExist()
+        val words = rule.onAllNodesWithTag("suggestion").fetchSemanticsNodes()
+        val room = (words.last().boundsInRoot.right - words.first().boundsInRoot.left) / d
+        assertTrue("words get $room dp", room >= 185f)
+        assertTrue("still tall enough to tap", first.height / d >= 44f)
+        rule.onNodeWithTag("chip:fix").performClick(); rule.onNodeWithTag("settings").performClick()
+        assertEquals(listOf("fix", "settings"), calls)
+    }
+
+    @Config(sdk = [35], qualifiers = "w392dp-h800dp")
+    @Test fun longWordsGetMoreOfTheBarThanShortOnes() {
+        rule.setContent {
+            SuggestionStrip(
+                chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
+                onMic = {}, onUndo = {}, onRetry = {}, onSettings = {},
+                words = listOf("Therefore", "The", "Thermometer"), showFix = true, showClipboard = true, quickAddress = "a", quickPayment = "1",
+            )
+        }
+        val w = rule.onAllNodesWithTag("suggestion").fetchSemanticsNodes().map { it.boundsInRoot.width }
+        assertTrue("widths $w", w[0] < w[1] && w[1] < w[2])   // shown as: The | Therefore | Thermometer
+    }
+
+    @Test fun suggestionWeights() {
+        assertEquals(5f, suggestionWeight("The"), 0f)
+        assertEquals(9f, suggestionWeight("Therefore"), 0f)
+        assertEquals(5f, suggestionWeight("ที่นี่"), 0f)          // marks don't take width
+        assertEquals(14f, suggestionWeight("someone@example.com"), 0f)
     }
 }

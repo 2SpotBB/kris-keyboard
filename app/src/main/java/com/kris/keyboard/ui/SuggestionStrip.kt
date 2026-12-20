@@ -32,6 +32,30 @@ import androidx.compose.ui.unit.sp
 import com.kris.keyboard.voice.VoiceChip
 
 private val FixBlue = Color(0xFFA8C7FA)
+private val FixBlueOnLight = Color(0xFF0B57D0)
+
+/**
+ * Share of the bar a suggestion gets: its visible length (Thai marks sit on other letters and take no width),
+ * so a long word isn't cut short while a short one sits in empty space. Kept between 5 and 14.
+ */
+internal fun suggestionWeight(word: String): Float =
+    word.count { it != '\u0E31' && it !in '\u0E34'..'\u0E3A' && it !in '\u0E47'..'\u0E4E' }.coerceIn(5, 14).toFloat()
+
+/** True when the board is dark, so light-coloured icons show on it. */
+private fun isDark(colors: KeyboardColors) = colors.board.red * 0.299f + colors.board.green * 0.587f + colors.board.blue * 0.114f < 0.5f
+
+/** One tool button in the strip: narrow, but as tall as the strip so it is still easy to tap. */
+@Composable
+private fun StripButton(tag: String, description: String, onClick: () -> Unit, content: @Composable () -> Unit) {
+    Box(
+        Modifier.width(30.dp).fillMaxHeight().testTag(tag)
+            .semantics { role = Role.Button; contentDescription = description }
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(28.dp).neon(CircleShape, -1), contentAlignment = Alignment.Center) { content() }
+    }
+}
 
 /** Row above the keys: settings, a chip, three suggestions (best in the middle), the mic. */
 @Composable
@@ -59,31 +83,20 @@ fun SuggestionStrip(
     quickPayment: String? = null,
     onQuick: (String) -> Unit = {},
 ) {
-    Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(40.dp).neon(CircleShape, -1).testTag("settings")
-                .semantics { role = Role.Button; contentDescription = "Keyboard settings" }
-                .clickable(onClick = onSettings),
-            contentAlignment = Alignment.Center,
-        ) { Icon(KeyIcons.Settings, null, tint = colors.hint, modifier = Modifier.size(22.dp)) }
-        if (showClipboard) Box(
-            Modifier.size(40.dp).neon(CircleShape, -1).testTag("clipboard")
-                .semantics { role = Role.Button; contentDescription = "Clipboard" }
-                .clickable(onClick = onClipboard),
-            contentAlignment = Alignment.Center,
-        ) { Icon(KeyIcons.Clipboard, null, tint = colors.hint, modifier = Modifier.size(21.dp)) }
-        if (showClipboard && !quickAddress.isNullOrBlank()) Box(
-            Modifier.size(40.dp).neon(CircleShape, -1).testTag("quick:address")
-                .semantics { role = Role.Button; contentDescription = "Type address" }
-                .clickable { onQuick(quickAddress) },
-            contentAlignment = Alignment.Center,
-        ) { Icon(KeyIcons.Home, null, tint = colors.hint, modifier = Modifier.size(21.dp)) }
-        if (showClipboard && !quickPayment.isNullOrBlank()) Box(
-            Modifier.size(40.dp).neon(CircleShape, -1).testTag("quick:pay")
-                .semantics { role = Role.Button; contentDescription = "Type payment number" }
-                .clickable { onQuick(quickPayment) },
-            contentAlignment = Alignment.Center,
-        ) { Text("$", color = colors.hint, fontSize = 19.sp, fontWeight = FontWeight.Medium) }
+    Row(Modifier.fillMaxWidth().height(48.dp).padding(start = 2.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Compact tool buttons: 30 dp apart, full-height touch areas, so the words get most of the bar.
+        StripButton("settings", "Keyboard settings", onSettings) {
+            Icon(KeyIcons.Settings, null, tint = colors.hint, modifier = Modifier.size(21.dp))
+        }
+        if (showClipboard) StripButton("clipboard", "Clipboard", onClipboard) {
+            Icon(KeyIcons.Clipboard, null, tint = colors.hint, modifier = Modifier.size(20.dp))
+        }
+        if (showClipboard && !quickAddress.isNullOrBlank()) StripButton("quick:address", "Type address", { onQuick(quickAddress) }) {
+            Icon(KeyIcons.Home, null, tint = colors.hint, modifier = Modifier.size(20.dp))
+        }
+        if (showClipboard && !quickPayment.isNullOrBlank()) StripButton("quick:pay", "Type payment number", { onQuick(quickPayment) }) {
+            Text("$", color = colors.hint, fontSize = 18.sp, fontWeight = FontWeight.Medium)
+        }
         when {
             chip == VoiceChip.UNDO -> Chip(
                 if (tookMs == null) "Undo" else "Undo · %.1f s".format(java.util.Locale.US, tookMs / 1000.0),
@@ -100,15 +113,9 @@ fun SuggestionStrip(
                     Text(" $pasteChip", color = colors.text, fontSize = 14.sp, maxLines = 1)
                 }
             }
-            showFix -> Box(
-                Modifier.testTag("chip:fix").background(Color(0xFF2B3547), RoundedCornerShape(17.dp)).neon(RoundedCornerShape(17.dp), -1)
-                    .semantics { role = Role.Button; contentDescription = "Fix spelling with Gemini" }
-                    .clickable(onClick = onFix).padding(horizontal = 10.dp, vertical = 6.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(KeyIcons.Sparkle, null, tint = FixBlue, modifier = Modifier.size(15.dp))
-                    Text(" แก้", color = FixBlue, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                }
+            // ✨ alone: tap for spelling fix or translate.
+            showFix -> StripButton("chip:fix", "Fix spelling or translate with Gemini", onFix) {
+                Icon(KeyIcons.Sparkle, null, tint = if (colors.lighting != null || isDark(colors)) FixBlue else FixBlueOnLight, modifier = Modifier.size(20.dp))
             }
         }
         if (notice != null) {
@@ -122,18 +129,20 @@ fun SuggestionStrip(
                 2 -> listOf(1, 0)
                 else -> listOf(1, 0, 2)
             }
-            Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
+            // Long suggestions together: slightly smaller letters, so more of each word shows.
+            val crowded = words.sumOf { suggestionWeight(it).toDouble() } > 22
+            Row(Modifier.weight(1f).fillMaxHeight().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 order.forEachIndexed { pos, idx ->
                     if (pos > 0) Box(Modifier.width(1.dp).size(1.dp, 20.dp).background(colors.letterKey))
                     val w = words[idx]
                     Box(
-                        Modifier.weight(1f).fillMaxHeight().neon(RoundedCornerShape(8.dp), -1, outline = false).testTag("suggestion")
+                        Modifier.weight(suggestionWeight(w)).fillMaxHeight().neon(RoundedCornerShape(8.dp), -1, outline = false).testTag("suggestion")
                             .semantics { contentDescription = w; role = Role.Button }
                             .clickable { onPick(w) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            w, color = colors.text, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            w, color = colors.text, fontSize = if (crowded) 14.5.sp else 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                             fontWeight = if (idx == 0) FontWeight.SemiBold else FontWeight.Normal,
                             textAlign = TextAlign.Center,
                         )
@@ -145,7 +154,7 @@ fun SuggestionStrip(
         }
         if (showMic) {
             Box(
-                Modifier.size(44.dp).background(colors.letterKey, CircleShape).neon(CircleShape, -1).testTag("mic")
+                Modifier.size(40.dp).background(colors.letterKey, CircleShape).neon(CircleShape, -1).testTag("mic")
                     .semantics { role = Role.Button; contentDescription = "Dictate" }
                     .clickable(onClick = onMic),
                 contentAlignment = Alignment.Center,
