@@ -89,6 +89,26 @@ private suspend fun AwaitPointerEventScope.awaitRelease(id: PointerId) {
     }
 }
 
+/** Distances for the Space-bar cursor slide and the Delete word slide. */
+object SlideLook {
+    val SPACE_START = 12.dp
+    val SPACE_STEP = 9.dp
+    val DELETE_START = 16.dp
+    val DELETE_STEP = 28.dp
+}
+
+/** Characters to move for a slide of [dx] px: none inside the dead zone, then one per [step]. */
+internal fun cursorSteps(dx: Float, start: Float, step: Float): Int {
+    val past = kotlin.math.abs(dx) - start
+    if (past <= 0f) return 0
+    val n = (past / step).toInt()
+    return if (dx < 0) -n else n
+}
+
+/** Words selected for a leftward slide of [left] px: 0 inside the dead zone, then one more per [step]. */
+internal fun slideWords(left: Float, start: Float, step: Float): Int =
+    if (left <= start) 0 else ((left - start) / step).toInt() + 1
+
 /** What a key shows: the layout's label, adjusted for language and state. */
 data class KeyFace(val label: String, val shift: ShiftState = ShiftState.OFF, val letterSize: TextUnit = 24.sp)
 
@@ -181,10 +201,52 @@ fun KeyButton(
                                     held += step
                                 }
                             }
+                            // Slide left: stop repeating and select whole words; release deletes them.
+                            val start = SlideLook.DELETE_START.toPx()
+                            val step = SlideLook.DELETE_STEP.toPx()
+                            var sliding = false
+                            var words = 0
                             try {
-                                waitForUpOrCancellation()
+                                while (true) {
+                                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                                    val dx = change.position.x - down.position.x
+                                    if (!sliding && dx < -start) { sliding = true; job.cancel() }
+                                    if (sliding) {
+                                        change.consume()
+                                        val n = slideWords(-dx, start, step)
+                                        if (n != words) { words = n; onHaptic(); currentOnKey(KeyAction.SelectWordsBack(n)) }
+                                    }
+                                    if (!change.pressed) break
+                                }
                             } finally {
                                 job.cancel()
+                            }
+                            if (sliding) currentOnKey(KeyAction.DeleteSelectedWords)
+                            return@awaitEachGesture
+                        }
+                        if (spec.action == KeyAction.Space) {
+                            // Tap = space; slide sideways = move the cursor, one character per step.
+                            val commit = Committer { currentOnKey(KeyAction.Space) }
+                            rollover.press(commit)
+                            val start = SlideLook.SPACE_START.toPx()
+                            val step = SlideLook.SPACE_STEP.toPx()
+                            var sliding = false
+                            var moved = 0
+                            try {
+                                while (true) {
+                                    val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id } ?: break
+                                    val dx = change.position.x - down.position.x
+                                    if (!sliding && kotlin.math.abs(dx) > start && !commit.fired) { sliding = true; commit.fired = true }
+                                    if (sliding) {
+                                        change.consume()
+                                        val target = cursorSteps(dx, start, step)
+                                        if (target != moved) { currentOnKey(KeyAction.MoveCursor(target - moved)); moved = target; onHaptic() }
+                                    }
+                                    if (!change.pressed) break
+                                }
+                                if (!sliding) commit.fire()
+                            } finally {
+                                rollover.release(commit)
                             }
                             return@awaitEachGesture
                         }

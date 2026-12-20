@@ -181,4 +181,54 @@ class KeyboardViewTest {
         rule.onNodeWithTag("key:" + Layouts.EMOJI).performClick(); rule.waitForIdle()
         assertEquals(listOf<KeyAction>(KeyAction.Emoji), actions)
     }
+
+    // --- 0.7.0 slides ---
+    @Test fun spaceTapIsStillSpace() {
+        show(); rule.onNodeWithTag("key:ไทย").performClick(); rule.waitForIdle()
+        assertEquals(listOf<KeyAction>(KeyAction.Space), actions)
+    }
+
+    @Test fun spaceSlideMovesCursorAndTypesNoSpace() {
+        show()
+        val step = with(rule.density) { 9.dp.toPx() }
+        val start = with(rule.density) { 12.dp.toPx() }
+        rule.onNodeWithTag("key:ไทย").performTouchInput {
+            down(center)
+            moveBy(androidx.compose.ui.geometry.Offset(-(start + step * 3.5f), 0f))
+            moveBy(androidx.compose.ui.geometry.Offset(step * 1f, 0f))
+            up()
+        }
+        rule.waitForIdle()
+        assertTrue("got $actions", KeyAction.Space !in actions)
+        assertEquals(-2, actions.filterIsInstance<KeyAction.MoveCursor>().sumOf { it.by })
+    }
+
+    @Test fun deleteSlideSelectsWordsThenDeletes() {
+        show()
+        val step = with(rule.density) { 28.dp.toPx() }
+        val start = with(rule.density) { 16.dp.toPx() }
+        rule.onNodeWithTag("key:Delete").performTouchInput {
+            down(center)
+            moveBy(androidx.compose.ui.geometry.Offset(-(start + step * 1.5f), 0f))
+            up()
+        }
+        rule.waitForIdle()
+        assertEquals(KeyAction.SelectWordsBack(2), actions.filterIsInstance<KeyAction.SelectWordsBack>().last())
+        assertEquals(KeyAction.DeleteSelectedWords, actions.last())
+        assertEquals(1, actions.count { it == KeyAction.Delete })
+    }
+
+    @Test fun deleteSlideBackToStartSelectsNothing() {
+        show()
+        val start = with(rule.density) { 16.dp.toPx() }
+        rule.onNodeWithTag("key:Delete").performTouchInput {
+            down(center)
+            moveBy(androidx.compose.ui.geometry.Offset(-(start + 5f), 0f))
+            moveBy(androidx.compose.ui.geometry.Offset(start, 0f))
+            up()
+        }
+        rule.waitForIdle()
+        assertEquals(KeyAction.SelectWordsBack(0), actions.filterIsInstance<KeyAction.SelectWordsBack>().last())
+        assertEquals(KeyAction.DeleteSelectedWords, actions.last())
+    }
 }
