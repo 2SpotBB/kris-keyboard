@@ -201,6 +201,21 @@ class SettingsActivity : ComponentActivity() {
                 SwitchRow("Clean up speech", "Removes “umm”, fixes self-corrections", cleanUp) {
                     scope.launch { prefs.setCleanUpSpeech(it) }
                 }
+                val live by prefs.liveDictation.collectAsState(true)
+                SwitchRow("Live text while speaking", "Words appear as you talk and are typed in when you stop. " +
+                    "If live fails, the recording is transcribed as before.", live) {
+                    scope.launch { prefs.setLiveDictation(it) }
+                }
+                if (live) {
+                    var liveModelText by remember { mutableStateOf("") }
+                    LaunchedEffect(Unit) { liveModelText = prefs.liveModel.first() }
+                    OutlinedTextField(
+                        value = liveModelText,
+                        onValueChange = { v -> liveModelText = v; scope.launch { prefs.setLiveModel(v) } },
+                        label = { Text("Live model") }, singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 Text("Stop after a pause of %.1f s".format(java.util.Locale.US, autoStop / 1000.0), fontSize = 14.sp)
                 Slider(
                     value = autoStop.toFloat(),

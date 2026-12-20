@@ -147,5 +147,22 @@ class VoiceUiTest {
         rule.onNodeWithText("Tap stop, or pause for 1.5 seconds.").assertExists()
     }
 
+    @Test fun liveTextShowsHeardWords() {
+        rule.setContent {
+            VoicePanel(com.kris.keyboard.voice.VoiceState.Recording(0, 1000), KeyboardColors.Dark, 300.dp, {}, {}, {},
+                live = com.kris.keyboard.voice.LiveText("ประชุมพรุ่งนี้", " บ่ายสอง"))
+        }
+        rule.onNodeWithTag("voice:live").assertExists()
+        rule.onNodeWithText("ประชุมพรุ่งนี้ บ่ายสอง").assertExists()
+    }
+
+    @Test fun liveFinishingSaysSo() {
+        rule.setContent {
+            VoicePanel(com.kris.keyboard.voice.VoiceState.Transcribing, KeyboardColors.Dark, 300.dp, {}, {}, {},
+                live = com.kris.keyboard.voice.LiveText("ok", ""))
+        }
+        rule.onNodeWithText("Finishing…").assertExists()
+    }
+
     @Test fun wholeSecondsReadNaturally() = assertEquals("2 seconds", pauseText(2000))
 }

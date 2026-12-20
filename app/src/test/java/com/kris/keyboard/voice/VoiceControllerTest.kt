@@ -24,6 +24,17 @@ private class FakeRecorder : Recorder {
     }
     override fun stop() = pcm
     override fun cancel() { cancelled++ }
+    var heldListener: ((ShortArray, Int) -> Unit)? = null
+    override fun setPcmListener(listener: ((ShortArray, Int) -> Unit)?) { heldListener = listener }
+}
+
+private class FakeLiveSession(var result: String?) : LiveSession {
+    val chunks = mutableListOf<Int>()
+    var cancelled = false
+    var finished = false
+    override fun send(pcm: ShortArray, n: Int) { chunks += n }
+    override suspend fun finish(timeoutMs: Long): String? { finished = true; return result }
+    override fun cancel() { cancelled = true }
 }
 
 private class MemClips : ClipStore {
@@ -170,5 +181,55 @@ class VoiceControllerTest {
         out.selStart = 1; out.selEnd = 1
         scope.advanceUntilIdle()
         assertEquals("a Xb", out.toString())
+    }
+
+    // --- 0.7.0 live dictation ---
+    private val session = FakeLiveSession("สวัสดีครับ")
+    private var liveTexts: ((LiveText) -> Unit)? = null
+    private val liveVc = VoiceController(
+        scope, out, rec,
+        transcribe = { sent += it; results.removeFirst() },
+        clips = clips, now = { scope.testScheduler.currentTime },
+        live = { cb -> liveTexts = cb; session },
+    )
+
+    @Test fun liveTextIsShownAndInsertedOnStop() {
+        liveVc.start()
+        rec.heldListener!!(ShortArray(1600), 1600)
+        assertEquals(listOf(1600), session.chunks)
+        liveTexts!!(LiveText("สวัสดี", "ครับ"))
+        assertEquals(LiveText("สวัสดี", "ครับ"), liveVc.liveText.value)
+        liveVc.stop(); scope.runCurrent()
+        assertEquals("สวัสดีครับ", out.toString())
+        assertTrue(sent.isEmpty())
+        assertEquals(VoiceChip.UNDO, liveVc.chip.value)
+        assertNull(liveVc.liveText.value)
+    }
+
+    @Test fun liveFailureFallsBackToTheRecording() {
+        session.result = null
+        results += TranscribeResult.Text("ประชุม")
+        liveVc.start(); liveVc.stop(); scope.runCurrent()
+        assertTrue(session.finished)
+        assertEquals(1, sent.size)
+        assertEquals("ประชุม", out.toString())
+    }
+
+    @Test fun cancelClosesTheLiveSession() {
+        liveVc.start(); liveVc.cancel()
+        assertTrue(session.cancelled); assertNull(rec.heldListener)
+    }
+
+    @Test fun tooShortClipClosesTheLiveSession() {
+        rec.pcm = ShortArray(100)
+        liveVc.start(); liveVc.stop(); scope.runCurrent()
+        assertTrue(session.cancelled); assertEquals("", out.toString())
+    }
+
+    @Test fun noLiveSessionMeansNormalDictation() {
+        val vc2 = VoiceController(scope, out, rec, transcribe = { sent += it; results.removeFirst() },
+            clips = clips, now = { 0L }, live = { null })
+        results += TranscribeResult.Text("hi"); vc2.start(); vc2.stop(); scope.runCurrent()
+        assertEquals("hi", out.toString())
     }
 }

@@ -32,6 +32,11 @@ class Prefs(private val store: DataStore<Preferences>) {
     val autocorrect: Flow<Boolean> = store.data.map { it[AUTOCORRECT] ?: true }
     val fixModel: Flow<String> = store.data.map { it[FIX_MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_FIX_MODEL }
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
+    /** Live dictation: words appear while speaking (Gemini Live API). */
+    val liveDictation: Flow<Boolean> = store.data.map { it[LIVE] ?: true }
+    val liveModel: Flow<String> = store.data.map { it[LIVE_MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_LIVE_MODEL }
+    suspend fun setLiveDictation(v: Boolean) = store.edit { it[LIVE] = v }
+    suspend fun setLiveModel(v: String) = store.edit { it[LIVE_MODEL] = v.trim() }
 
     suspend fun setTheme(v: ThemeMode) = store.edit { it[THEME] = v.name }
 
@@ -61,6 +66,9 @@ class Prefs(private val store: DataStore<Preferences>) {
         const val MIN_KEY_HEIGHT = 40
         const val MAX_KEY_HEIGHT = 56
         const val DEFAULT_FIX_MODEL = "gemini-3.5-flash-lite"
+        const val DEFAULT_LIVE_MODEL = "gemini-3.5-transcribe-live"
+        private val LIVE = booleanPreferencesKey("live_dictation")
+        private val LIVE_MODEL = stringPreferencesKey("live_model")
         private val AUTOCORRECT = booleanPreferencesKey("autocorrect")
         private val FIX_MODEL = stringPreferencesKey("fix_model")
         const val DEFAULT_AUTO_STOP = 1_500

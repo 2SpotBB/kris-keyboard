@@ -60,4 +60,13 @@ class PrefsTest {
         assertEquals(9, prefs.neonSpeed.first()); assertEquals(0, prefs.neonGlow.first())
         prefs.setNeonSpeed(50); assertEquals(10, prefs.neonSpeed.first())
     }
+
+    @Test fun liveDictationSettings() = scope.runTest {
+        assertEquals(true, prefs.liveDictation.first())
+        assertEquals("gemini-3.5-transcribe-live", prefs.liveModel.first())
+        prefs.setLiveDictation(false); prefs.setLiveModel(" gemini-transcribe-live-1 ")
+        assertEquals(false, prefs.liveDictation.first())
+        assertEquals("gemini-transcribe-live-1", prefs.liveModel.first())
+        prefs.setLiveModel(""); assertEquals("gemini-3.5-transcribe-live", prefs.liveModel.first())
+    }
 }

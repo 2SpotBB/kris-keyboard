@@ -10,6 +10,8 @@ interface Recorder {
     fun cancel()
     /** Loudest 100 ms level (RMS) since start; near zero means the mic gave no sound at all. */
     val peakLevel: Int
+    /** Also hands each chunk of samples to [listener] as it is recorded (live dictation); null stops it. */
+    fun setPcmListener(listener: ((ShortArray, Int) -> Unit)?) {}
 }
 
 /** Keeps the last clip until its text is inserted, so Retry can resend it. */

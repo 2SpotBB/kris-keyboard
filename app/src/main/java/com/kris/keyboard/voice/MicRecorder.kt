@@ -18,6 +18,8 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
     private var detector = SilenceDetector()
 
     @Volatile private var peak = 0
+    @Volatile private var pcmListener: ((ShortArray, Int) -> Unit)? = null
+    override fun setPcmListener(listener: ((ShortArray, Int) -> Unit)?) { pcmListener = listener }
     override val peakLevel: Int get() = peak
 
     @SuppressLint("MissingPermission") // Callers check RECORD_AUDIO first.
@@ -43,7 +45,10 @@ class MicRecorder(private val maxMs: Long = 120_000) : Recorder {
                 detector = detector,
                 maxMs = maxMs,
                 isRunning = { running },
-                onSamples = { buf, n -> synchronized(samples) { samples.append(buf, n) } },
+                onSamples = { buf, n ->
+                    synchronized(samples) { samples.append(buf, n) }
+                    pcmListener?.let { l -> runCatching { l(buf, n) } }
+                },
                 onLevel = { level -> if (level > peak) peak = level; onLevel(level) },
                 onStop = { running = false; onAutoStop() },
             )

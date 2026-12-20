@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import com.kris.keyboard.voice.VoiceState
 
 private const val BARS = 32
+/** Live text shown in the panel: the last this many characters. */
+private const val LIVE_CHARS = 120
 private val Recording = Color(0xFFD9443A)
 
 /** Replaces the keys while listening or transcribing (reference UI: Voice dictation). */
@@ -46,6 +48,8 @@ fun VoicePanel(
     onCancel: () -> Unit,
     onKeyboard: () -> Unit,
     autoStopMs: Long = 1500,
+    /** Words heard so far in live dictation; null when not live. */
+    live: com.kris.keyboard.voice.LiveText? = null,
 ) {
     val levels = remember { mutableStateListOf<Int>().apply { repeat(BARS) { add(0) } } }
     if (state is VoiceState.Recording) {
@@ -66,16 +70,35 @@ fun VoicePanel(
                 Box(Modifier.weight(1f))
                 Text(clock(state.elapsedMs) + " / 2:00", color = colors.hint, fontSize = 14.sp)
             } else {
-                Text("Transcribing…", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                Text(if (live != null) "Finishing…" else "Transcribing…", color = colors.text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             }
         }
+        if (live != null) {
+            // Settled words in the normal colour, the guess still changing in grey; the end stays in view.
+            val shown = androidx.compose.ui.text.buildAnnotatedString {
+                val all = live.final + live.interim
+                val from = (all.length - LIVE_CHARS).coerceAtLeast(0)
+                val cut = minOf(from, live.final.length)
+                if (from > 0) append("…")
+                append(live.final.substring(cut))
+                pushStyle(androidx.compose.ui.text.SpanStyle(color = colors.hint))
+                append(live.interim.substring((from - live.final.length).coerceAtLeast(0)))
+                pop()
+            }
+            Text(
+                if (shown.isEmpty()) androidx.compose.ui.text.AnnotatedString("Speak — words appear here") else shown,
+                color = if (shown.isEmpty()) colors.hint else colors.text, fontSize = 17.sp, lineHeight = 24.sp, maxLines = 3,
+                modifier = Modifier.fillMaxWidth().testTag("voice:live"),
+            )
+        }
         Row(
-            Modifier.fillMaxWidth().height(72.dp),
+            Modifier.fillMaxWidth().height(if (live != null) 36.dp else 72.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             levels.forEach { level ->
-                val h = if (state is VoiceState.Recording) (6 + level / 25).coerceIn(6, 68) else 6
+                val max = if (live != null) 32 else 68
+                val h = if (state is VoiceState.Recording) (6 + level / 25).coerceIn(6, max) else 6
                 // Under Neon RGB the bar is recoloured, so the lighting goes before its fill.
                 Box(Modifier.width(5.dp).height(h.dp).neon(RoundedCornerShape(3.dp), 1, outline = false)
                     .background(if (LocalLighting.current != null) Color.White else accent, RoundedCornerShape(3.dp)))

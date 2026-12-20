@@ -99,6 +99,13 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
     private val usage by lazy { com.kris.keyboard.usage.UsageStore.get(this) }
     private val gemini by lazy { GeminiClient(http).also { c -> c.onUsage = { u -> usage.recordDictation(u) } } }
     private val mic = MicRecorder()
+    private val geminiLive by lazy {
+        // Live dictation keeps one socket open while Kris speaks: no read timeout, pings keep it alive.
+        val wsHttp = http.newBuilder().readTimeout(0, TimeUnit.MILLISECONDS).pingInterval(15, TimeUnit.SECONDS).build()
+        com.kris.keyboard.voice.GeminiLive(wsHttp).also { c -> c.onUsage = { u -> usage.recordDictation(u) } }
+    }
+    /** Key, model and vocabulary for the next live session; null when live dictation is off. */
+    @Volatile private var liveConfig: Triple<String, String, List<String>>? = null
     private val voice by lazy {
         VoiceController(
             scope = lifecycleScope,
@@ -115,6 +122,9 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             },
             clips = FileClipStore(cacheDir),
             now = { SystemClock.elapsedRealtime() },
+            live = { onText ->
+                liveConfig?.let { (key, model, vocab) -> runCatching { geminiLive.start(key, model, vocab, onText) }.getOrNull() }
+            },
         )
     }
 
@@ -187,8 +197,10 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             return
         }
         lifecycleScope.launch {
-            if (keyStore.load() == null) notice.value = "Add your Gemini key in Settings"
+            val key = keyStore.load()
+            if (key == null) notice.value = "Add your Gemini key in Settings"
             else if (isInputViewShown) {
+                liveConfig = if (prefs.liveDictation.first()) Triple(key, prefs.liveModel.first(), prefs.vocabulary.first()) else null
                 mic.silenceMs = prefs.autoStopMs.first().toLong()
                 gemini.warmUp()
                 voice.start()
@@ -297,6 +309,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val vib by prefs.vibrate.collectAsState(true)
                 vibrate = vib
                 val voiceState by voice.state.collectAsState()
+                val liveText by voice.liveText.collectAsState()
                 val chip by voice.chip.collectAsState()
                 val tookMs by voice.lastTranscribeMs.collectAsState()
                 val note by notice.collectAsState()
@@ -428,6 +441,7 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                             state = voiceState, colors = colors, height = h,
                             onStop = voice::stop, onCancel = voice::cancel, onKeyboard = voice::cancel,
                             autoStopMs = autoStopMs.toLong(),
+                            live = liveText,
                         )
                     } else null,
                 )
