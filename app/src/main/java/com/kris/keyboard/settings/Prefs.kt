@@ -72,7 +72,8 @@ class Prefs(private val store: DataStore<Preferences>) {
         const val MAX_KEY_HEIGHT = 56
         const val DEFAULT_FIX_MODEL = "gemini-3.5-flash-lite"
         const val DEFAULT_LIVE_MODEL = "gemini-3.5-transcribe-live"
-        const val DEFAULT_ADDRESS = "1 Example Road"
+        /** Empty: the owner types their own in Settings → Quick buttons. */
+        const val DEFAULT_ADDRESS = ""
         private val QUICK_ADDRESS = stringPreferencesKey("quick_address")
         private val QUICK_PAYMENT = stringPreferencesKey("quick_payment")
         private val LIVE = booleanPreferencesKey("live_dictation")
@@ -89,7 +90,8 @@ class Prefs(private val store: DataStore<Preferences>) {
         private fun heightKey(lang: Lang) = intPreferencesKey("key_height_dp_" + lang.name.lowercase())
         private fun letterKey(lang: Lang) = intPreferencesKey("letter_size_sp_" + lang.name.lowercase())
         const val DEFAULT_MODEL = "gemini-3.5-transcribe"
-        val DEFAULT_VOCABULARY = listOf("Example")
+        /** Empty: names for dictation are added in Settings. */
+        val DEFAULT_VOCABULARY = emptyList<String>()
 
         private val THEME = stringPreferencesKey("theme")
         private val NEON_SPEED = intPreferencesKey("neon_speed")

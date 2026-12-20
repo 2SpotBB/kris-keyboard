@@ -59,11 +59,8 @@ class ShortcutStore(private val file: File?) {
     companion object {
         const val MAX_TRIGGER = 20
         const val MAX_TEXT = 2000
-        /** Examples Kris asked for; he can edit or delete them. */
-        val DEFAULTS = listOf(
-            Shortcut("@@", "someone@example.com"),
-            Shortcut("addr", "1 Example Road"),
-        )
+        /** A new install starts with no shortcuts: nothing personal ships in the app. */
+        val DEFAULTS = emptyList<Shortcut>()
 
         @Volatile private var shared: ShortcutStore? = null
         /** One store for the keyboard and Settings (same app process). */

@@ -23,10 +23,7 @@ class PrefsTest {
         assertEquals(true, prefs.nextWord.first())
         assertEquals(true, prefs.cleanUpSpeech.first())
         assertEquals("gemini-3.5-transcribe", prefs.model.first())
-        assertEquals(
-            listOf("Example"),
-            prefs.vocabulary.first(),
-        )
+        assertEquals(emptyList<String>(), prefs.vocabulary.first())   // nothing personal ships in the app
     }
 
     @Test fun thaiAndEnglishSizesAreIndependent() = scope.runTest {
@@ -71,10 +68,10 @@ class PrefsTest {
     }
 
     @Test fun quickButtons() = scope.runTest {
-        assertEquals("1 Example Road", prefs.quickAddress.first())
+        assertEquals("", prefs.quickAddress.first())           // nothing personal ships in the app
         assertEquals("", prefs.quickPayment.first())
-        prefs.setQuickPayment(" 123-4-56789-0 "); prefs.setQuickAddress("")
+        prefs.setQuickPayment(" 123-4-56789-0 "); prefs.setQuickAddress(" 1 Example Road ")
         assertEquals("123-4-56789-0", prefs.quickPayment.first())
-        assertEquals("", prefs.quickAddress.first())
+        assertEquals("1 Example Road", prefs.quickAddress.first())
     }
 }

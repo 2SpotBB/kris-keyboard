@@ -36,15 +36,15 @@ class ClipboardPanelTest {
     }
 
     @Test fun tapPastesPinTogglesRemoveDeletes() {
-        show(listOf(Clip("44 Rama 1 Rd.", pinned = true, at = 2), Clip("https://2-spot.com", pinned = false, at = 1)))
+        show(listOf(Clip("1 Example Rd.", pinned = true, at = 2), Clip("https://example.com", pinned = false, at = 1)))
         rule.onAllNodesWithTag("clip:item").assertCountEquals(2)
-        rule.onNodeWithText("https://2-spot.com").performClick()
+        rule.onNodeWithText("https://example.com").performClick()
         rule.onAllNodesWithTag("clip:pin")[0].performClick()
         rule.onAllNodesWithTag("clip:pin")[1].performClick()
         rule.onAllNodesWithTag("clip:remove")[1].performClick()
         rule.onNodeWithTag("clip:abc").performClick()
-        assertEquals(listOf("paste https://2-spot.com", "pin 44 Rama 1 Rd. false", "pin https://2-spot.com true",
-            "remove https://2-spot.com", "abc"), calls)
+        assertEquals(listOf("paste https://example.com", "pin 1 Example Rd. false", "pin https://example.com true",
+            "remove https://example.com", "abc"), calls)
     }
 
     @Test fun topBarClearAndClose() {

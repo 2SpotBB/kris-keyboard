@@ -11,14 +11,15 @@ class ShortcutStoreTest {
     private val dir: File = Files.createTempDirectory("kkb").toFile()
     private val file = File(dir, "shortcuts.json")
 
-    @Test fun newStoreStartsWithTheExamples() {
-        val s = ShortcutStore(file)
-        assertEquals("someone@example.com", s.find("@@")?.text)
-        assertTrue(s.find("addr")!!.text.contains("Example Road"))
+    @Test fun newStoreStartsEmpty() {
+        // Nothing personal ships in the app: shortcuts are whatever the owner adds on the phone.
+        assertEquals(emptyList<Shortcut>(), ShortcutStore(file).items.value)
+        assertEquals(emptyList<Shortcut>(), ShortcutStore(null).items.value)
     }
 
     @Test fun findIgnoresCase() {
         val s = ShortcutStore(file)
+        s.put("addr", "1 Example Road")
         assertTrue(s.find("ADDR") != null); assertEquals(s.find("addr"), s.find("ADDR"))
     }
 
@@ -30,8 +31,9 @@ class ShortcutStoreTest {
         assertEquals("ขอบคุณครับ", ShortcutStore(file).find("ty")?.text)
     }
 
-    @Test fun removedExamplesStayRemoved() {
+    @Test fun removedShortcutsStayRemoved() {
         val s = ShortcutStore(file)
+        s.put("@@", "me@example.com"); s.put("addr", "1 Example Road")
         s.remove("@@"); s.remove("addr")
         assertEquals(emptyList<Shortcut>(), ShortcutStore(file).items.value)
     }
