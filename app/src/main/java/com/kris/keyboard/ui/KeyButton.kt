@@ -305,8 +305,9 @@ fun KeyButton(
         Box(
             Modifier.fillMaxWidth(keyFraction).fillMaxHeight().padding(gap).let { m ->
                 when (colors.keycap) {
-                    Keycap.MECHANICAL -> m.mechanicalKey(shape, bg, lightRow, recolor = spec.action != KeyAction.Emoji)
-                    Keycap.KEYCAP_3D -> m.keycap3d(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
+                    // Neon themes: only the light under the keys moves; letters and icons stay white.
+                    Keycap.MECHANICAL -> m.mechanicalKey(shape, bg, lightRow, recolor = false)
+                    Keycap.KEYCAP_3D -> m.keycap3d(shape, lightRow, recolor = false)
                     Keycap.APPLE -> m.appleKey(shape, bg, colors.keyShadow)
                     Keycap.FLAT -> m.background(bg, shape).neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
                 }

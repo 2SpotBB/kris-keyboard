@@ -19,8 +19,8 @@ android {
         applicationId = "com.kris.keyboard"
         minSdk = 33
         targetSdk = 36
-        versionCode = 24
-        versionName = "0.7.3"
+        versionCode = 25
+        versionName = "0.7.4"
     }
 
     signingConfigs {

@@ -81,11 +81,11 @@ fun ProvideLighting(lighting: Lighting?, clock: LightingClock, animate: Boolean 
 }
 
 /**
- * Neon look for one element: a glowing outline in the rainbow colour for its place on the keyboard, and its own
- * text and icons recoloured to match ([recolor] false for things that must keep their colours, such as emoji).
+ * Neon look for one element: a glowing outline in the rainbow colour for its place on the keyboard. Its text and
+ * icons keep their own colours (white) unless [recolor] asks for them to take the rainbow colour too.
  * Does nothing under the ordinary themes.
  */
-fun Modifier.neon(shape: Shape, row: Int, recolor: Boolean = true, outline: Boolean = true): Modifier = composed {
+fun Modifier.neon(shape: Shape, row: Int, recolor: Boolean = false, outline: Boolean = true): Modifier = composed {
     val ctx = LocalLighting.current ?: return@composed this
     val centre = remember { FloatArray(1) { 0.5f } }
     val glow = ctx.lighting.glow.coerceIn(0, 10)
