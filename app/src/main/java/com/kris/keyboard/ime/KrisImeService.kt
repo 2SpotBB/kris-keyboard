@@ -67,6 +67,7 @@ import com.kris.keyboard.ui.ProvideLighting
 import com.kris.keyboard.ui.LightingClock
 import com.kris.keyboard.ui.Lighting
 import com.kris.keyboard.ui.keyboardColors
+import com.kris.keyboard.ui.withKeyColours
 
 class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
@@ -323,7 +324,11 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
                 val fixState by fixer.state.collectAsState()
                 val fixMode by fixer.mode.collectAsState()
                 val textField = state.field == FieldKind.TEXT
+                val accentTint by prefs.accentTint.collectAsState(com.kris.keyboard.ui.KeyTint.DEFAULT)
+                val spaceTint by prefs.spaceTint.collectAsState(com.kris.keyboard.ui.KeyTint.DEFAULT)
+                val vowelShade by prefs.vowelShade.collectAsState(com.kris.keyboard.ui.VowelShade.SAME)
                 val colors = keyboardColors(theme).let { if (lighting != null) it.copy(lighting = lighting) else it }
+                    .withKeyColours(accentTint, spaceTint, vowelShade)
                 val listening = voiceState is VoiceState.Recording || voiceState is VoiceState.Transcribing
                 val mode by emoji.mode.collectAsState()
                 val data by emojiData.collectAsState()

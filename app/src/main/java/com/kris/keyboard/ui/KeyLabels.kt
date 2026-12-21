@@ -5,11 +5,13 @@ import androidx.compose.ui.graphics.nativeCanvas
 /** Which key labels are placed by their drawn shape (their "ink") instead of sitting on the text baseline. */
 object KeyLabels {
     /** Thai marks shown alone are tiny, so they are drawn this much larger than the letters. */
-    const val MARK_SCALE = 1.6f
+    const val MARK_SCALE = 1.28f
     /** A mark's longer side is at least this share of its (enlarged) text size… */
     const val MARK_MIN_INK = 0.22f
     /** …by growing it up to this much more. */
     const val MAX_BOOST = 1.5f
+    /** A mark's longer side is at most this share of its text size, about the width of a consonant. */
+    const val MARK_MAX_INK = 0.43f
 
     /** Symbols that float high on the line; centred so they sit in the middle of the key. */
     private val FLOATING = setOf("\"", "'", "*", "^", "~", "`")
@@ -46,6 +48,8 @@ fun InkCentredLabel(
     modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
     /** Smallest allowed ink (its longer side) as a share of [size]; 0 for no boost. */
     minInk: Float = 0f,
+    /** Largest allowed ink (its longer side) as a share of [size]; 0 for no limit. */
+    maxInk: Float = 0f,
 ) {
     val paint = androidx.compose.runtime.remember(bold) {
         android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
@@ -61,6 +65,9 @@ fun InkCentredLabel(
             val ink = maxOf(bounds.width(), bounds.height()).toFloat()
             val want = minInk * size.toPx()
             if (ink in 1f..want) paint.textSize = size.toPx() * (want / ink).coerceAtMost(KeyLabels.MAX_BOOST)
+            // …and the widest ones (sara ue, sara ii) are held back so they are no bigger than the letters.
+            val most = maxInk * size.toPx()
+            if (maxInk > 0f && ink > most) paint.textSize = size.toPx() * (most / ink)
         }
         paint.color = android.graphics.Color.argb(
             (color.alpha * 255).toInt(), (color.red * 255).toInt(), (color.green * 255).toInt(), (color.blue * 255).toInt(),

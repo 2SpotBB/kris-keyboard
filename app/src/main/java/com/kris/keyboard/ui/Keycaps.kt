@@ -99,7 +99,7 @@ fun Modifier.appleKey(shape: Shape, fill: Color, shadow: Color): Modifier = this
  * A sculpted 3D gaming keycap: a big halo of the key's rainbow colour spilling out from underneath, shaded sloping
  * sides, and a smaller top face that catches the light at its upper edge. Letters take the key's colour.
  */
-fun Modifier.keycap3d(shape: Shape, row: Int, recolor: Boolean = true): Modifier = composed {
+fun Modifier.keycap3d(shape: Shape, row: Int, recolor: Boolean = true, top: Color? = null): Modifier = composed {
     val ctx = LocalLighting.current
     val centre = remember { FloatArray(1) { 0.5f } }
     val glow = ctx?.lighting?.glow?.coerceIn(0, 10) ?: 4
@@ -129,7 +129,9 @@ fun Modifier.keycap3d(shape: Shape, row: Int, recolor: Boolean = true): Modifier
             val capSize = Size(size.width - side * 2, size.height - topGap - bottomGap)
             val cap = RoundedCornerShape(6.dp).createOutline(capSize, layoutDirection, this)
             translate(left = side, top = topGap) {
-                drawOutline(cap, Brush.verticalGradient(listOf(Color(0xFF34343C), Color(0xFF1A1A1F)), startY = 0f, endY = capSize.height))
+                val face = if (top == null) listOf(Color(0xFF34343C), Color(0xFF1A1A1F))
+                else listOf(androidx.compose.ui.graphics.lerp(top, Color.White, 0.14f), androidx.compose.ui.graphics.lerp(top, Color.Black, 0.22f))
+                drawOutline(cap, Brush.verticalGradient(face, startY = 0f, endY = capSize.height))
                 drawOutline(cap, Color.White.copy(alpha = 0.10f), style = Stroke(width = 1.dp.toPx()))
             }
         }

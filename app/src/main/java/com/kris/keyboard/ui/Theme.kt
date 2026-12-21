@@ -27,6 +27,10 @@ data class KeyboardColors(
     val keyShadow: Color = Color.Transparent,
     /** Heavier letters on the keys (Neon 3D). */
     val boldLetters: Boolean = false,
+    /** The owner's key colours (Settings → Key colours); see [keyFill]. */
+    val accentTint: KeyTint = KeyTint.DEFAULT,
+    val spaceTint: KeyTint = KeyTint.DEFAULT,
+    val vowelShade: VowelShade = VowelShade.SAME,
 ) {
     companion object {
         val Dark = KeyboardColors(

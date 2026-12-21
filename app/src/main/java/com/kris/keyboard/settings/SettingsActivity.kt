@@ -1,5 +1,8 @@
 package com.kris.keyboard.settings
 
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -238,6 +241,13 @@ class SettingsActivity : ComponentActivity() {
                     onTheme = { scope.launch { prefs.setTheme(it) } },
                     onSpeed = { scope.launch { prefs.setNeonSpeed(it) } },
                     onGlow = { scope.launch { prefs.setNeonGlow(it) } })
+                val accentTint by prefs.accentTint.collectAsState(com.kris.keyboard.ui.KeyTint.DEFAULT)
+                val spaceTint by prefs.spaceTint.collectAsState(com.kris.keyboard.ui.KeyTint.DEFAULT)
+                val vowelShade by prefs.vowelShade.collectAsState(com.kris.keyboard.ui.VowelShade.SAME)
+                KeyColourPicker(accentTint, spaceTint, vowelShade,
+                    onAccent = { scope.launch { prefs.setAccentTint(it) } },
+                    onSpace = { scope.launch { prefs.setSpaceTint(it) } },
+                    onVowels = { scope.launch { prefs.setVowelShade(it) } })
                 SizeSliders("Thai keyboard (ไทย)", thHeight, thLetter,
                     { scope.launch { prefs.setKeyHeightDp(Lang.TH, it) } },
                     { scope.launch { prefs.setLetterSizeSp(Lang.TH, it) } })
@@ -329,6 +339,44 @@ fun ThemePicker(theme: ThemeMode, speed: Int, glow: Int, onTheme: (ThemeMode) ->
         Slider(value = speed.toFloat(), onValueChange = { onSpeed(it.toInt()) }, valueRange = 1f..10f, steps = 8)
         Text("Glow: $glow", fontSize = 14.sp)
         Slider(value = glow.toFloat(), onValueChange = { onGlow(it.toInt()) }, valueRange = 0f..10f, steps = 9)
+    }
+}
+
+/** Settings → Key colours: a colour for Enter and Shift, one for the space bar, and the shade of Thai vowel keys. */
+@Composable
+fun KeyColourPicker(
+    accent: com.kris.keyboard.ui.KeyTint,
+    space: com.kris.keyboard.ui.KeyTint,
+    vowels: com.kris.keyboard.ui.VowelShade,
+    onAccent: (com.kris.keyboard.ui.KeyTint) -> Unit,
+    onSpace: (com.kris.keyboard.ui.KeyTint) -> Unit,
+    onVowels: (com.kris.keyboard.ui.VowelShade) -> Unit,
+) {
+    Text("Key colours", fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp))
+    Text("Enter and Shift", fontSize = 14.sp)
+    TintRow("accent", accent, onAccent)
+    Text("Space bar", fontSize = 14.sp)
+    TintRow("space", space, onSpace)
+    Text("Thai vowel and tone keys", fontSize = 14.sp)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(com.kris.keyboard.ui.VowelShade.SAME to "Same", com.kris.keyboard.ui.VowelShade.LIGHTER to "Lighter",
+            com.kris.keyboard.ui.VowelShade.DARKER to "Darker")
+            .forEach { (v, label) -> FilterChip(selected = vowels == v, onClick = { onVowels(v) }, label = { Text(label) }) }
+    }
+}
+
+@Composable
+private fun TintRow(tag: String, selected: com.kris.keyboard.ui.KeyTint, onPick: (com.kris.keyboard.ui.KeyTint) -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        com.kris.keyboard.ui.KeyTint.entries.forEach { t ->
+            FilterChip(
+                selected = selected == t, onClick = { onPick(t) }, label = { Text(t.label) },
+                modifier = Modifier.testTag("$tag:${t.name}"),
+                leadingIcon = t.color?.let { c ->
+                    { androidx.compose.foundation.layout.Box(Modifier.size(14.dp).background(c, androidx.compose.foundation.shape.CircleShape)) }
+                },
+            )
+        }
     }
 }
 

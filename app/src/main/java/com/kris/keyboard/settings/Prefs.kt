@@ -9,7 +9,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.kris.keyboard.ime.Lang
+import com.kris.keyboard.ui.KeyTint
 import com.kris.keyboard.ui.ThemeMode
+import com.kris.keyboard.ui.VowelShade
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -32,6 +34,13 @@ class Prefs(private val store: DataStore<Preferences>) {
     val autocorrect: Flow<Boolean> = store.data.map { it[AUTOCORRECT] ?: true }
     val fixModel: Flow<String> = store.data.map { it[FIX_MODEL]?.takeIf(String::isNotBlank) ?: DEFAULT_FIX_MODEL }
     val encryptedApiKey: Flow<String?> = store.data.map { it[API_KEY] }
+    /** Key colours: Enter and Shift, the space bar, and the shade of the Thai vowel keys. */
+    val accentTint: Flow<KeyTint> = read(ACCENT_TINT) { v -> KeyTint.entries.firstOrNull { it.name == v } ?: KeyTint.DEFAULT }
+    val spaceTint: Flow<KeyTint> = read(SPACE_TINT) { v -> KeyTint.entries.firstOrNull { it.name == v } ?: KeyTint.DEFAULT }
+    val vowelShade: Flow<VowelShade> = read(VOWEL_SHADE) { v -> VowelShade.entries.firstOrNull { it.name == v } ?: VowelShade.SAME }
+    suspend fun setAccentTint(v: KeyTint) = store.edit { it[ACCENT_TINT] = v.name }
+    suspend fun setSpaceTint(v: KeyTint) = store.edit { it[SPACE_TINT] = v.name }
+    suspend fun setVowelShade(v: VowelShade) = store.edit { it[VOWEL_SHADE] = v.name }
     /** Quick buttons in the strip: one tap types these. Empty hides the button. */
     val quickAddress: Flow<String> = store.data.map { it[QUICK_ADDRESS] ?: DEFAULT_ADDRESS }
     val quickPayment: Flow<String> = store.data.map { it[QUICK_PAYMENT] ?: "" }
@@ -94,6 +103,9 @@ class Prefs(private val store: DataStore<Preferences>) {
         val DEFAULT_VOCABULARY = emptyList<String>()
 
         private val THEME = stringPreferencesKey("theme")
+        private val ACCENT_TINT = stringPreferencesKey("accent_tint")
+        private val SPACE_TINT = stringPreferencesKey("space_tint")
+        private val VOWEL_SHADE = stringPreferencesKey("vowel_shade")
         private val NEON_SPEED = intPreferencesKey("neon_speed")
         private val NEON_GLOW = intPreferencesKey("neon_glow")
         private val KEY_HEIGHT = intPreferencesKey("key_height_dp")

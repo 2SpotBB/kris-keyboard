@@ -157,17 +157,9 @@ fun KeyButton(
     var popupIndex by remember { mutableIntStateOf(0) }
 
     val shiftOn = spec.action == KeyAction.Shift && face.shift != ShiftState.OFF
-    val bg = when {
-        shiftOn -> colors.shiftOnKey
-        spec.style == KeyStyle.Letter -> colors.letterKey
-        spec.style == KeyStyle.Enter -> colors.enterKey
-        else -> colors.functionKey
-    }
-    val fg = when {
-        shiftOn -> colors.shiftOnIcon
-        spec.style == KeyStyle.Enter -> colors.enterIcon
-        else -> colors.text
-    }
+    val (bg, fg) = colors.keyFill(spec, shiftOn)
+    // A key the owner coloured or shaded: Neon 3D paints its keycap top in that colour too.
+    val tinted = bg != colors.withKeyColours(KeyTint.DEFAULT, KeyTint.DEFAULT, VowelShade.SAME).keyFill(spec, shiftOn).first
     val shape = keyShape(spec.style, colors.keycap)
 
     Box(
@@ -309,7 +301,7 @@ fun KeyButton(
                 when (colors.keycap) {
                     // Neon themes: only the light under the keys moves; letters and icons stay white.
                     Keycap.MECHANICAL -> m.mechanicalKey(shape, bg, lightRow, recolor = false)
-                    Keycap.KEYCAP_3D -> m.keycap3d(shape, lightRow, recolor = false)
+                    Keycap.KEYCAP_3D -> m.keycap3d(shape, lightRow, recolor = false, top = bg.takeIf { tinted })
                     Keycap.APPLE -> m.appleKey(shape, bg, colors.keyShadow)
                     Keycap.FLAT -> m.background(bg, shape).neon(shape, lightRow, recolor = spec.action != KeyAction.Emoji)
                 }
@@ -371,6 +363,7 @@ private fun KeyContent(spec: KeySpec, face: KeyFace, fg: Color, shiftOn: Boolean
                 InkCentredLabel(
                     face.label, fg, face.letterSize * scale, bold, Modifier.fillMaxSize(),
                     minInk = if (scale > 1f) KeyLabels.MARK_MIN_INK else 0f,
+                    maxInk = if (scale > 1f) KeyLabels.MARK_MAX_INK else 0f,
                 )
                 return@run
             }

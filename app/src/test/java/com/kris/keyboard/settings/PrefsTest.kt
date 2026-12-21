@@ -74,4 +74,15 @@ class PrefsTest {
         assertEquals("123-4-56789-0", prefs.quickPayment.first())
         assertEquals("1 Example Road", prefs.quickAddress.first())
     }
+
+    @Test fun keyColours() = scope.runTest {
+        assertEquals(com.kris.keyboard.ui.KeyTint.DEFAULT, prefs.accentTint.first())
+        assertEquals(com.kris.keyboard.ui.KeyTint.DEFAULT, prefs.spaceTint.first())
+        assertEquals(com.kris.keyboard.ui.VowelShade.SAME, prefs.vowelShade.first())
+        prefs.setAccentTint(com.kris.keyboard.ui.KeyTint.ORANGE); prefs.setSpaceTint(com.kris.keyboard.ui.KeyTint.BLUE)
+        prefs.setVowelShade(com.kris.keyboard.ui.VowelShade.LIGHTER)
+        assertEquals(com.kris.keyboard.ui.KeyTint.ORANGE, prefs.accentTint.first())
+        assertEquals(com.kris.keyboard.ui.KeyTint.BLUE, prefs.spaceTint.first())
+        assertEquals(com.kris.keyboard.ui.VowelShade.LIGHTER, prefs.vowelShade.first())
+    }
 }

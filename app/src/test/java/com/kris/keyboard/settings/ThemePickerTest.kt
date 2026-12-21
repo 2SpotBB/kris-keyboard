@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.kris.keyboard.ui.ThemeMode
@@ -44,5 +45,22 @@ class ThemePickerTest {
         rule.onNodeWithText("Neon 3D").performClick(); rule.waitForIdle()
         assertEquals(ThemeMode.NEON_3D, theme)
         rule.onNodeWithText("Lighting speed: 4").assertExists()
+    }
+
+    @Test fun keyColourPicker() {
+        val calls = mutableListOf<String>()
+        rule.setContent {
+            androidx.compose.foundation.layout.Column {
+                KeyColourPicker(
+                    accent = com.kris.keyboard.ui.KeyTint.DEFAULT, space = com.kris.keyboard.ui.KeyTint.DEFAULT,
+                    vowels = com.kris.keyboard.ui.VowelShade.SAME,
+                    onAccent = { calls += "accent $it" }, onSpace = { calls += "space $it" }, onVowels = { calls += "vowels $it" },
+                )
+            }
+        }
+        rule.onNodeWithTag("accent:ORANGE").performClick()
+        rule.onNodeWithTag("space:BLUE").performClick()
+        rule.onNodeWithText("Lighter").performClick()
+        assertEquals(listOf("accent ORANGE", "space BLUE", "vowels LIGHTER"), calls)
     }
 }

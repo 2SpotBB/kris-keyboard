@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 class KeyLabelRulesTest {
     @Test fun thaiMarksAreCentredAndEnlarged() {
         listOf("\u00A0ุ", "\u00A0ู", "\u00A0ั", "\u00A0ี", "\u00A0้", "\u00A0่", "\u00A0์", "\u00A0็").forEach {
-            assertTrue(it, KeyLabels.inkCentred(it)); assertEquals(it, KeyLabels.MARK_SCALE, KeyLabels.scale(it), 0f)
+            assertTrue(it, KeyLabels.inkCentred(it)); assertEquals(it, 1.28f, KeyLabels.scale(it), 0f)
         }
     }
     @Test fun floatingSymbolsAreCentred() = listOf("\"", "'", "*", "^", "~").forEach { assertTrue(it, KeyLabels.inkCentred(it)) }
@@ -97,13 +97,21 @@ class KeyLabelCentreTest {
     @Test fun saraIIsCentredAndBigEnoughToRead() {
         val i = ink(mark("ี"))
         assertEquals(30f, i[0], 1.5f); assertEquals(30f, i[1], 1.5f)
-        assertTrue("width ${i[2]} dp", i[2] >= 11f)
+        assertTrue("width ${i[2]} dp", i[2] >= 8f)
+    }
+
+    @Test fun wideMarksAreNoBiggerThanTheLetters() {
+        // Kris: ิ ี ึ ั looked bigger than the other keys' letters. A consonant's ink is about 12–14 dp wide.
+        listOf("ี", "ึ", "ั", "ิ", "ื").forEach { c ->
+            val i = ink(mark(c))
+            assertTrue("$c is ${i[2]} dp wide", i[2] <= 13.5f)
+        }
     }
 
     @Test fun smallestMarksAreStillBigEnoughToRead() {
         listOf("่", "ุ", "์", "๋").forEach { c ->
             val i = ink(mark(c))
-            assertTrue("$c is ${i[2]} x ${i[3]} dp", maxOf(i[2], i[3]) >= 7.5f)
+            assertTrue("$c is ${i[2]} x ${i[3]} dp", maxOf(i[2], i[3]) >= 6f)   // 20% smaller than before, like every mark
         }
     }
 
