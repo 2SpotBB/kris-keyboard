@@ -13,6 +13,8 @@ object EditCost {
     /** A Thai vowel or tone mark left out (น่ง → นั่ง): small marks are easy to miss. */
     const val MISSING_MARK = 0.3
 
+    fun isThai(c: Char) = c in '\u0E00'..'\u0E7F'
+    fun near(typed: Char, wanted: Char) = wanted.toString() in Neighbours.of(typed.toString())
     fun isThaiMark(c: Char) = c == '\u0E31' || c in '\u0E34'..'\u0E3A' || c in '\u0E47'..'\u0E4E'
     const val EXTRA_NEAR = 0.5
     const val EXTRA = 1.0
@@ -70,7 +72,13 @@ fun Dictionary.within(typed: String, maxCost: Double): List<Pair<String, Double>
             for (j in 1..n) {
                 var v = up[j - 1] + EditCost.substitute(typed[j - 1], c)
                 v = minOf(v, up[j] + missing, row[j - 1] + extraCost[j - 1])
-                if (d > 1 && j > 1 && typed[j - 1] == w[d - 2] && typed[j - 2] == c) v = minOf(v, rows[d - 2][j - 2] + EditCost.SWAP)
+                if (d > 1 && j > 1) {
+                    val t1 = typed[j - 2]; val t2 = typed[j - 1]; val w1 = w[d - 2]
+                    if (t2 == w1 && t1 == c) v = minOf(v, rows[d - 2][j - 2] + EditCost.SWAP)
+                    // Thai: two keys in the wrong order where one also slipped to its neighbour (หนิ่ย for หน่อย).
+                    else if (EditCost.isThai(c) && ((t2 == w1 && EditCost.near(t1, c)) || (t1 == c && EditCost.near(t2, w1))))
+                        v = minOf(v, rows[d - 2][j - 2] + EditCost.SWAP + EditCost.NEIGHBOUR)
+                }
                 row[j] = v
                 if (v < best) best = v
             }

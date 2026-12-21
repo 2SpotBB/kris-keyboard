@@ -58,6 +58,12 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         return starts
     }
 
+    /** The longest dictionary word of two or more letters that [text] starts with. */
+    fun firstWord(text: String): String? {
+        for (e in minOf(text.length, 20) downTo 2) text.substring(0, e).let { if (dict.contains(it)) return it }
+        return null
+    }
+
     /** Positions b where run[0 until b] splits completely into dictionary words (0 always counts). */
     fun knownPrefixEnds(run: String): List<Int> {
         val ok = BooleanArray(run.length + 1).also { it[0] = true }

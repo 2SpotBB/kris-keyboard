@@ -120,16 +120,20 @@ class Corrector(
     data class Candidate(val word: String, val cost: Double, val score: Double, val context: Double = 0.0)
 
     /** The confident correction for a finished [word], or null to leave it alone. */
-    fun correct(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, true, prev, next)
+    fun correct(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, true, prev, next)?.first
+
+    /** The correction (confident when [sure], else the best guess) with its cost in key mistakes. */
+    fun fix(word: String, lang: Lang, sure: Boolean, prev: String? = null, next: String? = null): Pair<String, Double>? =
+        pick(word, lang, sure, prev, next)
 
     /** The best guess for [word] even when unsure; shown in the strip, never applied on its own. */
-    fun guess(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, false, prev, next)
+    fun guess(word: String, lang: Lang, prev: String? = null, next: String? = null): String? = pick(word, lang, false, prev, next)?.first
 
-    private fun pick(word: String, lang: Lang, sure: Boolean, prev: String?, next: String?): String? {
+    private fun pick(word: String, lang: Lang, sure: Boolean, prev: String?, next: String?): Pair<String, Double>? {
         if (word.length < 2 || user.count(word) > 0) return null
         if (lang == Lang.EN && word.count(Char::isUpperCase) >= 2) return null   // acronyms: PIMS, KPMG
         val lower = if (lang == Lang.EN) word.lowercase() else word
-        misspelling(lower, lang)?.let { return caseLike(word, it, lang) }
+        misspelling(lower, lang)?.let { return caseLike(word, it, lang) to 0.0 }
         val dict = if (lang == Lang.TH) th else en
         if (dict.contains(lower)) {
             // The English list has some common typos in it (realy, recieve). A rare listed word that is one
@@ -137,7 +141,7 @@ class Corrector(
             if (lang == Lang.TH || dict.rank(lower) < RARE) return null
             val self = -ln(1.0 + dict.rank(lower))
             val fix = candidates(lower, lang, prev, next).firstOrNull { it.word != lower } ?: return null
-            return if (fix.cost <= EditCost.NEIGHBOUR && fix.score - self >= REAL_WORD_LEAD) caseLike(word, fix.word, lang) else null
+            return if (fix.cost <= EditCost.NEIGHBOUR && fix.score - self >= REAL_WORD_LEAD) caseLike(word, fix.word, lang) to fix.cost else null
         }
         val ranked = candidates(lower, lang, prev, next)
         val best = ranked.firstOrNull() ?: return null
@@ -147,8 +151,9 @@ class Corrector(
             // Thai: the fix must be a common word (the list has many rare ones a slip can land on), and a
             // three-letter typo only when it is one slipped key from exactly one word.
             if (lang == Lang.TH && dict.rank(best.word) >= THAI_TOP_RANK) return null
-            // Thai typed letters that begin a real word are more likely a word cut short than a slip.
-            if (lang == Lang.TH && dict.hasPrefix(lower)) return null
+            // Thai typed letters that begin a real word are more likely a word cut short than a slip,
+            // unless the words on both sides clearly call for the fix (ส่ว between แล้ว and มา is ส่ง, not ส่วน).
+            if (lang == Lang.TH && dict.hasPrefix(lower) && !(prev != null && next != null && best.context >= STRONG_CONTEXT)) return null
             // A missing letter is the riskiest guess (many words are one letter longer), so it needs a bigger lead.
             val need = if (best.cost <= 0.6) margin else margin * RISKY
             val second = ranked.getOrNull(1)
@@ -160,7 +165,7 @@ class Corrector(
             }
             if (second != null && best.score - second.score < need) return null
         }
-        return caseLike(word, best.word, lang)
+        return caseLike(word, best.word, lang) to best.cost
     }
 
     /**
@@ -169,7 +174,9 @@ class Corrector(
      */
     fun candidates(lower: String, lang: Lang, prev: String? = null, next: String? = null): List<Candidate> {
         val dict = if (lang == Lang.TH) th else en
-        return dict.within(lower, EditCost.limit(lower.length)).map { (w, cost) ->
+        // Thai is never fixed past one whole mistake, so there is no point searching further (and it is much faster).
+        val limit = EditCost.limit(lower.length).let { if (lang == Lang.TH) minOf(it, thaiContextMaxCost) else it }
+        return dict.within(lower, limit).map { (w, cost) ->
             val r = dict.rank(w)
             val freq = if (r == Int.MAX_VALUE) -12.0 else -ln(1.0 + r)
             val context = contextWeight * (ln(1.0 + pairCount(prev, w, lang)) + ln(1.0 + pairCount(w, next, lang)))

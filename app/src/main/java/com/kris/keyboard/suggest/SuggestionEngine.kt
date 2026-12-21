@@ -13,6 +13,10 @@ data class Finished(val target: String, val replacement: String?, val learn: Lis
 
 /** Longest unknown Thai stretch worth trying to fix. */
 private const val MAX_SPAN = 14
+/** Longest stretch tried for a typo that has more trouble after it. */
+private const val LOOSE_SPAN = 8
+/** Most typos fixed in one unspaced run. */
+private const val MAX_FIXES = 3
 
 class SuggestionEngine(
     private val th: Dictionary,
@@ -69,28 +73,53 @@ class SuggestionEngine(
         corrector.misspelling(run, Lang.TH)?.let { return Finished(run, it, listOf(it)) }
         corrector.misspelling(piece, Lang.TH)?.let { return Finished(piece, it, words.dropLast(1) + it) }
         if (allKnown || th.contains(run)) return Finished(run, null, words)
-        // Thai has no spaces, so a typo can sit anywhere in the run. Try each unknown stretch that has
-        // known words (or the run's edges) on both sides. Fewest mistakes wins; on a near tie the longer
-        // stretch wins, so a typo early in a long word isn't "fixed" by trimming its end.
-        val starts = segmenter.knownPrefixEnds(run)
+        val fix = fixRun(run, null, sure, MAX_FIXES) ?: return Finished(run, null, words)
+        val head = segmenter.words(run.substring(0, fix.start)).first
+        return Finished(run.substring(fix.start), fix.text, head + fix.words)
+    }
+
+    /** A change to a Thai run: everything from [start] becomes [text], which is made of [words]. */
+    private class RunFix(val start: Int, val text: String, val words: List<String>)
+    private class Hit(val b: Int, val e: Int, val fix: String, val cost: Double)
+
+    /**
+     * Thai has no spaces, so a typo can sit anywhere in the run, and there may be more than one.
+     * First try each unknown stretch with known words (or the run's edges) on both sides: fewest mistakes wins,
+     * and on a near tie the longer stretch wins, so a typo early in a long word isn't "fixed" by trimming its end.
+     * If that finds nothing, the rest of the run has trouble too: fix the first stretch that is followed by a
+     * known word, then carry on from there, up to [left] fixes.
+     */
+    private fun fixRun(run: String, before: String?, sure: Boolean, left: Int): RunFix? {
+        if (run.isEmpty() || left <= 0 || segmenter.words(run).second) return null
+        val starts = segmenter.knownPrefixEnds(run).filter { it < run.length && Corrector.canStartThaiWord(run[it]) }
         val ends = segmenter.knownSuffixStarts(run).toSet()
-        var best: Triple<Pair<Int, Int>, String, Double>? = null
+        fun prevAt(b: Int) = segmenter.words(run.substring(0, b)).first.lastOrNull() ?: before
+        var best: Hit? = null
         val spans = starts.flatMap { b -> ends.filter { it > b }.map { b to it } }
-            .filter { (b, e) -> e - b in 3..MAX_SPAN && Corrector.canStartThaiWord(run[b]) }
+            .filter { (b, e) -> e - b in 3..MAX_SPAN }
             .sortedByDescending { (b, e) -> e - b }
         for ((b, e) in spans) {
-            val bit = run.substring(b, e)
-            val prev = segmenter.words(run.substring(0, b)).first.lastOrNull()
             val next = segmenter.words(run.substring(e)).first.firstOrNull()
-            val fix = (if (sure) corrector.correct(bit, Lang.TH, prev, next) else corrector.guess(bit, Lang.TH, prev, next)) ?: continue
-            val cost = corrector.candidates(bit, Lang.TH).firstOrNull { it.word == fix }?.cost ?: 0.0
-            if (best == null || cost < best.third - 0.15) best = Triple(b to e, fix, cost)
+            val (fix, cost) = corrector.fix(run.substring(b, e), Lang.TH, sure, prevAt(b), next) ?: continue
+            if (best == null || cost < best.cost - 0.15) best = Hit(b, e, fix, cost)
         }
-        val (span, fix) = best?.let { it.first to it.second } ?: return Finished(run, null, words)
-        val (b, e) = span
-        val head = segmenter.words(run.substring(0, b)).first
-        val tail = run.substring(e)
-        return Finished(run.substring(b), fix + tail, head + fix + segmenter.words(tail).first)
+        best?.let { h ->
+            val tail = run.substring(h.e)
+            return RunFix(h.b, h.fix + tail, listOf(h.fix) + segmenter.words(tail).first)
+        }
+        if (left <= 1) return null
+        // More than one typo: the first one sits right after the known words at the start of the run.
+        for (b in starts.takeLast(2)) for (e in minOf(b + LOOSE_SPAN, run.length - 2) downTo b + 3) {
+            val next = segmenter.firstWord(run.substring(e)) ?: continue
+            val (fix, cost) = corrector.fix(run.substring(b, e), Lang.TH, sure, prevAt(b), next) ?: continue
+            if (best == null || cost < best.cost - 0.15) best = Hit(b, e, fix, cost)
+        }
+        val h = best ?: return null
+        val tail = run.substring(h.e)
+        val more = fixRun(tail, h.fix, sure, left - 1)
+        val (tailText, tailWords) = if (more == null) tail to segmenter.words(tail).first
+            else (tail.substring(0, more.start) + more.text) to (segmenter.words(tail.substring(0, more.start)).first + more.words)
+        return RunFix(h.b, h.fix + tailText, listOf(h.fix) + tailWords)
     }
 
     private fun englishToken(before: String): String {
