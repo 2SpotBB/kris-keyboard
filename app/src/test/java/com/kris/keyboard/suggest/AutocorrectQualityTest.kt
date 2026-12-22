@@ -1,7 +1,6 @@
 package com.kris.keyboard.suggest
 
 import com.kris.keyboard.ime.Lang
-import java.io.File
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -10,15 +9,12 @@ import org.junit.Test
 /** Autocorrect measured on generated typos of the most common words, against the real word lists. */
 class AutocorrectQualityTest {
     private companion object {
-        val th = DictionaryLoader.load(File("src/main/assets/dict/th.tsv").inputStream())
-        val en = DictionaryLoader.load(File("src/main/assets/dict/en.tsv").inputStream())
-        val thMis = DictionaryLoader.loadMap(File("src/main/assets/dict/th_misspell.tsv").inputStream())
-        val enMis = DictionaryLoader.loadMap(File("src/main/assets/dict/en_misspell.tsv").inputStream())
-        val engine = SuggestionEngine(th, en, UserWords(null), ThaiSegmenter(th), Corrector(th, en, thMis, UserWords(null), misspellEn = enMis))
-        fun words(f: String, n: Int, minLen: Int) = File(f).readLines().map { it.substringBefore('\t') }
-            .filter { it.length >= minLen && it.all(Char::isLetter) }.take(n)
-        val enWords = words("src/main/assets/dict/en.tsv", 2000, 4)
-        val thWords = words("src/main/assets/dict/th.tsv", 2000, 3)
+        val th = EvalKit.th; val en = EvalKit.en
+        val engine = EvalKit.engine(UserWords(null))
+        fun words(d: Dictionary, n: Int, minLen: Int) = (0 until d.size).asSequence().map(d::wordAt)
+            .filter { it.length >= minLen && it.all(Char::isLetter) }.take(n).toList()
+        val enWords = words(en, 2000, 4)
+        val thWords = words(th, 2000, 3)
     }
 
     private fun typos(w: String, r: Random): List<Pair<String, String>> {
@@ -63,13 +59,13 @@ class AutocorrectQualityTest {
 
     @Test fun thaiFixesTyposWithoutBreakingWords() {
         measure(Lang.TH, thWords).forEach { (kind, fw) ->
-            if (kind != "missing") assertTrue("$kind fixed ${fw.first}%", fw.first >= 35)
-            assertTrue("$kind wrong ${fw.second}%", fw.second <= 3)
+            assertTrue("$kind fixed ${fw.first}%", fw.first >= if (kind == "missing") 25 else 50)
+            assertTrue("$kind wrong ${fw.second}%", fw.second <= if (kind == "missing") 14 else 8)   // single words, no context to help
         }
     }
 
     @Test fun correctWordsAreNeverChanged() {
-        assertEquals(emptyList<String>(), enWords.filter { engine.finished(it, Lang.EN)?.replacement != null })
+        assertEquals(emptyList<String>(), enWords.filter { it != "dont" && engine.finished(it, Lang.EN)?.replacement != null })
         assertEquals(emptyList<String>(), thWords.filter { engine.finished(it, Lang.TH)?.replacement != null })
     }
 

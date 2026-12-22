@@ -1,7 +1,7 @@
 package com.kris.keyboard.suggest
 
 /** Finds where the word being typed starts in Thai text, which has no spaces between words. */
-class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) {
+class ThaiSegmenter(private val dict: Dictionary, private val window: Int = WINDOW) {
 
     private fun isThai(c: Char) = c in '\u0E00'..'\u0E7F'
 
@@ -12,7 +12,7 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         val starts = wordStarts(run)
         var b = starts.firstOrNull { dict.hasPrefix(run.substring(it)) } ?: starts.last()
         // A word never starts with a mark or a following vowel: pull the start back to its consonant.
-        while (b > 0 && !Corrector.canStartThaiWord(run[b])) b--
+        while (b > 0 && !EditCost.canStartThaiWord(run[b])) b--
         return run.substring(b)
     }
 
@@ -77,5 +77,10 @@ class ThaiSegmenter(private val dict: Dictionary, private val window: Int = 24) 
         val ok = BooleanArray(n + 1).also { it[n] = true }
         for (a in n - 1 downTo 0) for (b in n downTo a + 1) if (ok[b] && dict.contains(run.substring(a, b))) { ok[a] = true; break }
         return (0..n).filter { ok[it] }
+    }
+
+    companion object {
+        /** Letters of a run looked at. Thai is typed without spaces, so this has to cover a whole sentence. */
+        const val WINDOW = 80
     }
 }

@@ -245,6 +245,9 @@ class KrisImeService : InputMethodService(), LifecycleOwner, ViewModelStoreOwner
             suggestions.value = s
             hasText.value = text
             shortcutHit.value = controller.shortcutHere()
+            // Then, without holding up the strip: fix a Thai typo already typed past.
+            val found = withContext(Dispatchers.Default) { controller.findSettled() }
+            if (found != null && controller.applySettled(found)) suggestions.value = withContext(Dispatchers.Default) { controller.suggestions() }
         }
     }
 

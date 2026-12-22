@@ -19,7 +19,7 @@ class DictionaryTest {
         assertTrue(dict.contains("a")); assertEquals(3, dict.weight("b"))
     }
     @Test fun fiftyThousandWordsCompleteFast() {
-        val dict = DictionaryLoader.load(File("src/main/assets/dict/en.tsv").inputStream())
+        val dict = EvalKit.en
         dict.complete("pre", 3)
         val t = System.nanoTime()
         repeat(100) { dict.complete("con", 3) }

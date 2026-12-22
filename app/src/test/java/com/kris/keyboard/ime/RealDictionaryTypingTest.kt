@@ -1,29 +1,15 @@
 package com.kris.keyboard.ime
 
 import com.kris.keyboard.layout.KeyAction.*
-import com.kris.keyboard.suggest.Corrector
-import com.kris.keyboard.suggest.DictionaryLoader
-import com.kris.keyboard.suggest.SuggestionEngine
-import com.kris.keyboard.suggest.ThaiSegmenter
-import com.kris.keyboard.suggest.TypingAssist
-import com.kris.keyboard.suggest.UserWords
-import com.kris.keyboard.suggest.WordPairs
-import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Typing scenarios against the real bundled word lists. */
 class RealDictionaryTypingTest {
-    private companion object {
-        val th = DictionaryLoader.load(File("src/main/assets/dict/th.tsv").inputStream())
-        val en = DictionaryLoader.load(File("src/main/assets/dict/en.tsv").inputStream())
-        val thMis = DictionaryLoader.loadMap(File("src/main/assets/dict/th_misspell.tsv").inputStream())
-        val enMis = DictionaryLoader.loadMap(File("src/main/assets/dict/en_misspell.tsv").inputStream())
-        val pairs = WordPairs.load(File("src/main/assets/dict/th_pairs.bin").inputStream(), th)
-    }
-    private val user = UserWords(null)
-    private val assist = TypingAssist(SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, thMis, user, misspellEn = enMis, pairs = pairs), pairs), user)
+    private val kit: Pair<com.kris.keyboard.suggest.TypingAssist, com.kris.keyboard.suggest.UserWords> = com.kris.keyboard.suggest.EvalKit.assist()
+    private val user = kit.component2()
+    private val assist: com.kris.keyboard.suggest.TypingAssist = kit.component1()
     private val out = FakeTextOutput()
     private val c = KeyboardController(out, { 0L }, assist = assist)
     private fun type(s: String) = s.forEach { c.onKey(Text(it.toString())) }
@@ -51,7 +37,7 @@ class RealDictionaryTypingTest {
     @Test fun acronymsLeftAlone() = assertEquals("PIMS ", english("PIMS"))
     @Test fun restoredWordIsLearnedAndFixIsNot() {
         english("hellp"); c.onKey(Delete)
-        assertEquals(1, user.count("hellp")); assertEquals(0, user.count("hello"))
+        assertEquals(com.kris.keyboard.suggest.UserWords.TRUSTED, user.count("hellp")); assertEquals(0, user.count("hello"))
     }
     @Test fun thaiRunTeachesItsWords() {
         thai("ไปประชุมพรุ่งนี้")

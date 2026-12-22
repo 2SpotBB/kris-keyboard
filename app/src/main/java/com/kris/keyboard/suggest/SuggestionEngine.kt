@@ -8,41 +8,42 @@ data class Suggestions(val words: List<String>, val correction: String? = null, 
     companion object { val NONE = Suggestions(emptyList()) }
 }
 
-/** A finished word: [target] is the text to replace with [replacement] (if any); [learn] lists words to learn. */
-data class Finished(val target: String, val replacement: String?, val learn: List<String>)
-
-/** Longest unknown Thai stretch worth trying to fix. */
-private const val MAX_SPAN = 14
-/** Longest stretch tried for a typo that has more trouble after it. */
-private const val LOOSE_SPAN = 8
-/** Most typos fixed in one unspaced run. */
-private const val MAX_FIXES = 3
+/** A finished word: [target] is the text to replace with [replacement] (if any); [learn] lists words to learn; [slips] the typed pieces that were changed. */
+data class Finished(val target: String, val replacement: String?, val learn: List<String>, val slips: List<String> = emptyList())
 
 class SuggestionEngine(
     private val th: Dictionary,
     private val en: Dictionary,
     private val user: UserWords,
     private val segmenter: ThaiSegmenter,
-    private val corrector: Corrector,
-    private val pairs: WordPairs? = null,
+    thModel: LanguageModel = LanguageModel.of(th),
+    enModel: LanguageModel = LanguageModel.of(en),
+    private val misspell: Map<String, String> = emptyMap(),
+    private val misspellEn: Map<String, String> = emptyMap(),
+    never: Set<String> = emptySet(),
 ) {
-    private fun score(dict: Dictionary, w: String): Double {
-        val r = dict.rank(w)
-        val base = if (r == Int.MAX_VALUE) -12.0 else -ln(1.0 + r)
-        return base + 3 * ln(1.0 + user.count(w)) / ln(2.0)
-    }
+    private val thai = Decoder(thModel, user, thai = true, never)
+    private val english = Decoder(enModel, user, thai = false, never)
 
     fun suggest(before: String, lang: Lang, limit: Int = 3): Suggestions {
         if (lang == Lang.EN) return english(before, limit)
         val piece = segmenter.currentPiece(before)
         if (piece.isEmpty()) return nextWords(before, limit)
-        val words = merge(th.complete(piece, limit) { score(th, it) }, user.withPrefix(piece, limit), th, limit)
-        val correction = if (th.hasPrefix(piece) || user.withPrefix(piece, 1).isNotEmpty()) null
-            else finished(before, Lang.TH, sure = false)?.replacement
+        val prev = segmenter.lastWord(before.dropLast(piece.length).trimEnd())
+        val words = merge(th.complete(piece, limit) { thai.likely(prev, it) }, user.withPrefix(piece, limit), limit) { thai.likely(prev, it) }
+        val correction = if (th.contains(piece)) null else finished(before, Lang.TH, sure = false)?.let { f ->
+            // Shown as the last word only: that is what a tap replaces.
+            f.replacement?.let { r -> tailFix(f.target, r, piece) }
+        }
         return Suggestions(withCorrection(words, correction, limit), correction, piece)
     }
 
-    /** The word being typed: cheap, for replacing it with a picked suggestion. */
+    /** What [piece], the end of [target], became when [target] was replaced; null if it didn't change on its own. */
+    private fun tailFix(target: String, fixed: String, piece: String): String? {
+        val head = target.dropLast(piece.length)
+        return if (target.endsWith(piece) && fixed.startsWith(head)) fixed.drop(head.length).takeIf { it.isNotEmpty() && it != piece } else null
+    }
+
     /** Breaks a token into words, peeling Thai words off its end; other text stays one word. */
     fun split(token: String): List<String> {
         val parts = ArrayDeque<String>()
@@ -56,71 +57,100 @@ class SuggestionEngine(
         return parts.toList()
     }
 
+    /** The word being typed: cheap, for replacing it with a picked suggestion. */
     fun piece(before: String, lang: Lang): String =
         if (lang == Lang.EN) englishToken(before) else segmenter.currentPiece(before)
 
-    /** What to do with the word just finished by a space, punctuation or Enter. Cheap: no completion search. */
-    fun finished(before: String, lang: Lang, sure: Boolean = true): Finished? {
-        if (lang == Lang.EN) {
-            val token = englishToken(before).ifEmpty { return null }
-            val prev = englishToken(before.dropLast(token.length).trimEnd()).lowercase().ifEmpty { null }
-            val fix = if (sure) corrector.correct(token, Lang.EN, prev) else corrector.guess(token, Lang.EN, prev)
-            return Finished(token, fix, listOf(token))
-        }
-        val run = segmenter.run(before).ifEmpty { return null }
-        val piece = segmenter.currentPiece(before)
-        val (words, allKnown) = segmenter.words(run)
-        corrector.misspelling(run, Lang.TH)?.let { return Finished(run, it, listOf(it)) }
-        corrector.misspelling(piece, Lang.TH)?.let { return Finished(piece, it, words.dropLast(1) + it) }
-        if (allKnown || th.contains(run)) return Finished(run, null, words)
-        val fix = fixRun(run, null, sure, MAX_FIXES) ?: return Finished(run, null, words)
-        val head = segmenter.words(run.substring(0, fix.start)).first
-        return Finished(run.substring(fix.start), fix.text, head + fix.words)
-    }
+    /** What to do with the word just finished by a space, punctuation or Enter. [sure] false gives the best guess instead. */
+    fun finished(before: String, lang: Lang, sure: Boolean = true): Finished? =
+        if (lang == Lang.EN) finishedEnglish(before, sure) else finishedThai(before, sure)
 
-    /** A change to a Thai run: everything from [start] becomes [text], which is made of [words]. */
-    private class RunFix(val start: Int, val text: String, val words: List<String>)
-    private class Hit(val b: Int, val e: Int, val fix: String, val cost: Double)
+    private fun finishedThai(before: String, sure: Boolean, gain: Double = TH_GAIN): Finished? {
+        val run = segmenter.run(before).ifEmpty { return null }
+        misspell[run]?.let { return Finished(run, it, listOf(it)) }
+        if (user.count(run) >= UserWords.TRUSTED) return Finished(run, null, listOf(run))
+        val prev = segmenter.lastWord(before.dropLast(run.length).trimEnd())
+        val best = thai.run(run, prev)
+        val fixes = best.parts.count { it.cost > 0 }
+        val plain = thai.plain(run, prev)
+        // One long word split into short ones by a slip (ประชา|ขน for ประชาชน) needs less proof than swapping word for word.
+        val rejoined = best.parts.any { p -> p.cost > 0 && p.end - p.start >= 6 && plain.parts.count { it.start >= p.start && it.end <= p.end } >= 2 }
+        val need = when { !plain.parts.all { it.known } -> gain; rejoined -> minOf(gain, TH_REJOIN); else -> maxOf(gain, TH_REAL) }
+        if (fixes == 0 || (sure && best.score - plain.score < need)) return Finished(run, null, learnable(plain.parts))
+        // Letters before the window may belong to the first word: leave the start of a cut-off run alone.
+        val safeFrom = if (run.length >= ThaiSegmenter.WINDOW) 16 else 0
+        val text = StringBuilder()
+        val out = ArrayList<Decoder.Part>()
+        val slips = ArrayList<String>()
+        var from = -1
+        best.parts.forEachIndexed { i, p ->
+            val typed = run.substring(p.start, p.end)
+            val keep = p.cost > 0 && (p.start < safeFrom || (sure && !clear(typed, p, best.parts, i)))
+            val word = if (keep) typed else misspell[p.word] ?: p.word
+            if (word != typed) { slips += typed; if (from < 0) from = p.start }
+            if (from >= 0) text.append(word)
+            out += if (keep) Decoder.Part(p.start, p.end, typed, 0.0, false) else Decoder.Part(p.start, p.end, word, p.cost, p.known)
+        }
+        if (from < 0) return Finished(run, null, learnable(plain.parts))
+        return Finished(run.substring(from), text.toString(), learnable(out), slips)
+    }
 
     /**
-     * Thai has no spaces, so a typo can sit anywhere in the run, and there may be more than one.
-     * First try each unknown stretch with known words (or the run's edges) on both sides: fewest mistakes wins,
-     * and on a near tie the longer stretch wins, so a typo early in a long word isn't "fixed" by trimming its end.
-     * If that finds nothing, the rest of the run has trouble too: fix the first stretch that is followed by a
-     * known word, then carry on from there, up to [left] fixes.
+     * A fix for a Thai word already typed past: at least [SETTLED] letters of known words follow it, so what was
+     * meant is clear. Lets a message sent without a final space still be corrected. Null when there is nothing to do.
      */
-    private fun fixRun(run: String, before: String?, sure: Boolean, left: Int): RunFix? {
-        if (run.isEmpty() || left <= 0 || segmenter.words(run).second) return null
-        val starts = segmenter.knownPrefixEnds(run).filter { it < run.length && Corrector.canStartThaiWord(run[it]) }
-        val ends = segmenter.knownSuffixStarts(run).toSet()
-        fun prevAt(b: Int) = segmenter.words(run.substring(0, b)).first.lastOrNull() ?: before
-        var best: Hit? = null
-        val spans = starts.flatMap { b -> ends.filter { it > b }.map { b to it } }
-            .filter { (b, e) -> e - b in 3..MAX_SPAN }
-            .sortedByDescending { (b, e) -> e - b }
-        for ((b, e) in spans) {
-            val next = segmenter.words(run.substring(e)).first.firstOrNull()
-            val (fix, cost) = corrector.fix(run.substring(b, e), Lang.TH, sure, prevAt(b), next) ?: continue
-            if (best == null || cost < best.cost - 0.15) best = Hit(b, e, fix, cost)
-        }
-        best?.let { h ->
-            val tail = run.substring(h.e)
-            return RunFix(h.b, h.fix + tail, listOf(h.fix) + segmenter.words(tail).first)
-        }
-        if (left <= 1) return null
-        // More than one typo: the first one sits right after the known words at the start of the run.
-        for (b in starts.takeLast(2)) for (e in minOf(b + LOOSE_SPAN, run.length - 2) downTo b + 3) {
-            val next = segmenter.firstWord(run.substring(e)) ?: continue
-            val (fix, cost) = corrector.fix(run.substring(b, e), Lang.TH, sure, prevAt(b), next) ?: continue
-            if (best == null || cost < best.cost - 0.15) best = Hit(b, e, fix, cost)
-        }
-        val h = best ?: return null
-        val tail = run.substring(h.e)
-        val more = fixRun(tail, h.fix, sure, left - 1)
-        val (tailText, tailWords) = if (more == null) tail to segmenter.words(tail).first
-            else (tail.substring(0, more.start) + more.text) to (segmenter.words(tail.substring(0, more.start)).first + more.words)
-        return RunFix(h.b, h.fix + tailText, listOf(h.fix) + tailWords)
+    fun settled(before: String): Finished? {
+        val run = segmenter.run(before)
+        if (run.length < SETTLED + 2 || th.contains(run)) return null
+        val f = finishedThai(before, sure = true, gain = TH_SETTLED) ?: return null
+        val fixed = f.replacement ?: return null
+        // Only when the end of the run is exactly what was typed.
+        val same = f.target.commonSuffixWith(fixed).length
+        if (same < SETTLED) return null
+        val tail = f.target.takeLast(same)
+        return if (thai.plain(tail, null).parts.all { it.known }) f else null
     }
+
+    /** True when one reading of this stretch stands well clear of the others, given the words around it. */
+    private fun clear(typed: String, p: Decoder.Part, parts: List<Decoder.Part>, i: Int): Boolean {
+        val r = thai.readings(typed, Decoder.THAI_MAX, parts.getOrNull(i - 1)?.takeIf { it.known }?.word, parts.getOrNull(i + 1)?.takeIf { it.known }?.word)
+        val mine = r.firstOrNull { it.word == p.word } ?: return false
+        val other = r.firstOrNull { it.word != p.word } ?: return true
+        return mine.score - other.score >= TH_CLEAR
+    }
+
+    private fun learnable(parts: List<Decoder.Part>) = parts.filter { it.known }.map { it.word }
+
+    private fun finishedEnglish(before: String, sure: Boolean): Finished? {
+        val token = englishToken(before).ifEmpty { return null }
+        val fix = englishFix(token, before.dropLast(token.length), sure)
+        return Finished(token, fix, listOf(token))
+    }
+
+    private fun englishFix(token: String, ahead: String, sure: Boolean): String? {
+        if (token.count(Char::isUpperCase) >= 2 && token.any(Char::isUpperCase)) return null   // acronyms: PIMS, KPMG
+        val lower = token.lowercase()
+        if (user.count(token) >= UserWords.TRUSTED && !en.contains(lower)) return null
+        misspellEn[lower]?.let { return caseLike(token, it) }
+        if (lower.length < 3) return null
+        val prev = englishToken(ahead.trimEnd()).lowercase().ifEmpty { null }?.takeIf { ahead.endsWith(it + " ", ignoreCase = true) }
+        val known = en.contains(lower)
+        val r = english.readings(lower, englishLimit(lower.length), prev, null)
+        val self = r.firstOrNull { it.word == lower }?.score ?: english.unknown(lower)
+        val best = r.firstOrNull { it.word != lower } ?: return null
+        if (!sure) return if (known) null else caseLike(token, best.word)
+        // A capital in the middle of a sentence is usually a name.
+        val name = token[0].isUpperCase() && prev != null
+        val need = (if (known) EN_REAL else EN_GAIN) + if (name) 4.0 else 0.0
+        if (best.score - self < need) return null
+        val second = r.firstOrNull { it.word != lower && it.word != best.word }
+        if (second != null && best.score - second.score < EN_CLEAR) return null
+        return caseLike(token, best.word)
+    }
+
+    private fun englishLimit(length: Int) = when { length <= 3 -> 0.75; length <= 5 -> 1.0; length <= 8 -> 1.3; else -> 1.8 }
+
+    private fun caseLike(typed: String, fix: String) = if (typed[0].isUpperCase()) fix.replaceFirstChar(Char::uppercaseChar) else fix
 
     private fun englishToken(before: String): String {
         var i = before.length
@@ -132,23 +162,55 @@ class SuggestionEngine(
         val token = englishToken(before)
         if (token.isEmpty()) return nextWords(before, limit)
         val lower = token.lowercase()
-        val words = merge(en.complete(lower, limit) { score(en, it) }, user.withPrefix(token, limit), en, limit)
+        val prev = englishToken(before.dropLast(token.length).trimEnd()).lowercase().ifEmpty { null }
+        val words = merge(en.complete(lower, limit) { english.likely(prev, it) }, user.withPrefix(token, limit), limit) { english.likely(prev, it.lowercase()) }
             .map { if (token[0].isUpperCase() && it[0].isLowerCase()) it.replaceFirstChar(Char::uppercaseChar) else it }
+        val ahead = before.dropLast(token.length)
+        // While the letters could still grow into a word, completions are more use than a guess.
         val correction = if (en.hasPrefix(lower) || user.withPrefix(token, 1).isNotEmpty()) null
-            else corrector.guess(token, Lang.EN)
+            else englishFix(token, ahead, sure = true) ?: englishFix(token, ahead, sure = false)
         return Suggestions(withCorrection(words, correction, limit), correction, token)
     }
 
     private fun nextWords(before: String, limit: Int): Suggestions {
         val prev = before.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() } ?: return Suggestions.NONE
-        val thaiPrev = segmenter.lastWord(prev) ?: prev
-        val corpus = pairs?.next(thaiPrev, limit).orEmpty()
-        return Suggestions((user.next(thaiPrev, limit) + corpus).distinct().take(limit))
+        val thaiPrev = segmenter.lastWord(prev)
+        val corpus = if (thaiPrev != null) thai.next(thaiPrev, limit) else english.next(prev.lowercase(), limit)
+        return Suggestions((user.next(thaiPrev ?: prev, limit) + corpus).distinct().take(limit))
     }
 
-    private fun merge(dict: List<String>, mine: List<String>, d: Dictionary, limit: Int): List<String> =
-        (dict + mine).distinct().sortedByDescending { score(d, it) }.take(limit)
+    /** Forgets words learned from typos the keyboard would now fix (older versions saved every miss as a word). */
+    fun cleanUserWords() {
+        for (w in user.all()) {
+            val isThai = w.any { it in '\u0E00'..'\u0E7F' }
+            if (if (isThai) th.contains(w) else en.contains(w.lowercase())) continue
+            val n = user.count(w)
+            user.forget(w)
+            val fix = finished(w, if (isThai) Lang.TH else Lang.EN)?.replacement
+            if (fix == null) repeat(n) { user.learn(w, null) }
+        }
+    }
+
+    private fun merge(dict: List<String>, mine: List<String>, limit: Int, score: (String) -> Double): List<String> =
+        (dict + mine).distinct().sortedByDescending(score).take(limit)
 
     private fun withCorrection(words: List<String>, correction: String?, limit: Int) =
         if (correction == null) words else (listOf(correction) + words).distinct().take(limit)
+
+    companion object {
+        private const val SETTLED = 4
+        /** How much likelier (natural log) the corrected text must be than what was typed. */
+        const val TH_GAIN = 3.0
+        /** The same when everything typed is already real words. */
+        private const val TH_REAL = 5.0
+        private const val TH_REJOIN = 1.5
+        /** The same for a fix made while still typing. */
+        private const val TH_SETTLED = 6.0
+        const val EN_GAIN = 1.0
+        /** The same when the typed word is itself a real word. */
+        const val EN_REAL = 3.5
+        /** How far the chosen word must lead the next best one. */
+        const val TH_CLEAR = 0.8
+        const val EN_CLEAR = 1.0
+    }
 }

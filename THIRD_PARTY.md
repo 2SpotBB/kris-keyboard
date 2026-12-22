@@ -45,3 +45,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Autocorrect word pairs and chat text
+- English word pairs: SymSpell `frequency_bigramdictionary_en_243_342.txt`, MIT License, Copyright (c) Wolf Garbe; Python port Copyright (c) 2025 mmb L.
+- Thai chat frequencies: PyThaiNLP `wisesight-sentiment`, CC0 1.0.

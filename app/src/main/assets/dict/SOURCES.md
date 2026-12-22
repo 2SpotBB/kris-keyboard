@@ -1,12 +1,9 @@
-# Word list sources
+# Autocorrect language data
 
-- `en.tsv`: top 50,000 English words and Zipf frequencies from the `wordfreq` Python package (data CC BY-SA 4.0).
-- `th.tsv`: Thai words from PyThaiNLP `thai_words()` ranked by Thai National Corpus counts from PyThaiNLP (`pythainlp.corpus.tnc.word_freqs`).
-- `th_misspell.tsv`: hand-written list of common Thai misspellings → correct spelling (Royal Institute dictionary forms). Loanwords are deliberately left out.
+Built by `python3 tools/build_lm.py` (see its header) from the lists in `tools/data/`:
 
-Regenerate with `python3 tools/build_dicts.py`.
-
-## th_pairs.bin
-Thai word-pair counts from the **Thai National Corpus** bigram list (Chulalongkorn University,
-distributed by PyThaiNLP as `tnc_bigram_word_freqs`, CC0-1.0). Built by `tools/build_pairs.py`:
-pairs of words in `th.tsv` seen at least 10 times.
+- `th_lm.tsv`, `th_pairs.bin`: Thai words and word pairs. Thai National Corpus counts (CC0-1.0) over the PyThaiNLP word list, blended with public social posts from PyThaiNLP `wisesight-sentiment` (CC0-1.0), plus `tools/data/th_modern.txt` (hand-written modern words).
+- `en_lm.tsv`: top 50,000 English words from `wordfreq` (data CC BY-SA 4.0).
+- `en_pairs.bin`: English word pairs from the SymSpell bigram list (MIT, (c) Wolf Garbe / mammothb).
+- `th_misspell.tsv`, `en_misspell.tsv`: hand-written common misspellings.
+- `never_suggest.txt`: words the keyboard leaves alone when typed but never corrects to.

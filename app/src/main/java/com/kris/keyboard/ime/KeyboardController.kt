@@ -2,6 +2,7 @@ package com.kris.keyboard.ime
 
 import com.kris.keyboard.layout.KeyAction
 import com.kris.keyboard.layout.LayoutId
+import com.kris.keyboard.suggest.Finished
 import com.kris.keyboard.suggest.Suggestions
 import com.kris.keyboard.suggest.ThaiFixes
 import com.kris.keyboard.suggest.TypingAssist
@@ -32,7 +33,7 @@ class KeyboardController(
     private var spaceFollowedLetter = false
 
     /** The last autocorrection, so Delete straight after it can put back what Kris typed. */
-    private data class Correction(val original: String, val corrected: String, val separator: String, val shortcut: Boolean = false)
+    private data class Correction(val original: String, val corrected: String, val separator: String, val shortcut: Boolean = false, val slips: List<String> = emptyList())
     private var lastCorrection: Correction? = null
     private val rejected = HashSet<String>()
 
@@ -74,7 +75,7 @@ class KeyboardController(
 
     /** Suggestions for the text before the cursor; empty where suggestions are off. */
     fun suggestions(): Suggestions =
-        if (!assistOn) Suggestions.NONE else assist?.suggest(out.textBeforeCursor(48), _state.value.lang) ?: Suggestions.NONE
+        if (!assistOn) Suggestions.NONE else assist?.suggest(out.textBeforeCursor(120), _state.value.lang) ?: Suggestions.NONE
 
     /** Types [text] (an emoji) as is: no autocorrect, ends a one-shot Shift. */
     fun insert(text: String) {
@@ -86,7 +87,7 @@ class KeyboardController(
 
     /** Replaces the word being typed with [word]; English gets a trailing space. */
     fun pickSuggestion(word: String) {
-        val before = out.textBeforeCursor(64)
+        val before = out.textBeforeCursor(120)
         val piece = assist?.piece(before, _state.value.lang).orEmpty()
         val prev = previousWord(before.dropLast(piece.length))
         out.deleteChars(piece.length)
@@ -103,18 +104,38 @@ class KeyboardController(
         lastCorrection = null
         val a = assist
         if (!assistOn || a == null) return
-        val before = out.textBeforeCursor(64)
+        val before = out.textBeforeCursor(120)
         val f = a.finished(before, _state.value.lang) ?: return
         var prev = previousWord(before.dropLast(f.target.length))
-        val fix = f.replacement?.takeIf { a.autocorrect && f.target !in rejected && it != f.target }
+        val fix = f.replacement?.takeIf { a.autocorrect && f.target !in rejected && it != f.target && f.slips.none { s -> s in settled } }
         if (fix != null) {
             out.deleteChars(f.target.length)
             out.commit(fix)
-            lastCorrection = Correction(f.target, fix, separator)
+            lastCorrection = Correction(f.target, fix, separator, slips = f.slips)
         }
         val learn = if (fix != null) f.learn.map { if (it == f.target) fix else it } else f.learn
         for (w in learn) { learnWord(w, prev); prev = w }
     }
+
+    /** Finds a Thai typo already typed past. Slow part of [applySettled]; safe off the main thread. */
+    fun findSettled(): Pair<String, Finished>? {
+        val a = assist ?: return null
+        if (!assistOn || !a.autocorrect || _state.value.lang != Lang.TH || out.hasSelection()) return null
+        val before = out.textBeforeCursor(120)
+        return a.settled(before)?.let { before to it }
+    }
+
+    /** Applies what [findSettled] found, unless the text has changed since. */
+    fun applySettled(found: Pair<String, Finished>): Boolean {
+        val (before, f) = found
+        val fix = f.replacement ?: return false
+        if (out.textBeforeCursor(120) != before || f.target in rejected || f.slips.any { it in settled }) return false
+        settled += f.slips          // typed again after being fixed: he means it, so it is fixed only once
+        out.deleteChars(f.target.length)
+        out.commit(fix)
+        return true
+    }
+    private val settled = HashSet<String>()
 
     private fun previousWord(text: String): String? =
         text.trimEnd().split(' ', '\n').lastOrNull()?.takeIf { it.isNotEmpty() }
@@ -127,6 +148,7 @@ class KeyboardController(
         lastSpaceAt = Long.MIN_VALUE / 2
         lastCorrection = null
         rejected.clear()
+        settled.clear()
         val shift = if (!numeric && startOfField && autoCapAllowed(s.lang, field)) ShiftState.ONCE else ShiftState.OFF
         set(s.copy(field = field, shift = shift, layout = if (numeric) LayoutId.NUMPAD else letters(s.lang, shift)))
     }
@@ -159,7 +181,7 @@ class KeyboardController(
                     rejected += undo.original
                     if (!undo.shortcut) {
                         if (learning) assist?.unlearn(undo.corrected)
-                        learnWord(undo.original, null)
+                        if (learning) undo.slips.filter { it.length >= 3 }.ifEmpty { listOf(undo.original) }.forEach { assist?.trust(it) }
                     }
                     return
                 }

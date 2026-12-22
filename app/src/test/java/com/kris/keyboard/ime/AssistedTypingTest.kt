@@ -1,7 +1,6 @@
 package com.kris.keyboard.ime
 
 import com.kris.keyboard.layout.KeyAction.*
-import com.kris.keyboard.suggest.Corrector
 import com.kris.keyboard.suggest.Dictionary
 import com.kris.keyboard.suggest.SuggestionEngine
 import com.kris.keyboard.suggest.ThaiSegmenter
@@ -16,7 +15,7 @@ class AssistedTypingTest {
     private val en = Dictionary(sequenceOf("the" to 9, "hello" to 8, "meeting" to 7, "world" to 6))
     private val user = UserWords(null)
     private val assist = TypingAssist(
-        SuggestionEngine(th, en, user, ThaiSegmenter(th), Corrector(th, en, emptyMap(), user)), user,
+        SuggestionEngine(th, en, user, ThaiSegmenter(th)), user,
     )
     private val out = FakeTextOutput()
     private val c = KeyboardController(out, { 0L }, assist = assist)

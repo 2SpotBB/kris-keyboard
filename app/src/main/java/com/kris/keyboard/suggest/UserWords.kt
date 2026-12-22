@@ -27,6 +27,22 @@ class UserWords(private val file: File?, private val cap: Int = 20_000) {
         if (size > cap) trim()
     }
 
+    /** Kris put this spelling back after a correction: it is his word from now on. */
+    @Synchronized fun trust(word: String) {
+        if (word.isBlank() || word.length > 40) return
+        words[word] = maxOf(words[word] ?: 0, TRUSTED)
+        dirty = true
+    }
+
+    /** Forgets a word entirely. */
+    @Synchronized fun forget(word: String) { if (words.remove(word) != null) dirty = true }
+    @Synchronized fun all(): List<String> = words.keys.toList()
+
+    companion object {
+        /** Uses after which an unlisted word is believed. Fewer may just be a typo that slipped through. */
+        const val TRUSTED = 3
+    }
+
     /** Takes back one use of [word] (an autocorrection Kris undid). */
     @Synchronized fun unlearn(word: String) {
         val n = (words[word] ?: return) - 1
