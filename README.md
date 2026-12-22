@@ -1,8 +1,11 @@
 # Kris Keyboard (KKB)
 
-A personal Android keyboard for Kris's Xiaomi 17 Ultra: Thai Kedmanee and English layouts, Gemini dictation
-that mixes Thai and English, on-phone suggestions and autocorrect (with Thai word-pair context), ✨ แก้ sentence
-fixes with Gemini, emoji, and a usage/cost view. Sideloaded only; never published.
+A free Android keyboard for people who type in both Thai and English: Thai Kedmanee and English layouts,
+suggestions and autocorrect that work on the phone, voice typing that mixes both languages, ✨ แก้ sentence fixes and
+translation with Gemini, emoji, and a usage/cost view.
+
+**[Download the latest version](https://github.com/2SpotBB/kris-keyboard/releases/latest)** (the `.apk` file under
+Assets). It is not on Google Play, so Android asks you to allow the install.
 
 - Design doc: https://claude.ai/artifact/UEZgZZXhrWqrwtsvn2BCXt
 - Plans: `docs/superpowers/plans/`
@@ -56,6 +59,7 @@ fixes with Gemini, emoji, and a usage/cost view. Sideloaded only; never publishe
 ### Look and feel
 - Seven themes: Follow system, Light, Dark, Neon RGB, Neon 3D, Apple light, Apple dark
 - Adjustable lighting speed and glow for the neon themes
+- Key colours: a tint for Enter and Shift, one for the space bar, and lighter or darker Thai vowel and tone keys
 - Separate key height and letter size for Thai and English
 - Vibration on key press, on or off
 

@@ -173,7 +173,7 @@ class ShortcutTypingTest {
     private var now = 0L
     private val out = FakeTextOutput()
     private val c = KeyboardController(out, { now }).also {
-        it.shortcuts = { t -> mapOf("@@" to "me@mail.com", "addr" to "44 Rama 1 Rd.")[t.lowercase()] }
+        it.shortcuts = { t -> mapOf("@@" to "me@mail.com", "addr" to "12 Example Rd.")[t.lowercase()] }
     }
     private fun type(s: String) = s.forEach { c.onKey(com.kris.keyboard.layout.KeyAction.Text(it.toString())); now += 100 }
 

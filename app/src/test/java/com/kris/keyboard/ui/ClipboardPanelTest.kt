@@ -71,12 +71,12 @@ class ClipboardPanelTest {
             SuggestionStrip(
                 chip = null, notice = null, showMic = true, colors = KeyboardColors.Dark,
                 onMic = {}, onUndo = {}, onRetry = {}, onSettings = {},
-                showClipboard = true, quickAddress = "44 Rama 1", quickPayment = "123-4",
+                showClipboard = true, quickAddress = "12 Example", quickPayment = "123-4",
                 onQuick = { calls += it },
             )
         }
         rule.onNodeWithTag("quick:address").performClick(); rule.onNodeWithTag("quick:pay").performClick()
-        assertEquals(listOf("44 Rama 1", "123-4"), calls)
+        assertEquals(listOf("12 Example", "123-4"), calls)
     }
 
     @Test fun emptyQuickButtonsAreHidden() {
