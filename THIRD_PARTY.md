@@ -4,8 +4,8 @@ The MIT License in `LICENSE` covers this project's own code and files. The items
 
 | Item | Source | Terms |
 |---|---|---|
-| `app/src/main/assets/dict/en.tsv` | [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer; changed: cut to 50,000 words, frequencies stored as whole numbers | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit the source and share changed versions under the same terms |
-| `app/src/main/assets/dict/th.tsv` | Word list and Thai National Corpus counts from [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `tools/data/en.tsv` and `app/src/main/assets/dict/en_lm.tsv` | [wordfreq](https://github.com/rspeer/wordfreq) by Robyn Speer; changed: cut to 50,000 words, frequencies stored as whole numbers | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): credit the source and share changed versions under the same terms |
+| `tools/data/th.tsv` and `app/src/main/assets/dict/th_lm.tsv` | Word list and Thai National Corpus counts from [PyThaiNLP](https://github.com/PyThaiNLP/pythainlp) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `app/src/main/assets/dict/th_pairs.bin` | Thai National Corpus word pairs, distributed by PyThaiNLP | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `app/src/main/assets/emoji/emoji.tsv` | [emojibase-data](https://github.com/milesj/emojibase) 18.0.0, with names from Unicode CLDR | MIT (notice below); CLDR data: [Unicode License](https://www.unicode.org/license.txt) |
 | `gradlew`, `gradlew.bat`, `gradle/wrapper/` | [Gradle](https://github.com/gradle/gradle) | Apache License 2.0 |
