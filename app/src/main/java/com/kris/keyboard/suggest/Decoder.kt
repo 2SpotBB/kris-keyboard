@@ -18,7 +18,12 @@ class Decoder(private val lm: LanguageModel, private val user: UserWords, privat
     private val maxLen = 18
 
     /** The key mistakes that turn [a] typed into [b] wanted. */
-    private fun sub(a: Char, b: Char): Double = if (a == b) 0.0 else if (near(a, b)) NEAR else FAR
+    private fun sub(a: Char, b: Char): Double = when {
+        a == b -> 0.0
+        a in TONES && b in TONES -> TONE
+        near(a, b) -> NEAR
+        else -> FAR
+    }
     private fun near(a: Char, b: Char) = b in neighbours(a)
     private fun neighbours(c: Char): CharArray = NEIGHBOURS.getOrPut(c) {
         Neighbours.of(c.toString()).filter { it.length == 1 }.map { it[0] }.toCharArray()
@@ -171,12 +176,15 @@ class Decoder(private val lm: LanguageModel, private val user: UserWords, privat
 
     companion object {
         private val NEIGHBOURS = java.util.concurrent.ConcurrentHashMap<Char, CharArray>()
+        private const val TONES = "\u0E48\u0E49\u0E4A\u0E4B"
+        /** One tone mark for another: tiny marks on touching keys. */
+        const val TONE = 0.35
         const val NEAR = 0.5; const val FAR = 1.0; const val MISSING = 0.75; const val MISSING_MARK = 0.45
         const val EXTRA_NEAR = 0.6; const val EXTRA = 1.0; const val SWAP = 0.5
         const val SLIP = 7.0
         const val SLIP_BASE = 2.5
         const val UNKNOWN = 9.0
-        const val UNKNOWN_LETTER = 3.0
+        const val UNKNOWN_LETTER = 3.4
         const val FIRST_LETTER = 1.0
         const val THAI_MAX = 1.0
         private const val EDGES = 10

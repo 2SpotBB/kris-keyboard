@@ -32,6 +32,17 @@ class AutocorrectV3Test {
         assertEquals("แล้วส่งมาให้หน่อย", th("แล้วส่วมาให้หน่อย"))
         assertEquals("ฉันนั่งทำงาน", th("ฉันน่งทำงาน"))
     }
+    @Test fun threeSlipsInTwoShortWords() {
+        assertEquals("ลองถามมันดู ควรสั่ง", th("ลองถามมันดู คสรสั้ว"))
+        assertEquals("ควรสั่ง", th("ควรสั้ว")); assertEquals("สั่ง", th("สั้ง"))
+    }
+    @Test fun stripOffersTheWholeFixAndTapReplacesIt() {
+        val out = FakeTextOutput(); val c = KeyboardController(out, { 0L }, assist = kit.first)
+        c.onStartInput(FieldKind.TEXT, false, lang = Lang.TH)
+        "คสรสั้ว".forEach { c.onKey(KeyAction.Text(it.toString())) }
+        assertEquals("ควรสั่ง", c.suggestions().words.first())
+        c.pickSuggestion("ควรสั่ง"); assertEquals("ควรสั่ง", out.toString())
+    }
     @Test fun longRunsAreNotDamaged() = listOf(
         "ใกล้สิ้นปีตำรวจเขาจะขยันหน่อยครับทำยอด", "รอที่จะพบกับรอยยิ้มของคุณ", "ปิดเทอมใหญ่นี้มีที่ฝึกงานรึยัง",
         "ตะลึงกับเวทีและธีมงานสุดอลังการ", "ครัวปิดเที่ยงคืน", "โอนพร้อมเพย์ให้หน่อย", "ปตท", "แล้วส่งมาให้หน่อย",

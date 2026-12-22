@@ -3,8 +3,8 @@ package com.kris.keyboard.suggest
 import com.kris.keyboard.ime.Lang
 import kotlin.math.ln
 
-/** Ranked words for the strip (most likely first) and, when the typed word looks wrong, its [correction]. */
-data class Suggestions(val words: List<String>, val correction: String? = null, val piece: String = "") {
+/** Ranked words for the strip (most likely first) and, when the typed word looks wrong, its [correction], which stands for [replaces] (longer than [piece] when earlier words are wrong too). */
+data class Suggestions(val words: List<String>, val correction: String? = null, val piece: String = "", val replaces: String = piece) {
     companion object { val NONE = Suggestions(emptyList()) }
 }
 
@@ -31,11 +31,13 @@ class SuggestionEngine(
         if (piece.isEmpty()) return nextWords(before, limit)
         val prev = segmenter.lastWord(before.dropLast(piece.length).trimEnd())
         val words = merge(th.complete(piece, limit) { thai.likely(prev, it) }, user.withPrefix(piece, limit), limit) { thai.likely(prev, it) }
-        val correction = if (th.contains(piece)) null else finished(before, Lang.TH, sure = false)?.let { f ->
-            // Shown as the last word only: that is what a tap replaces.
-            f.replacement?.let { r -> tailFix(f.target, r, piece) }
-        }
-        return Suggestions(withCorrection(words, correction, limit), correction, piece)
+        val f = if (th.contains(piece) && thai.plain(segmenter.run(before), null).parts.all { it.known }) null else finished(before, Lang.TH, sure = false)
+        val fixed = f?.replacement ?: return Suggestions(words, null, piece)
+        val tail = tailFix(f.target, fixed, piece)
+        if (tail != null) return Suggestions(withCorrection(words, tail, limit), tail, piece)
+        // An earlier word is wrong too: offer the whole corrected stretch, unless it is too long to read in the strip.
+        if (f.target.length > STRIP_FIX || !f.target.endsWith(piece)) return Suggestions(words, null, piece)
+        return Suggestions(withCorrection(words, fixed, limit), fixed, piece, f.target)
     }
 
     /** What [piece], the end of [target], became when [target] was replaced; null if it didn't change on its own. */
@@ -75,7 +77,7 @@ class SuggestionEngine(
         val plain = thai.plain(run, prev)
         // One long word split into short ones by a slip (ประชา|ขน for ประชาชน) needs less proof than swapping word for word.
         val rejoined = best.parts.any { p -> p.cost > 0 && p.end - p.start >= 6 && plain.parts.count { it.start >= p.start && it.end <= p.end } >= 2 }
-        val need = when { !plain.parts.all { it.known } -> gain; rejoined -> minOf(gain, TH_REJOIN); else -> maxOf(gain, TH_REAL) }
+        val need = when { plain.parts.none { it.known } && best.parts.all { it.known } -> minOf(gain, TH_NOTHING); !plain.parts.all { it.known } -> gain; rejoined -> minOf(gain, TH_REJOIN); else -> maxOf(gain, TH_REAL) }
         if (fixes == 0 || (sure && best.score - plain.score < need)) return Finished(run, null, learnable(plain.parts))
         // Letters before the window may belong to the first word: leave the start of a cut-off run alone.
         val safeFrom = if (run.length >= ThaiSegmenter.WINDOW) 16 else 0
@@ -116,7 +118,8 @@ class SuggestionEngine(
         val r = thai.readings(typed, Decoder.THAI_MAX, parts.getOrNull(i - 1)?.takeIf { it.known }?.word, parts.getOrNull(i + 1)?.takeIf { it.known }?.word)
         val mine = r.firstOrNull { it.word == p.word } ?: return false
         val other = r.firstOrNull { it.word != p.word } ?: return true
-        return mine.score - other.score >= TH_CLEAR
+        // A word on its own has nothing around it to confirm the guess.
+        return mine.score - other.score >= if (parts.size == 1) TH_CLEAR_ALONE else TH_CLEAR
     }
 
     private fun learnable(parts: List<Decoder.Part>) = parts.filter { it.known }.map { it.word }
@@ -199,18 +202,23 @@ class SuggestionEngine(
 
     companion object {
         private const val SETTLED = 4
+        /** Longest stretch offered as one correction in the strip. */
+        private const val STRIP_FIX = 14
         /** How much likelier (natural log) the corrected text must be than what was typed. */
         const val TH_GAIN = 3.0
         /** The same when everything typed is already real words. */
         private const val TH_REAL = 5.0
         private const val TH_REJOIN = 1.5
+        /** The same when no part of what was typed is a word but all of the corrected text is. */
+        private const val TH_NOTHING = 2.0
         /** The same for a fix made while still typing. */
         private const val TH_SETTLED = 6.0
         const val EN_GAIN = 1.0
         /** The same when the typed word is itself a real word. */
-        const val EN_REAL = 3.5
+        const val EN_REAL = 4.0
         /** How far the chosen word must lead the next best one. */
         const val TH_CLEAR = 0.8
+        const val TH_CLEAR_ALONE = 1.6
         const val EN_CLEAR = 1.0
     }
 }

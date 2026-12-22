@@ -88,7 +88,8 @@ class KeyboardController(
     /** Replaces the word being typed with [word]; English gets a trailing space. */
     fun pickSuggestion(word: String) {
         val before = out.textBeforeCursor(120)
-        val piece = assist?.piece(before, _state.value.lang).orEmpty()
+        val offered = if (assistOn && _state.value.lang == Lang.TH) assist?.suggest(before, Lang.TH) else null
+        val piece = if (offered != null && word == offered.correction) offered.replaces else assist?.piece(before, _state.value.lang).orEmpty()
         val prev = previousWord(before.dropLast(piece.length))
         out.deleteChars(piece.length)
         out.commit(word)
